@@ -1,0 +1,545 @@
+ TIMESERIES
+   TIMESTEP   6
+   INPUT     BPRT2 PELV  6  BPR_ELEV
+   INPUT     BPRT2 RQOT  6  BPR_OBS_OUT
+   INPUT     BPRT2 MAP   6  BPR_RAIN
+   INPUT     BPRT2 MAPE 24  BPR_EVAP
+   INPUT    INFLOW SQIN  6  BPR_INFL
+   OUTPUT BPRT2ESP SQIN  6  BPRSIMRL
+   OUTPUT BPRT2ESP PELE  6  BPRSIMEL
+ ENDTIMESERIES
+ TOPOLOGY
+   RESERVOIR   BPRT2
+ ENDTOPOLOGY
+ PARAMETERS
+   UNITS   ENGLISH
+#!!!!!!!! BEGIN TOPOLOGY DEFINITION !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+    RESERVOIR   BPRT2
+       TSINPUT   INFLOW   BPR_INFL
+       TSOUTPUT  RELEASE  BPRSIMRL
+       TSOUTPUT  POOL     BPRSIMEL
+       TABLE   ELEV_STOR
+          757.53                    0.00
+          758.00                    1.00
+          759.00                    5.00
+          760.00                   10.00
+          761.00                   19.00
+          762.00                   33.00
+          763.00                   56.00
+          764.00                   90.00
+          765.00                  139.00
+          766.00                  205.00
+          767.00                  289.00
+          768.00                  392.00
+          769.00                  521.00
+          770.00                  684.00
+          771.00                  897.00
+          772.00                 1180.00
+          773.00                 1554.00
+          774.00                 2050.00
+          775.00                 2705.00
+          776.00                 3518.00
+          777.00                 4477.00
+          778.00                 5595.00
+          779.00                 6899.00
+          780.00                 8411.00
+          781.00                10107.00
+          782.00                11954.00
+          783.00                13960.00
+          784.00                16136.00
+          785.00                18493.00
+          786.00                21019.00
+          787.00                23696.00
+          788.00                26533.00
+          789.00                29538.00
+          790.00                32715.00
+          791.00                36059.00
+          792.00                39560.00
+          793.00                43225.00
+          794.00                47059.00
+          795.00                51068.00
+          796.00                55247.00
+          797.00                59593.00
+          798.00                64112.00
+          799.00                68812.00
+          800.00                73696.00
+          801.00                78762.00
+          802.00                84008.00
+          803.00                89437.00
+          804.00                95054.00
+          805.00               100862.00
+          806.00               106864.00
+          807.00               113059.00
+          808.00               119448.00
+          809.00               126037.00
+          810.00               132830.00
+          811.00               139824.00
+          812.00               147017.00
+          813.00               154413.00
+          814.00               162016.00
+          815.00               169832.00
+          816.00               177853.00
+          817.00               186066.00
+          818.00               194488.00
+          819.00               203138.00
+          820.00               212010.00
+          821.00               221101.00
+          822.00               230411.00
+          823.00               239942.00
+          824.00               249699.00
+          825.00               259691.00
+          826.00               269927.00
+          827.00               280417.00
+          828.00               291169.00
+          829.00               302189.00
+          830.00               313479.00
+          831.00               325028.00
+          832.00               336827.00
+          833.00               348878.00
+          834.00               361186.00
+          835.00               373752.00
+          836.00               386569.00
+          837.00               399633.00
+          838.00               412950.00
+          839.00               426523.00
+          840.00               440354.00
+          841.00               454434.00
+          842.00               468754.00
+          843.00               483319.00
+          844.00               498134.00
+          845.00               513204.00
+          846.00               528529.00
+          847.00               544109.00
+          848.00               559964.00
+          849.00               576109.00
+          850.00               592539.00
+          851.00               609274.00
+          852.00               626334.00
+          853.00               643719.00
+          854.00               661434.00
+          855.00               679484.00
+          856.00               697874.00
+          857.00               716619.00
+          858.00               735734.00
+          859.00               755219.00
+          860.00               775054.00
+          861.00               795229.00
+          862.00               815754.00
+          863.00               836644.00
+          864.00               857909.00
+          865.00               879534.00
+          866.00               901514.00
+          867.00               923844.00
+          868.00               946544.00
+          869.00               969644.00
+          870.00               993109.00
+          871.00              1016974.00
+          872.00              1041289.00
+          873.00              1066044.00
+          874.00              1091234.00
+       ENDTABLE
+INITIALPOOL  836.329724
+INITIALRELEASE  64.380584
+       MINPOOL         758.00
+       MINRELEASE        0.00
+INITIALWITHDRAW  0.000000
+INITIALINFLOW  64.380584
+PREVIOUSRELEASE  0.000000
+PREVIOUSPOOL  836.349738
+PREVIOUSWITHDRAW  0.000000
+PREVIOUSINFLOW  70.089522
+    ENDRESERVOIR
+#!!!!!!! END TOPOLOGY DEFINITION \
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+#!!!!!!! BEGIN METHOD DEFINITION   \
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+#******* BRIDGEPORT METHODS \
+**************************************************
+     RAINEVAP     BPRT2   BPR_EVAP
+       PRECIP
+       TSINPUT  OBSERVEDPRECIP  BPR_RAIN
+       VALUES
+       01/01  0
+       12/31  0
+       ENDVALUES
+       ENDPRECIP
+       EVAP
+         TSINPUT OBSERVEDEVAP    BPR_EVAP
+         VALUES
+         01/01  0
+         12/31  0
+       ENDVALUES
+       ENDEVAP
+     ENDRAINEVAP
+#    SETWITHDRAW  BPRT2   NEG_FLOW
+#        TSINPUT OBSERVEDWITHDRAW BPR_NEGS
+#        VALUES
+#        ELEV  384.0   455.0      ENDELEV
+#        01/01   0.0     0.0
+#         ENDVALUES
+#         BLEND    0
+#         BLENDTS  0
+#         INTERPOLATE ALL
+#    ENDSETWITHDRAW
+   #ZONES REPRESENTING GATE INCREMENTS
+   # FOR MATCHING INFLOW ON A RISING POOL
+     SETRELEASE  BPRT2    ZONE1
+      VALUES
+      ELEV  757.     839.5    ENDELEV
+      01/01 0.     0.
+         ENDVALUES
+BLEND  0  1
+BLENDTS  0  1
+         INTERPOLATE ALL
+     ENDSETRELEASE
+     SETRELEASE  BPRT2    ZONE2
+      VALUES
+      ELEV  757.     839.5    ENDELEV
+      01/01 500.     500.
+         ENDVALUES
+BLEND  0  1
+BLENDTS  0  1
+         INTERPOLATE ALL
+     ENDSETRELEASE
+     SETRELEASE  BPRT2    ZONE3
+      VALUES
+      ELEV  757.     839.5    ENDELEV
+      01/01 1000.    1000.
+         ENDVALUES
+BLEND  0  1
+BLENDTS  0  1
+         INTERPOLATE ALL
+     ENDSETRELEASE
+     SETRELEASE  BPRT2    ZONE4
+      VALUES
+      ELEV  757.     839.5    ENDELEV
+      01/01 1500.    1500.
+         ENDVALUES
+BLEND  0  1
+BLENDTS  0  1
+         INTERPOLATE ALL
+     ENDSETRELEASE
+     SETRELEASE  BPRT2    ZONE5
+      VALUES
+      ELEV  757.     839.5    ENDELEV
+      01/01 2000.    2000.
+         ENDVALUES
+BLEND  0  1
+BLENDTS  0  1
+         INTERPOLATE ALL
+     ENDSETRELEASE
+     SETRELEASE  BPRT2    ZONE6
+      VALUES
+      ELEV  757.     839.5    ENDELEV
+      01/01 2500.    2500.
+         ENDVALUES
+BLEND  0  1
+BLENDTS  0  1
+         INTERPOLATE ALL
+     ENDSETRELEASE
+     SETRELEASE  BPRT2    ZONE7
+      VALUES
+      ELEV  757.     839.5    ENDELEV
+      01/01 3100.    3100.
+         ENDVALUES
+BLEND  0  1
+BLENDTS  0  1
+         INTERPOLATE ALL
+     ENDSETRELEASE
+     SETRELEASE  BPRT2    ZONE8
+      VALUES
+      ELEV  757.     839.5    ENDELEV
+      01/01 3600.    3600.
+         ENDVALUES
+BLEND  0  1
+BLENDTS  0  1
+         INTERPOLATE ALL
+     ENDSETRELEASE
+     SETRELEASE  BPRT2    ZONE9
+      VALUES
+      ELEV  757.     839.5    ENDELEV
+      01/01 4150.    4150.
+         ENDVALUES
+BLEND  0  1
+BLENDTS  0  1
+         INTERPOLATE ALL
+     ENDSETRELEASE
+     SETRELEASE  BPRT2    ZONE10
+      VALUES
+      ELEV  757.     839.5    ENDELEV
+      01/01 5200.    5200.
+         ENDVALUES
+BLEND  0  1
+BLENDTS  0  1
+         INTERPOLATE ALL
+     ENDSETRELEASE
+     SETRELEASE  BPRT2    ZONE11
+      VALUES
+      ELEV  757.     839.5    ENDELEV
+      01/01 6200.    6200.
+#        01/01 7000.    7000.
+ENDVALUES
+BLEND  0  1
+BLENDTS  0  1
+         INTERPOLATE ALL
+     ENDSETRELEASE
+# ELEV RELS CURVE USED FOR VERY HIGH RISING POOL HEIGHTS
+    SETRELEASE  BPRT2    RISECURVE
+      VALUES
+      ELEV  757. 836.     836.01   837.     838.    839.    839.5 \
+            839.51 840.     842.     844.     845.    ENDELEV
+      01/01 0. 0.       5772.    5968.    6157.   6341.   6431. \
+            12314 12499    13214.   13892.   14219.
+         ENDVALUES
+BLEND  0  1
+BLENDTS  0  1
+         INTERPOLATE ALL
+     ENDSETRELEASE
+# MAX INCREASE IN RELS FOR RISING POOL
+     MAXINCREASE BPRT2    RISECURVE
+        INCREASE      5000
+     ENDMAXINCREASE
+#    RELEASE FROM CURVE WITH MAX INCREASE OF (MAXINCREASE BPRT2 \
+CURVE).
+     SETMIN      BPRT2    RISECURVE
+        SETRELEASE    BPRT2  RISECURVE
+        MAXINCREASE   BPRT2  RISECURVE
+     ENDSETMIN
+#    The following method represents the release to be made when the
+#    pool is falling and overlaps with the SETRELEASE PRIMARY method
+#    near normal pool. Releases are more agressive than the PRIMARY
+#    method during storage events
+     SETRELEASE  BPRT2    FALLCURVE
+      VALUES
+      ELEV  757. 836.     836.01   836.05    836.10    836.15   \
+836.2 \
+            836.25 836.3     836.35  836.4     837.      838.     \
+839. \
+            839.5 839.51    840.    842.      844.      845.      \
+ENDELEV
+      01/01 0. 0.       500.     1000.     2000.     3000.    4000. \
+            4900. 5400.    5900.    6300.     6300.     6300.    \
+6341. \
+            6431. 12314.  12499.   13214.    13892.    14219.
+         ENDVALUES
+BLEND  0  1
+BLENDTS  0  1
+         INTERPOLATE ALL
+     ENDSETRELEASE
+     SETRELEASE  BPRT2    FALL2
+      VALUES
+      ELEV  757. 836. 836.01  836.15  836.4  836.6   837. \
+            838.  839.  839.5 839.51  840.   842.    844. \
+            845.  ENDELEV
+      01/01 0.    0.  270.   270.  500.   780.   4000. \
+            6300.  6341. 6431. 12314.  12499. 13214. 13892. \
+            14219.
+         ENDVALUES
+BLEND  0  1
+BLENDTS  0  1
+         INTERPOLATE ALL
+     ENDSETRELEASE
+#            5400.    5900.    6300.     6300.     6300.    6341.   \
+6431. \
+#            7000.    7000.    7000.     7000.     7000.    7000.   \
+7000. \
+#      ELEV  836.     836.01   837.     838.    839.    839.5   \
+839.51 \
+#            840.     842.     844.     845.    ENDELEV
+#      01/01 0.       1.    5968.    6157.   6341.   6431    12314. \
+#            12499    13214.   13892.   14219.
+#         ENDVALUES
+#         BLEND    0
+#         BLENDTS  0
+#         INTERPOLATE ALL
+#     ENDSETRELEASE
+     MAXDECREASE BPRT2    FALLCURVE
+        DECREASE      5000
+     ENDMAXDECREASE
+     MAXDECREASE BPRT2    FALL2
+        DECREASE      5000
+     ENDMAXDECREASE
+     MAXINCREASE BPRT2    FALLCURVE
+        INCREASE      0
+     ENDMAXINCREASE
+     MAXINCREASE BPRT2    FALL2
+        INCREASE      0
+     ENDMAXINCREASE
+#    The following methodS specify the falling release.
+#    as the maximum of the falling curve, the last release - the \
+max decrease, o
+# get the maximum release from the falling curve or the last \
+release minus the m
+# (dont allow last release to decrease by more than maxdecrease)
+     SETMAX      BPRT2    FALLCURVE
+        SETRELEASE    BPRT2  FALLCURVE
+        MAXDECREASE   BPRT2  FALLCURVE
+     ENDSETMAX
+     SETMAX      BPRT2    FALL2
+        SETRELEASE    BPRT2  FALL2
+        MAXDECREASE   BPRT2  FALL2
+     ENDSETMAX
+#  dont allow the last release to increase if the pool is falling
+     SETMIN      BPRT2    FALLCURVE
+       MAXINCREASE   BPRT2  FALLCURVE
+       SETMAX    BPRT2    FALLCURVE
+     ENDSETMIN
+     SETMIN      BPRT2    FALL2
+       MAXINCREASE   BPRT2  FALL2
+       SETMAX    BPRT2    FALL2
+     ENDSETMIN
+# SET FALLING RELS TO INFLOW
+    SETRELEASE  BPRT2   INFMIN
+      TSINPUT OBSERVEDRELEASE BPR_INFL
+      VALUES
+      ELEV  757.    845.     ENDELEV
+     01/01 0.   0.
+      ENDVALUES
+    ENDSETRELEASE
+# SET FALLING RELS TO MAX OF INFLOW OR FALL2
+    SETMAX    BPRT2  INFMIN
+       SETRELEASE BPRT2 INFMIN
+       SETMIN     BPRT2 FALL2
+    ENDSETMAX
+    MAXINCREASE  BPRT2  NOINCREASE1
+       INCREASE 0
+    ENDMAXINCREASE
+    MAXDECREASE  BPRT2  NODECREASE1
+       DECREASE 0
+    ENDMAXDECREASE
+    SETMIN       BPRT2   HOLD1
+        SETRELEASE  BPRT2   ZONE1
+        MAXINCREASE  BPRT2  NOINCREASE1
+    ENDSETMIN
+    SETMAX      BPRT2    HOLD1
+        SETMIN       BPRT2   HOLD1
+        MAXDECREASE  BPRT2   NODECREASE1
+    ENDSETMAX
+    MAXINCREASE  BPRT2  NOINCREASE2
+       INCREASE 0
+    ENDMAXINCREASE
+    MAXDECREASE  BPRT2  NODECREASE2
+       DECREASE 0
+    ENDMAXDECREASE
+    SETMIN       BPRT2   HOLD2
+        SETRELEASE  BPRT2   FALL2
+        MAXINCREASE  BPRT2  NOINCREASE2
+    ENDSETMIN
+    SETMAX      BPRT2    HOLD2
+        SETMIN       BPRT2   HOLD2
+        MAXDECREASE  BPRT2   NODECREASE2
+    ENDSETMAX
+    ADJUST      BPRT2    POOL
+        TSINPUT  OBSERVEDPOOL   BPR_ELEV
+        TSINPUT  OBSERVEDRELEASE   BPR_OBS_OUT
+         ADJSIM ON
+ #        BLENDTS   5
+     ENDADJUST
+#******** END Bridgeport METHODS \
+*********************************************
+ENDPARAMETERS
+RULES
+# Bridgeport Rules
+     [TRUE]
+#     ::SETWITHDRAW  BPRT2   NEG_FLOW
+     ::RAINEVAP     BPRT2   BPR_EVAP
+#      RISING
+#     Pool is Rising and elev is >= 839.5
+      [BPRT2.STARTINGPOOL >= BPRT2.PREVIOUSPOOL && \
+       (BPRT2.STARTINGPOOL <= 836 || BPRT2.STARTINGPOOL >= 839.5)]
+#       Set to minimum of curve or last release + maximum allowable \
+increase
+        ::SETMIN   BPRT2   RISECURVE
+#     Pool is Rising and elev is > 836 and < 839.5
+      [BPRT2.STARTINGPOOL >= BPRT2.PREVIOUSPOOL && \
+(BPRT2.STARTINGPOOL > 836.0 \
+        && BPRT2.STARTINGPOOL < 839.5) \
+        && (BPRT2.STARTINGINFLOW < 500)]
+        ::SETRELEASE BPRT2 ZONE1
+      [BPRT2.STARTINGPOOL >= BPRT2.PREVIOUSPOOL && \
+(BPRT2.STARTINGPOOL > 836.0 \
+        && BPRT2.STARTINGPOOL < 839.5) \
+        && (BPRT2.STARTINGINFLOW >= 500 && BPRT2.STARTINGINFLOW < \
+1000)]
+        ::SETRELEASE BPRT2 ZONE2
+      [BPRT2.STARTINGPOOL >= BPRT2.PREVIOUSPOOL && \
+(BPRT2.STARTINGPOOL > 836.0 \
+        && BPRT2.STARTINGPOOL < 839.5) \
+        && (BPRT2.STARTINGINFLOW >= 1000 && BPRT2.STARTINGINFLOW < \
+1500)]
+        ::SETRELEASE BPRT2 ZONE3
+      [BPRT2.STARTINGPOOL >= BPRT2.PREVIOUSPOOL && \
+(BPRT2.STARTINGPOOL > 836.0 \
+        && BPRT2.STARTINGPOOL < 839.5) \
+        && (BPRT2.STARTINGINFLOW >= 1500 && BPRT2.STARTINGINFLOW < \
+2000)]
+        ::SETRELEASE BPRT2 ZONE4
+      [BPRT2.STARTINGPOOL >= BPRT2.PREVIOUSPOOL && \
+(BPRT2.STARTINGPOOL > 836.0 \
+        && BPRT2.STARTINGPOOL < 839.5) \
+        && (BPRT2.STARTINGINFLOW >= 2000 && BPRT2.STARTINGINFLOW < \
+2500)]
+        ::SETRELEASE BPRT2 ZONE5
+      [BPRT2.STARTINGPOOL >= BPRT2.PREVIOUSPOOL && \
+(BPRT2.STARTINGPOOL > 836.0 \
+        && BPRT2.STARTINGPOOL < 839.5) \
+        && (BPRT2.STARTINGINFLOW >= 2500 && BPRT2.STARTINGINFLOW < \
+3100)]
+        ::SETRELEASE BPRT2 ZONE6
+      [BPRT2.STARTINGPOOL >= BPRT2.PREVIOUSPOOL && \
+(BPRT2.STARTINGPOOL > 835.0 \
+        && BPRT2.STARTINGPOOL < 839.5) \
+        && (BPRT2.STARTINGINFLOW >= 3100 && BPRT2.STARTINGINFLOW < \
+3600)]
+        ::SETRELEASE BPRT2 ZONE7
+      [BPRT2.STARTINGPOOL >= BPRT2.PREVIOUSPOOL && \
+(BPRT2.STARTINGPOOL > 835.0 \
+        && BPRT2.STARTINGPOOL < 839.5) \
+        && (BPRT2.STARTINGINFLOW >= 3600 && BPRT2.STARTINGINFLOW < \
+4150)]
+        ::SETRELEASE BPRT2 ZONE8
+      [BPRT2.STARTINGPOOL >= BPRT2.PREVIOUSPOOL && \
+(BPRT2.STARTINGPOOL > 835.0 \
+        && BPRT2.STARTINGPOOL < 839.5) \
+        && (BPRT2.STARTINGINFLOW >= 4150 && BPRT2.STARTINGINFLOW < \
+5200)]
+        ::SETRELEASE BPRT2 ZONE9
+      [BPRT2.STARTINGPOOL >= BPRT2.PREVIOUSPOOL && \
+(BPRT2.STARTINGPOOL > 835.0 \
+        && BPRT2.STARTINGPOOL < 839.5) \
+        && (BPRT2.STARTINGINFLOW >= 5200 && BPRT2.STARTINGINFLOW < \
+6200)]
+        ::SETRELEASE BPRT2 ZONE10
+      [BPRT2.STARTINGPOOL >= BPRT2.PREVIOUSPOOL && \
+(BPRT2.STARTINGPOOL > 835.0 \
+        && BPRT2.STARTINGPOOL < 839.5) \
+        && (BPRT2.STARTINGINFLOW >= 6200)]
+        ::SETRELEASE BPRT2 ZONE11
+#      [BPRT2.STARTINGPOOL < 836.0 && BPRT2.STARTINGPOOL >= \
+BPRT2.PREVIOUSPOOL \
+#        && (BPRT2.STARTINGINFLOW < 100)]
+#        ::SETMAX      BPRT2    HOLD1
+#                   FALLING
+#     Pool is Falling and elev is > 836.01
+      [BPRT2.STARTINGPOOL < BPRT2.PREVIOUSPOOL && \
+BPRT2.STARTINGPOOL > 836.01]
+#       set to max of falling curve or last rel - max decrease
+#        ::SETMIN   BPRT2   FALLCURVE
+        ::SETMIN   BPRT2   FALL2
+#     Pool is Falling and elev is <= 836.01
+      [BPRT2.STARTINGPOOL < BPRT2.PREVIOUSPOOL && \
+BPRT2.STARTINGPOOL <= 836.01]
+#       Use falling curve
+#        ::SETRELEASE   BPRT2   FALLCURVE
+        ::SETRELEASE   BPRT2   FALL2
+       [BPRT2.STARTINGPOOL < BPRT2.PREVIOUSPOOL &&  \
+       (BPRT2.STARTINGPOOL > 836.01 && BPRT2.STARTINGPOOL <= 839.5)]
+         ::SETMAX  BPRT2  INFMIN
+#      [BPRT2.STARTINGPOOL < 836.0 && BPRT2.STARTINGPOOL \
+#      < BPRT2.PREVIOUSPOOL && BPRT2.STARTINGINFLOW - \
+#        BPRT2.PREVIOUSINFLOW > -100]
+#        ::SETMAX      BPRT2    HOLD2
+      [TRUE]
+      ::ADJUST   BPRT2   POOL
+ENDRULES
+ENDRES-J

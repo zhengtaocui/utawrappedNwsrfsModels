@@ -1,0 +1,22 @@
+#Thu Aug 05 13:17:37 EDT 2010
+dataTypeFileName=../nwsrfs_datatype_mapping_file.txt
+debugFlag=0
+diagFileName=./testData/pllc1_regCS/diag.txt
+julianDayForEndOfRun=39463
+julianDayForLastObsDate=39463
+julianDayForStartOfDriverTsData=39450
+julianDayForStartOfRun=39450
+julianHourForLastObsDate=18
+julianHourForOfEndOfRun=18
+julianHourForStartOfDriverTsData=24
+julianHourForStartOfRun=18
+localHourOffset=-8
+modFileName=./testData/pllc1_regCS/mods.txt
+outputStateFileName=./testData/pllc1_regCS/statesO.txt
+outputTsFileName=./testData/pllc1_regCS/output.txt
+paramFileName=./testData/pllc1_regCS/params.txt
+prevParamsInfo=PARAMS_UNCHANGED
+ressnglTechnique=1
+startOfDay=22
+stateFileName=./testData/pllc1_regCS/statesI.txt
+tsFileName=./testData/pllc1_regCS/ts.txt

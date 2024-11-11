@@ -1,0 +1,21 @@
+#Fri Apr 30 17:29:30 GMT 2010
+dataTypeFileName=../nwsrfs_datatype_mapping_file.txt
+debugFlag=4
+diagFileName=./testData/morw1/diag.txt
+julianDayForEndOfRun=40887
+julianDayForLastObsDate=40287
+julianDayForStartOfDriverTsData=40288
+julianDayForStartOfRun=40287
+julianHourForLastObsDate=24
+julianHourForOfEndOfRun=24
+julianHourForStartOfDriverTsData=6
+julianHourForStartOfRun=24
+localHourOffset=0
+modFileName=./testData/morw1/mods.txt
+outputStateFileName=./testData/morw1/statesO.txt
+outputTsFileName=./testData/morw1/outputs.txt
+paramFileName=./testData/morw1/params.txt
+prevParamsInfo=PARAMS_UNCHANGED
+startOfDay=12
+stateFileName=./testData/morw1/statesI.txt
+tsFileName=./testData/morw1/ts.txt

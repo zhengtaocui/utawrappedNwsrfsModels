@@ -1,0 +1,33 @@
+TITLE  'LEWIS RES SYSTEM    '
+UNITS  ENGLISH 
+INFLOW
+TIME-SERIES
+INSTQI2   MEWW1N    QINE   6
+ENDTS
+CARRYOVER
+Q-INST       3493.
+ENDCO
+ENDINFLW
+SAR
+PARMS
+ELVSSTOR       0.00    100.00                                          &
+                 0.  1578950.                                           
+MAXEL     100.00
+MINEL       1.00
+MINQREL         1.
+ENDP
+TIME-SERIES
+INSTQO1   MEWW1     SQIB   6
+INSTQO2   MEWW1     QINE   6
+POOL      MEWW1N    PELE   6
+STORAGE   MEWW1N    RSTE   6
+OBSQO     MEWW1     QIN    6
+OBSH      MEWW1N    PELV   6
+ENDTS
+CARRYOVER
+Q-INST       2818.
+POOL         93.29
+STORAGE   1473047.
+ENDCO
+ENDSAR
+END

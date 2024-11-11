@@ -1,0 +1,22 @@
+#Fri Aug 16 17:31:06 GMT 2013
+dataTypeFileName=../nwsrfs_datatype_mapping_file.txt
+debugFlag=0
+diagFileName=./testData/wdrp1_fb1199/diag.txt
+julianDayForEndOfRun=51500
+julianDayForLastObsDate=51500
+julianDayForStartOfDriverTsData=40542
+julianDayForStartOfRun=40542
+julianHourForLastObsDate=6
+julianHourForOfEndOfRun=6
+julianHourForStartOfDriverTsData=18
+julianHourForStartOfRun=12
+localHourOffset=-5
+modFileName=./testData/wdrp1_fb1199/mods.txt
+outputStateFileName=./testData/wdrp1_fb1199/statesO.txt
+outputTsFileName=./testData/wdrp1_fb1199/output.txt
+paramFileName=./testData/wdrp1_fb1199/params.txt
+prevParamsInfo=PARAMS_UNCHANGED
+ressnglTechnique=1
+startOfDay=12
+stateFileName=./testData/wdrp1_fb1199/statesI.txt
+tsFileName=./testData/wdrp1_fb1199/ts.txt

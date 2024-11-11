@@ -1,0 +1,330 @@
+RES-J       SACN6
+ ################################################################{
+TIMESERIES
+TIMESTEP  6
+   INPUT  INFLOW   SQIN  6  TOT_INFL
+   INPUT  SACN6SIX PELV  6  OBS_ELEV
+   INPUT  HDYN6HUD QINE  6  HADLYHUD
+   INPUT  ADJREL RQOT   6 OBSRELEASE   #  observed
+   OUTPUT HDLN6HUD SQIN  6  SIM_RELS
+   OUTPUT SACN6HUD SSTG  6  SIM_POOL
+   OUTPUT TOTHADLY SQIN  6  SAC_HUD_TOTL
+ENDTIMESERIES
+ TOPOLOGY
+   RESERVOIR   SACRES
+   NODE   SAC_HADLEY BELOW SACRES
+   NODE   HUDSN_HADLY
+   NODE   SACN_HUDSN BELOW SAC_HADLEY BELOW HUDSN_HADLY
+ ENDTOPOLOGY
+ PARAMETERS
+   UNITS   ENGLISH
+     RESERVOIR  SACRES
+       TSINPUT   INFLOW   TOT_INFL
+       TSOUTPUT  RELEASE  SIM_RELS
+       TSOUTPUT  POOL     SIM_POOL
+         TABLE   ELEV_STOR
+         735.0    1.0
+         736.0    13315.
+         738.0    42011.
+         740.0    73462.
+         742.0    107208.4
+         744.0    143021.1
+         746.0    180670.3
+         748.0    219697.
+         750.0    260330.6
+         752.0    302341.6
+         754.0    345500.4
+         756.0    389807.2
+         758.0    435491.3
+         760.0    482323.2
+         762.0    530303.
+         764.0    579660.2
+         766.0    629935.7
+         768.0    681129.5
+         770.0    733700.6
+         772.0    787190.1
+         775.0    869146.
+         ENDTABLE
+INITIALPOOL  763.019685
+INITIALRELEASE  48.827913
+INITIALWITHDRAW  0.000000
+       MINPOOL         740.0
+       MINRELEASE      10.
+INITIALINFLOW  9523.484126
+PREVIOUSRELEASE  50.381079
+PREVIOUSPOOL  762.799869
+PREVIOUSWITHDRAW  0.000000
+PREVIOUSINFLOW  9116.089275
+    ENDRESERVOIR
+# *** THE NORMAL GATES SETRELEASE (BELOW) IS FOR THE TYPICAL "SUNNY \
+DAY"
+# *** RELEASES FROM THE DAM.
+    SETRELEASE  SACRES  NORML_GATES
+    TSINPUT OBSERVEDRELEASE OBSRELEASE
+      VALUES
+      ELEV   730.     740.     745.     748.     752.     754.     \
+             756.     758.     760.     762.     764.     766.     \
+             768.     769.     770.     771.     771.5    772.     \
+             772.5    773.5    774.9                               \
+      ENDELEV
+      01/01  1000.    1000.    1000.    1100.    1200.    1500.    \
+             2000.    3000.    3500.    4000.    4000.    4000.    \
+             4000.    4000.    4200.    4400.    5000.    6000.    \
+             11000.   16000.   21000.
+      02/01  1000.    1000.    1400.    1800.    3200.    3600.    \
+             4000.    4200.    4400.    4600.    4800.    5000.    \
+             5200.    5300.    5400.    5600.    5800.    6500.    \
+             11000.   16000.   21000.
+      03/15  1000.    1600.    2400.    3200.    3800.    4000.    \
+             4000.    4000.    4200.    4200.    4400.    4700.    \
+             5000.    5000.    5400.    5400.    6000.    6500.    \
+             11000.   16000.   21000.
+      04/15  200.     200.     200.     200.     200.     200.     \
+             300.     400.     500.     600.     800.     1200.    \
+             1600.    2500.    3500.    4500.    6000.    7000.    \
+             8000.    10000.   21000.
+      06/15  1000.    1000.    1000.    1000.    1000.    1000.    \
+             1000.    1000.    1000.    1000.    1000.    1200.    \
+             1400.    1800.    5000.    7000.    8000.    8500.    \
+             9000.    9500.    21000.
+      08/01  1000.    1000.    1000.    1000.    1000.    1000.    \
+             1200.    1400.    1500.    1600.    1700.    1800.    \
+             2000.    2600.    4000.    6000.    8000.    10000.   \
+             11500.   16000.   21000.
+      09/01  1000.    1000.    1000.    1000.    1000.    1300.    \
+             1600.    1800.    2000.    2000.    2000.    2200.    \
+             2200.    2400.    2600.    3400.    4200.    6000.    \
+             10000.   16000.   21000.
+      10/15  1000.    1000.    1000.    1000.    1250.    1500.    \
+             1700.    1850.    2000.    2200.    3000.    3500.    \
+             4000.    4000.    4000.    5000.    6000.    8000.    \
+             10000.   16000.   21000.
+      12/01  1000.    1000.    1400.    1500.    1600.    1700.    \
+             2000.    3400.    3600.    3800.    3800.    4000.    \
+             4000.    4000.    4000.    4400.    4800.    7000.    \
+             10000.   16000.   21000.
+      ENDVALUES
+      INTERPOLATE ALL
+BLEND  0  1
+BLENDTS  0  1
+   ENDSETRELEASE
+# *** THE HOLD_FLOOD SETRELEASE (BELOW) IS FOR OCCASIONAL STORMS AND
+# *** SNOWMELT EVENTS HAPPENING IN THE EARLIER PART OF THE YEAR,
+# *** USUALLY PRIOR TO SPRING RUNOFF, WHEN THE POOL IS LOW.
+    SETRELEASE  SACRES  HOLD_FLOOD
+    TSINPUT OBSERVEDRELEASE OBSRELEASE
+      VALUES
+      ELEV   730.     745.     749.     752.     754.     756.      \
+ \
+             758.     760.     763.     766.     768.     769.      \
+ \
+             770.     771.     771.5    772.     772.5    773.5     \
+ \
+             774.9                                                  \
+ \
+      ENDELEV
+      01/01  20.      20.      20.      20.      20.      20.       \
+ \
+             20.      20.      20.      40.      80.      100.      \
+ \
+             200.     3800.    4200.    5000.    13250.   16000.    \
+ \
+             21000.
+      04/15  20.      20.      20.      20.      20.      40.       \
+ \
+             60.      100.     500.     1000.    1500.    3500.     \
+ \
+             4000.    4500.    5000.    5500.    8000.    14000.    \
+ \
+             21000.
+      06/01  20.      20.      20.      20.      20.      20.       \
+ \
+             20.      20.      40.      60.      80.      500.      \
+ \
+             4000.    4500.    7500.    8500.    10000.   16000.    \
+ \
+             21000.
+      ENDVALUES
+      INTERPOLATE  ALL
+BLEND  0  1
+BLENDTS  0  1
+   ENDSETRELEASE
+# *** THE HOLD_SUM_FAL SETRELEASE (BELOW) IS FOR THUNDERSTORMS AND
+# *** OTHER EVENTS HAPPENING IN THE LATER PART OF THE YEAR,
+# *** USUALLY WHEN THE POOL IS HIGH OR RECEDING IN THE FALL. THE FLOW
+# *** CONDITIONS THAT TRIGGER THE OPERATION ARE SOMEWHAT DIFFERENT
+# *** THAN IN THE SPRING. THE JAN AND APRIL VALUES ARE FOR 1) RES-J
+# *** REQUIREMENTS, AND 2) TO SEGUE INTO MAY, RESPECTIVELY.
+    SETRELEASE  SACRES  HOLD_SUM_FAL
+    TSINPUT OBSERVEDRELEASE OBSRELEASE
+      VALUES
+      ELEV   730.     745.     749.     752.     754.     756.      \
+ \
+             758.     760.     763.     766.     768.     769.      \
+ \
+             770.     771.     771.5    772.     772.5    773.5     \
+ \
+             774.9                                                  \
+ \
+      ENDELEV
+      01/01  20.      20.      20.      20.      20.      20.       \
+ \
+             20.      20.      20.      40.      80.      100.      \
+ \
+             200.     5500.    11500.   12250.   13250.   16000.    \
+ \
+             21000.
+      04/15  20.      20.      20.      20.      20.      40.       \
+ \
+             60.      100.     500.     1500.    2000.    3000.     \
+ \
+             3500.    6500.    7000.    7700.    8500.    9500.     \
+ \
+             21000.
+      06/01  20.      20.      20.      20.      20.      20.       \
+ \
+             20.      20.      40.      60.      80.      200.      \
+ \
+             800.     6500.    7000.    7700.    8500.    10000.    \
+ \
+             21000.
+      07/01  20.      20.      20.      20.      20.      20.       \
+ \
+             20.      20.      40.      60.      80.      200.      \
+ \
+             600.     5500.    7000.    10000.   13250.   16000.    \
+ \
+             21000.
+      09/01  20.      20.      20.      20.      20.      20.       \
+ \
+             20.      20.      40.      60.      80.      100.      \
+ \
+             200.     400.     8000.    10000.   12000.   16000.    \
+ \
+             21000.
+      ENDVALUES
+      INTERPOLATE  ELEV
+BLEND  0  1
+BLENDTS  0  1
+   ENDSETRELEASE
+# *** THE SETRELEASE SPRING_RISE (BELOW) IS FOR SIMULATING THE \
+SEASONAL
+# *** RAISING OF THE POOL ELEVATION IN THE SPRING, WHICH IS DONE BY
+# *** RETAINING LARGE SNOWMELT INFLOWS. THIS RISE IS NOT TIMED
+# *** CONSISTENTLY, BUT IS DONE OPPORTUNISTICALLY ON THE BASIS OF
+# *** SNOWPACK MEASUREMENTS AND MELT PREDICTIONS (AS STATED IN THE
+# *** OPERATOR'S DOCUMENTATION).
+    SETRELEASE  SACRES  SPRING_RISE
+    TSINPUT OBSERVEDRELEASE OBSRELEASE
+      VALUES
+      ELEV   745.     750.     755.     760.     765.               \
+ \
+             766.     767.     768.     769.     770.               \
+ \
+             771.     771.5    772.     772.5    773.5              \
+ \
+             774.9                                                  \
+ \
+      ENDELEV
+      01/01  300.     300.     300.     300.     300.               \
+ \
+             300.     300.     300.     300.     300.               \
+ \
+             5500.    11500.   12250.   13250.   16000.             \
+ \
+             21000.
+      03/01  20.      500.     1000.    2000.    2000.              \
+ \
+             2000.    4000.    4000.    4000.    4000.              \
+ \
+             4500.    6000.    7000.    8000.    14000.             \
+ \
+             21000.
+      03/15  20.      20.      2200.    3500.    4000.              \
+ \
+             4000.    4000.    4000.    4000.    4000.              \
+ \
+             4500.    6000.    7000.    8000.    14000.             \
+ \
+             21000.
+      04/01  20.      20.      400.     1000.    4000.              \
+ \
+             4000.    4000.    4000.    4200.    4400.              \
+ \
+             4600.    6000.    7000.    8000.    14000.             \
+ \
+             21000.
+      04/07  20.      20.      20.      20.      20.                \
+ \
+             20.      20.      40.      60.      80.                \
+ \
+             400.     4400.    8500.    10000.   16000.             \
+ \
+             21000.
+      04/15  20.      20.      20.      20.      20.                \
+ \
+             20.      20.      40.      60.      80.                \
+ \
+             400.     4400.    8500.    10000.   16000.             \
+ \
+             21000.
+      05/01  20.      20.      20.      20.      20.                \
+ \
+             20.      20.      1500.    2000.    4000.              \
+ \
+             6000.    7500.    8500.    10000.   16000.             \
+ \
+             21000.
+      ENDVALUES
+      INTERPOLATE  ALL
+BLEND  0  1
+BLENDTS  0  1
+   ENDSETRELEASE
+   ADJUST SACRES ADJ_SACRES
+       TSINPUT OBSERVEDPOOL OBS_ELEV
+   ADJSIM ON
+   ENDADJUST
+   NODE   SAC_HADLEY BELOW SACRES
+   DISCHARGE 48.827913
+   PREVIOUSDISCHARGE 50.381079
+   INITIALINFLOW 48.827913
+   PREVIOUSINFLOW 50.381079
+   INITIALDIVERSION 0.000000
+   PREVIOUSDIVERSION 0.000000
+   ENDNODE
+   NODE   HUDSN_HADLY
+     TSINPUT  INFLOW   HADLYHUD
+     TSOUTPUT OUTFLOW  HADLYHUD
+   DISCHARGE 8244.291415
+   PREVIOUSDISCHARGE 8105.639722
+   INITIALINFLOW 8244.291415
+   PREVIOUSINFLOW 8105.639722
+   INITIALDIVERSION 0.000000
+   PREVIOUSDIVERSION 0.000000
+   ENDNODE
+   NODE   SACN_HUDSN BELOW SAC_HADLEY BELOW HUDSN_HADLY
+     TSOUTPUT OUTFLOW  SAC_HUD_TOTL
+   DISCHARGE 8293.117209
+   PREVIOUSDISCHARGE 8156.022884
+   INITIALINFLOW 8293.117209
+   PREVIOUSINFLOW 8156.022884
+   INITIALDIVERSION 0.000000
+   PREVIOUSDIVERSION 0.000000
+   ENDNODE
+ENDPARAMETERS
+RULES
+ [TRUE]
+   ::SETRELEASE  SACRES   NORML_GATES
+ [DATE > 02/15 && DATE <= 05/01 && SACRES.PREVIOUSPOOL < 768.0  && \
+  HUDSN_HADLY.PREVIOUSINFLOW > 5000. ]
+   ::SETRELEASE  SACRES   SPRING_RISE
+ [DATE <= 05/01 && HUDSN_HADLY.PREVIOUSINFLOW > 7500. ]
+   ::SETRELEASE  SACRES   HOLD_FLOOD
+ [DATE > 05/01 && SACRES.PREVIOUSINFLOW > 5500. && \
+  HUDSN_HADLY.PREVIOUSINFLOW > 7000. ]
+   ::SETRELEASE  SACRES   HOLD_SUM_FAL
+ [TRUE]
+  ::ADJUST      SACRES   ADJ_SACRES
+ ENDRULES
+################################################################}
+ENDRES-J

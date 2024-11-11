@@ -1,0 +1,32 @@
+TITLE  'MILNER DIVERSION DAM'
+UNITS  ENGLISH 
+INFLOW
+TIME-SERIES
+INSTQI2   AMFI1R    SQIE   6
+ENDTS
+CARRYOVER
+Q-INST       1183.
+ENDCO
+ENDINFLW
+SAR
+PARMS
+ELVSSTOR       0.00      1.00    100.00                                &
+                 0.     7394.  9934000.                                 
+MAXEL     100.00
+MINEL       1.00
+MINQREL         0.
+ENDP
+TIME-SERIES
+INSTQO1   MILI1     SQIB   6
+INSTQO2   MILI1     QINE   6
+POOL      MILI1     PELE   6
+OBSQO     MILI1     RQOT   6
+OBSH      MLNI1     PELV   6
+ENDTS
+CARRYOVER
+Q-INST       1438.
+POOL         51.80
+STORAGE   5101339.
+ENDCO
+ENDSAR
+END

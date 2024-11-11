@@ -1,0 +1,22 @@
+#Tue Nov 26 10:21:15 EST 2013
+computationDay=20
+computationHrMin=1200
+computationMon=06
+computationYear=2013
+debugFlag=5
+decimalScaleFactor=0
+diagFileName=./testData/nerfc/diag.txt
+forecastTimeUnit=1
+inputNetcdfFile=./testData/nerfc/inputFFG.nc
+latOfFirstGridPoint=42057.0
+lonOfFirstGridPoint=-80005.0
+lonOrigin=-105000
+outputGrib1FilePref=./testData/nerfc/FFGBIN
+processId=151
+projectionType=32
+siteId=KTAR
+subCenterId=158
+timeRangeIndicator=2
+wmoId=ZEGZ98
+xCellSize=4762
+yCellSize=4762

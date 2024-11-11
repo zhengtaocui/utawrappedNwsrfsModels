@@ -1,0 +1,22 @@
+#Tue Nov 04 18:49:01 GMT 2014
+dataTypeFileName=../nwsrfs_datatype_mapping_file.txt
+debugFlag=0
+diagFileName=./testData/ccra1_FB1573/diag.txt
+julianDayForEndOfRun=42023
+julianDayForLastObsDate=41933
+julianDayForStartOfDriverTsData=18263
+julianDayForStartOfRun=18262
+julianHourForLastObsDate=24
+julianHourForOfEndOfRun=24
+julianHourForStartOfDriverTsData=1
+julianHourForStartOfRun=24
+localHourOffset=-6
+modFileName=./testData/ccra1_FB1573/mods.txt
+outputStateFileName=./testData/ccra1_FB1573/statesO.txt
+outputTsFileName=./testData/ccra1_FB1573/output.txt
+paramFileName=./testData/ccra1_FB1573/params.txt
+prevParamsInfo=PARAMS_UNCHANGED
+ressnglTechnique=1
+startOfDay=12
+stateFileName=./testData/ccra1_FB1573/statesI.txt
+tsFileName=./testData/ccra1_FB1573/ts.txt

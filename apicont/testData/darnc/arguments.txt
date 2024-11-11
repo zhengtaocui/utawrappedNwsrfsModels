@@ -1,0 +1,21 @@
+#Thu May 13 19:51:07 GMT 2010
+dataTypeFileName=../nwsrfs_datatype_mapping_file.txt
+debugFlag=4
+diagFileName=./testData/darnc/diag.txt
+julianDayForEndOfRun=34064
+julianDayForLastObsDate=34058
+julianDayForStartOfDriverTsData=34058
+julianDayForStartOfRun=34057
+julianHourForLastObsDate=24
+julianHourForOfEndOfRun=24
+julianHourForStartOfDriverTsData=6
+julianHourForStartOfRun=24
+localHourOffset=0
+modFileName=./testData/darnc/mods.txt
+outputStateFileName=./testData/darnc/statesO.txt
+outputTsFileName=./testData/darnc/output.txt
+paramFileName=./testData/darnc/params.txt
+prevParamsInfo=PARAMS_UNCHANGED
+startOfDay=12
+stateFileName=./testData/darnc/statesI.txt
+tsFileName=./testData/darnc/ts.txt

@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="UTF-8"?><State xmlns="http://www.wldelft.nl/fews/PI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="1.2" xsi:schemaLocation="http://www.wldelft.nl/fews/PI pi_modelparameters.xsd"><stateId>warm</stateId><stateName>warm</stateName><timeZone>0.0</timeZone><dateTime date="2008-05-03" time="12:00:00"></dateTime><stateLoc type="file"><readLocation>Modules/ssarresv/qbyq2_0508/states/statesI.txt</readLocation><writeLocation>Modules/ssarresv/qbyq2_0508/output/statesO.txt</writeLocation></stateLoc>
+</State>

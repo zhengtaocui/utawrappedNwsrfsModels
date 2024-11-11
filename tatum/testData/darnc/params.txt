@@ -1,0 +1,5 @@
+ROUTE DARNC TO RESV   DARNC    QINE    6  DARNCRTD SQIN    6    1    1
+     5.010
+     0.000     0.300     0.500     0.200     0.000
+     4.192     4.198     4.204     4.221
+ 

@@ -1,0 +1,26 @@
+#!/usr/bin/ksh
+usage="USAGE: run.lagk basin_name\n"
+set -o xtrace
+if [[ $# -eq 0 ]]
+then
+    print "\n$usage"
+    exit 0
+fi
+currentDir=$PWD
+progname=${PWD##*/}
+echo "Basin name="$1
+
+dirname=bin
+ARGUMENTS_FILE=$currentDir/testData/$1/arguments.txt
+
+# rm old files
+rm -f $currentDir/testData/$1/output.txt $currentDir/testData/$1/diags.txt $currentDir/testData/$1/outputst.txt
+
+echo
+$dirname/$progname $ARGUMENTS_FILE
+
+echo
+diff $currentDir/testData/$1/output.txt $currentDir/testData/$1/output.txt.orig
+diff $currentDir/testData/$1/outputst.txt $currentDir/testData/$1/outputst.txt.orig
+echo
+ 

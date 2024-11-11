@@ -1,0 +1,20 @@
+#Thu May 28 12:37:01 EDT 2009
+dataTypeFileName=../../../ohd-common-chps/ohdcommonchps/utils/nwsrfs_datatype_mapping_file.txt
+debugFlag=4
+diagFileName=./testData/crna2/diag.txt
+julianDayForEndOfRun=39705
+julianDayForLastObsDate=39700
+julianDayForStartOfDriverTsData=39681
+julianDayForStartOfRun=39680
+julianHourForLastObsDate=24
+julianHourForOfEndOfRun=24
+julianHourForStartOfDriverTsData=6
+julianHourForStartOfRun=24
+localHourOffset=0
+outputStateFileName=./testData/crna2/output_states.txt
+outputTsFileName=./testData/crna2/output_ts.txt
+paramFileName=./testData/crna2/params.txt
+prevParamsInfo=PARAMS_UNCHANGED
+stateFileName=./testData/crna2/statesI.txt
+tsFileName=./testData/crna2/ts.txt
+startOfDay=12

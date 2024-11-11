@@ -1,0 +1,222 @@
+GENERAL
+TITLE 'EVERETT DAM         '
+UNITS ENGLISH ACFT
+PARMS
+ELVSSTOR         325.00     340.00     344.00     348.00     352.00    &
+356.00     360.00     364.00     368.00     372.00    &
+376.00     380.00     384.00     388.00     392.00    &
+396.00     400.00     404.00     408.00     412.00    &
+416.00     420.00                                     &
+0.00    1000.00    1450.00    2300.00    3200.00    &
+4300.00    5690.00    7300.00    9100.00   11700.00    &
+14750.00   18500.00   23000.00   28000.00   34000.00    &
+41000.00   48500.00   56500.00   65500.00   75600.00    &
+86500.00   98500.00
+INTERP LOG
+ENDP
+TIME-SERIES
+INSTQIN  WERN3RQI SQIN  6
+MEANQIN  WERN3IN  SQME  6
+MEANQOUT WERN3OUT SQME  6
+INSTQOUT WERN3MER SQIN  6
+POOL     WERN3MER SPEL  6
+STORAGE  WERN3MER SRSO  6
+ENDTS
+CARRYOVER
+INFLOW      219.28
+Q-MEAN      835.20
+Q-INST      511.89
+POOL0      350.49
+POOL1      349.86
+STORAGE     2683.01
+ENDCO
+ENDGENL
+SPECIFIC
+SETQ(1)
+PARMS
+QVALUE        1.00 MEAN
+ENDP
+ENDSETQ
+SETMIN(1)
+PARMS
+TYPE INSTQ
+ENDP
+ENDSMIN
+RULECURVE(1)
+PARMS
+CURVE                1        60       120       150       220         &
+250       330                                       &
+345.00     344.00     343.00     341.00     341.00    &
+343.00     345.00
+RULETIME    12
+BLEND     4
+QMAX      300.18
+ENDP
+ENDRULE
+RULEADJ(1)
+PARMS
+CURVE    RULECURVE(1)
+PERIODS     2
+ELEVDIFF        1.00
+MAXQI      200.00
+ENDP
+TIME-SERIES
+ELEV WERN3    PELV  6
+ENDTS
+CARRYOVER
+MSNG         23
+DEV                0.00       0.00
+ENDCO
+ENDRADJ
+SPILLWAY(1)
+PARMS
+TYPE UNC
+CREST      418.00
+ELVSQ            418.00     419.00     420.00                          &
+0.00     600.00    1700.00
+INTERP LOG
+QGEN        0.00
+QSLUICE        0.00
+ENDP
+CARRYOVER
+OLDQ      835.20
+ENDCO
+ENDSPWY
+RAINEVAP(1)
+PARMS
+EVAP      0.000     0.000     1.200     1.200     1.200     1.200      &
+1.200     1.200     1.200     1.200     0.700     0.000
+DIST   0.250000  0.250000  0.250000  0.250000
+ENDP
+TIME-SERIES
+PCPN WERN3MER MAP   6
+ENDTS
+ENDRAIN
+STPOOLQ(1)
+PARMS
+GAGE1 TRIB
+LAG     6
+CONTROL1        499.00     500.00   21999.00   22000.00   25000.00    &
+26500.00                                                &
+1500.00   -1073.00   -1073.00     250.00     250.00    &
+100.00
+CONTROL2        499.00     500.00   23999.00   24000.00   28999.00    &
+29000.00   30000.00   31500.00                          &
+1500.00   -1073.00   -1073.00   -1073.00   -1073.00    &
+250.00     250.00     100.00
+RISING           340.00     418.00                                     &
+1         1
+FALLING          340.00     418.00                                     &
+2         2
+LAG/K
+RES-SNGL QINE  6                      0     0 METR 0.00       0.0
+6.000
+0.000
+3
+13.742           6.000           0.000           0.000 X
+0.000           0.000
+13.940
+ENDP
+TIME-SERIES
+LOCAL1 GOFN3MER SQIN  6
+ENDTS
+CARRYOVER
+GAGE1 15633.306
+RATING1     0.000 15633.306  -120.851   0
+ENDCO
+ENDSTPQ
+STPOOLQ(2)
+PARMS
+GAGE1 TRIB
+LAG     6
+CONTROL1        499.00     500.00   23999.00   24000.00   25000.00    &
+26500.00                                                &
+1500.00   -1073.00   -1073.00     250.00     250.00    &
+100.00
+CONTROL2        499.00     500.00   23999.00   24000.00   28999.00    &
+29000.00   30000.00   31500.00                          &
+1500.00   -1073.00   -1073.00   -1072.00   -1072.00    &
+250.00     250.00     100.00
+RISING           340.00     418.00                                     &
+1         1
+FALLING          340.00     418.00                                     &
+2         2
+LAG/K
+RES-SNGL QINE  6                      0     0 METR 0.00       0.0
+6.000
+0.000
+3
+13.742           6.000           0.000           0.000 X
+0.000           0.000
+13.940
+ENDP
+TIME-SERIES
+LOCAL1 GOFN3MER SQIN  6
+ENDTS
+CARRYOVER
+GAGE1 15633.306
+RATING1     0.000 15633.306  -120.851   0
+ENDCO
+ENDSTPQ
+POOLQ(1)
+PARMS
+POOLVSQ          340.00     342.00     345.00     350.00     355.00    &
+365.00     370.00     375.00     380.00     385.00    &
+390.00     395.00     400.00     405.00     410.00    &
+418.00                                                &
+1.00     100.00     260.14     300.14     330.14    &
+390.18     410.18     430.18     450.18     470.18    &
+490.18     515.18     535.18     550.18     570.18    &
+600.18
+LINEAR
+ENDP
+ENDPOOLQ
+POOLQ(2)
+PARMS
+POOLVSQ          340.00     345.00     350.00     355.00     360.00    &
+365.00     370.00     375.00     380.00     385.00    &
+390.00     395.00     400.00     405.00     410.00    &
+418.00                                                &
+660.18     780.36     900.36     990.36    1080.36    &
+1170.27    1230.27    1290.27    1350.27    1410.27    &
+1470.27    1500.27    1500.27    1500.27    1500.27    &
+1500.27
+LINEAR
+ENDP
+ENDPOOLQ
+POOLQ(3)
+PARMS
+POOLVSQ          340.00     342.00     345.00     350.00     355.00    &
+365.00     370.00     375.00     380.00     385.00    &
+390.00     395.00     400.00     405.00     410.00    &
+418.00                                                &
+1.00     100.00     420.14     600.14     660.14    &
+780.36     820.36     860.36     900.36     940.36    &
+980.36    1030.36    1070.36    1100.36    1040.36    &
+1200.27
+LINEAR
+ENDP
+ENDPOOLQ
+ADJUST(1)
+TIME-SERIES
+OBSH     WERN3    PELV  6
+ADJH     WERN3MER PELE  6
+ENDTS
+ENDADJ
+ENDSPEC
+RCL
+IF (POOL.LE.341.00) THEN DO SETQ
+ELSEIF (POOL.GT.341.00.AND.POOL.LE.345.00) THEN DO RULECURVE
+DO PASSFLOW
+DO SETMIN
+ELSEIF (POOL.GT.345.00.AND.POOL.LT.350.00) THEN DO POOLQ(3)
+DO PASSFLOW
+DO SETMIN
+ELSEIF (POOL.GE.350.00.AND.POOL.LT.390.00) THEN DO STPOOLQ(2)
+ELSEIF (POOL.GE.390.00.AND.POOL.LT.418.00) THEN DO PASSFLOW
+DO STPOOLQ
+DO SETMIN
+ELSE DO SPILLWAY
+ENDIF
+ENDRCL
+END

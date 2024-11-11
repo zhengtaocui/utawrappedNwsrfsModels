@@ -1,0 +1,80 @@
+LK MERIDITH (MRIT2Q)
+GENERAL
+TITLE 'LAKE MEREDITH       '
+UNITS ENGLISH ACFT
+PARMS
+ELVSSTOR        2813.00    2830.00    2840.00    2850.00    2860.00    &
+                2870.00    2880.00    2890.00    2894.00    2905.00    &
+                2910.00    2920.00    2936.00    2965.00    2980.00    &
+                2990.00    3005.00    3011.00                          &
+                     0.      4519.     17570.     38414.     73443.    &
+                122080.    180870.    249701.    281254.    383776.    &
+                439176.    565736.    807081.   1337046.   1679601.    &
+               1933058.   2358630.   2545194.                           
+INTERP LINEAR
+ENDP
+TIME-SERIES
+INSTQIN  MRIT2    SQIN  6
+MEANQIN  INFLOW   SQME  6
+MEANQOUT OUTFLOW  SQME  6
+INSTQOUT MRIT2    QINE  6
+POOL     POOL     SPEL  6
+ENDTS
+CARRYOVER
+INFLOW        0.00
+Q-MEAN       70.00
+Q-INST       70.00
+POOL0     2861.61
+POOL1     2861.60
+STORAGE    81225.66
+ENDCO
+ENDGENL
+SPECIFIC
+SETQ(1)
+PARMS
+QVALUE        0.00 INST
+ENDP
+ENDSETQ
+SETQ(2)
+PARMS
+QVALUE       70.00 INST
+ENDP
+ENDSETQ
+SETQ(3)
+PARMS
+QVALUE      141.00 INST
+ENDP
+ENDSETQ
+SETQ(4)
+PARMS
+QVALUE     5000.22 INST
+ENDP
+ENDSETQ
+ADJUST(1)
+PARMS
+BLEND     4
+CFACTOR DIFF    
+ENDP
+TIME-SERIES
+OBSQO    MRIT2    RQOT  6
+OBSH     MRIT2    PELV  6
+ADJH     MRIT2    PELE  6
+ENDTS
+CARRYOVER
+QDIFF     6.01
+STEPS      0
+ENDCO
+ENDADJ
+ENDSPEC
+RCL
+SET XA=2860.00                                                          
+SET XB=2920.00                                                          
+SET XC=2941.30                                                          
+DO SETQ                                                                 
+IF (POOL.LE.XA) THEN DO SETQ                                            
+ELSEIF (POOL.GT.XA.AND.POOL.LE.XB) THEN DO SETQ(2)                      
+ELSEIF (POOL.GT.XB.AND.POOL.LE.XC) THEN DO SETQ(3)                      
+ELSE DO SETQ(4)                                                         
+ENDIF                                                                   
+ENDRCL                                                                  
+END

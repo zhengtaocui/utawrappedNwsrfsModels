@@ -1,0 +1,20 @@
+#Tue Feb 08 08:05:52 EST 2011
+dataTypeFileName=./testData/miam7s/nwsrfs_datatype_mapping_file.txt
+debugFlag=0
+diagFileName=./testData/miam7s/diag.txt
+julianDayForEndOfRun=40222
+julianDayForLastObsDate=40222
+julianDayForStartOfDriverTsData=40219
+julianDayForStartOfRun=40218
+julianHourForLastObsDate=24
+julianHourForOfEndOfRun=24
+julianHourForStartOfDriverTsData=6
+julianHourForStartOfRun=24
+localHourOffset=0
+outputStateFileName=./testData/miam7s/outputst.txt
+outputTsFileName=./testData/miam7s/output.txt
+paramFileName=./testData/miam7s/params.txt
+prevParamsInfo=PARAMS_UNCHANGED
+startOfDay=12
+stateFileName=./testData/miam7s/statesI.txt
+tsFileName=./testData/miam7s/ts.txt

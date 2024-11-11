@@ -1,0 +1,20 @@
+#Wed Mar 11 13:24:33 EST 2009
+tsFileName=./testData/wllo1/ts.txt
+paramFileName=./testData/wllo1/params.txt
+stateFileName=./testData/wllo1/statesI.txt
+outputTsFileName=./testData/wllo1/output_ts.txt
+outputStateFileName=./testData/wllo1/output_states.txt
+diagFileName=./testData/wllo1/diag.txt
+debugFlag=4
+julianDayForStartOfRun=39851
+julianHourForStartOfRun=24
+julianDayForStartOfDriverTsData=39852
+julianHourForStartOfDriverTsData=6
+julianDayForEndOfRun=39865
+julianHourForOfEndOfRun=24
+julianDayForLastObsDate=39860
+julianHourForLastObsDate=24
+prevParamsInfo=PARAMS_UNCHANGED
+localHourOffset=0
+dataTypeFileName=../../../ohd-common-chps/ohdcommonchps/utils/nwsrfs_datatype_mapping_file.txt
+startOfDay=12

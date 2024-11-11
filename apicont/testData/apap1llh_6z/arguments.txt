@@ -1,0 +1,22 @@
+#Tue Feb 07 13:31:00 GMT 2012
+dataTypeFileName=../nwsrfs_datatype_mapping_file.txt
+debugFlag=0
+diagFileName=./testData/apap1llh_6z/diag.txt
+julianDayForEndOfRun=40889
+julianDayForLastObsDate=40889
+julianDayForStartOfDriverTsData=40889
+julianDayForStartOfRun=40888
+julianHourForLastObsDate=18
+julianHourForOfEndOfRun=18
+julianHourForStartOfDriverTsData=3
+julianHourForStartOfRun=24
+localHourOffset=0
+modFileName=./testData/apap1llh_6z/mods.txt
+outputStateFileName=./testData/apap1llh_6z/statesO.txt
+outputTsFileName=./testData/apap1llh_6z/output.txt
+paramFileName=./testData/apap1llh_6z//params.txt
+prevParamsInfo=PARAMS_UNCHANGED
+startOfDay=12
+stateFileName=./testData/apap1llh_6z/statesI.txt
+tsFileName=./testData/apap1llh_6z/ts.txt
+mapeTimeStep=6

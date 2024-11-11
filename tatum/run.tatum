@@ -1,0 +1,31 @@
+#!/usr/bin/ksh
+usage="USAGE: run.consuse basin_name\n"
+set -o xtrace
+if [[ $# -eq 0 ]]
+then
+    print "\n$usage"
+    exit 0
+fi
+currentDir=$PWD
+progname=${PWD##*/}
+echo "Basin name="$1
+
+dateString=" 1\n33815\n12\n33815\n18\n34179\n12\n34179\n12\n"
+
+if [[ $1 == "rwdm5" || $1 == "mtnm5" || $1 == "jdnm5" || $1 == "rcki2" ]]
+then
+   dateString="1\n39535\n24\n39536\n6\n39550\n24\n39550\n24\n"
+fi
+
+# rm old files
+rm -f $currentDir/testData/$1/output.txt  $currentDir/testData/$1/outputst.txt $currentDir/testData/$1/diags.txt
+dirname=bin
+ARGUMENTS_FILE=$currentDir/testData/$1/arguments.txt
+
+echo
+#$dirname/$progname $ARGUMENTS_FILE
+valgrind --track-origins=yes --tool=memcheck --leak-check=full --show-reachable=yes $dirname/$progname $ARGUMENTS_FILE
+echo
+diff $currentDir/testData/$1/output.txt $currentDir/testData/$1/output.txt.orig
+diff $currentDir/testData/$1/outputst.txt $currentDir/testData/$1/outputst.txt.orig
+ 

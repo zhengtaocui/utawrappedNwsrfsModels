@@ -1,0 +1,41 @@
+SSARRESV                                                              
+TITLE  'FLATHEAD LAKE       '                                         
+UNITS  ENGLISH                                                        
+INFLOW                                                                
+TIME-SERIES                                                           
+INSTQI2   KERM8I    QINE   6                                          
+ENDTS                                                                 
+CARRYOVER                                                             
+Q-INST       3634.                                                    
+ENDCO                                                                 
+ENDINFLW                                                              
+SAR                                                                   
+PARMS                                                                 
+ELVSSTOR    2878.00   2882.00   2883.00   2884.00   2885.00   2886.00  &
+            2887.00   2888.00   2889.00   2890.00   2895.00   2900.00  &
+            2905.00   2910.00   2915.00   2920.00                      &
+                 0.   454900.   572000.   690700.   810100.   930300.  &
+           1051000.  1172000.  1294000.  1417000.  2045000.  2699000.  &
+           3400000.  4180000.  4950000.  5500000.                       
+QVSEL          500.     1000.     5200.     8000.    11400.    16200.  &
+             21000.    24000.    29000.    37000.    68000.   102000.  &
+            139500.   179000.   224000.   280000.                       
+MAXEL    2893.00                                                      
+MINEL    2883.00                                                      
+MINQREL      1500.                                                    
+ENDP                                                                  
+TIME-SERIES                                                           
+INSTQO1   KERM8     SQIB   6                                          
+INSTQO2   KERM8     QINE   6                                          
+POOL      KERM8     SPEL   6                                          
+STORAGE   KERM8     RSTE   6                                          
+OBSQO     KERM8MRG  RQOT   6                                          
+OBSH      KERM8     FBEL   6                                          
+ENDTS                                                                 
+CARRYOVER                                                             
+Q-INST       4708.                                                    
+POOL       2891.10                                                    
+STORAGE   1555800.                                                    
+ENDCO                                                                 
+ENDSAR                                                                
+END                                                                   

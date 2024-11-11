@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<State xmlns="http://www.wldelft.nl/fews/PI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="1.2" xsi:schemaLocation="http://www.wldelft.nl/fews/PI pi_state.xsd">
+    <stateId>warm</stateId>
+    <stateName>warm</stateName>
+    <timeZone>0</timeZone>
+    <dateTime date="2008-11-19" time="12:00:00"></dateTime>
+    <stateLoc type="file">
+        <readLocation>Modules/sarroute/srgm8_1108_cox_num_of_phases_reduced/states/statesI.txt</readLocation>
+        <writeLocation>Modules/sarroute/srgm8_1108_cox_num_of_phases_reduced/output/statesO.txt</writeLocation>
+    </stateLoc>
+    <stateLoc type="file">
+        <readLocation>Modules/sarroute/srgm8_1108_cox_num_of_phases_reduced/states/params_saved.xml</readLocation>
+        <writeLocation>Modules/sarroute/srgm8_1108_cox_num_of_phases_reduced/output/params_current.xml</writeLocation>
+    </stateLoc>
+</State>

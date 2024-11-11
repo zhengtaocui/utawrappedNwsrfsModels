@@ -1,0 +1,7 @@
+DDCSW    SQIN  6 DDCSWRTD SQIN  6     3     0 ENGL 0.00       0.0
+           9.000           1.000          18.000       100000. X
+           9.000      1000000.
+           9.000
+           0
+STOP
+END

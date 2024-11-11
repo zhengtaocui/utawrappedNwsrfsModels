@@ -1,0 +1,20 @@
+#Mon Jun 15 20:58:12 GMT 2009
+dataTypeFileName=../../../ohd-common-chps/ohdcommonchps/utils/nwsrfs_datatype_mapping_file.txt
+debugFlag=0
+diagFileName=./testData/many_states/diag.txt
+julianDayForEndOfRun=39867
+julianDayForLastObsDate=39862
+julianDayForStartOfDriverTsData=39853
+julianDayForStartOfRun=39852
+julianHourForLastObsDate=24
+julianHourForOfEndOfRun=24
+julianHourForStartOfDriverTsData=1
+julianHourForStartOfRun=24
+localHourOffset=0
+outputStateFileName=./testData/many_states/statesO.txt
+outputTsFileName=./testData/many_states/outputs.txt
+paramFileName=./testData/many_states/params.txt
+prevParamsInfo=PARAMS_UNCHANGED
+stateFileName=./testData/many_states/statesI.txt
+tsFileName=./testData/many_states/ts.txt
+startOfDay=12

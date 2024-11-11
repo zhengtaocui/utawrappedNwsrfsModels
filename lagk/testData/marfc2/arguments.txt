@@ -1,0 +1,20 @@
+#Wed Sep 19 18:08:13 GMT 2012
+dataTypeFileName=./testData/marfc2/nwsrfs_datatype_mapping_file.txt
+debugFlag=0
+diagFileName=./testData/marfc2/diag.txt
+julianDayForEndOfRun=41171
+julianDayForLastObsDate=41166
+julianDayForStartOfDriverTsData=41162
+julianDayForStartOfRun=41161
+julianHourForLastObsDate=24
+julianHourForOfEndOfRun=24
+julianHourForStartOfDriverTsData=6
+julianHourForStartOfRun=24
+localHourOffset=0
+outputStateFileName=./testData/marfc2/outputst.txt
+outputTsFileName=./testData/marfc2/output.txt
+paramFileName=./testData/marfc2/params.txt
+prevParamsInfo=PARAMS_UNCHANGED
+startOfDay=12
+stateFileName=./testData/marfc2/statesI.txt
+tsFileName=./testData/marfc2/ts.txt

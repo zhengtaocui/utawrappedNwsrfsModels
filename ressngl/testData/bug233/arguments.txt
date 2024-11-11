@@ -1,0 +1,22 @@
+#Tue Jun 22 16:07:19 EDT 2010
+ressnglTechnique=0
+dataTypeFileName=../nwsrfs_datatype_mapping_file.txt
+debugFlag=0
+diagFileName=./testData/bug233/diag.txt
+julianDayForEndOfRun=40304
+julianDayForLastObsDate=40294
+julianDayForStartOfDriverTsData=40292
+julianDayForStartOfRun=40291
+julianHourForLastObsDate=24
+julianHourForOfEndOfRun=24
+julianHourForStartOfDriverTsData=1
+julianHourForStartOfRun=24
+localHourOffset=-7
+modFileName=./testData/bug233/mods.txt
+outputStateFileName=./testData/bug233/statesO.txt
+outputTsFileName=./testData/bug233/output.txt
+paramFileName=./testData/bug233/params.txt
+prevParamsInfo=./testData/bug233/params_saved.txt
+startOfDay=12
+stateFileName=./testData/bug233/statesI.txt
+tsFileName=./testData/bug233/ts.txt

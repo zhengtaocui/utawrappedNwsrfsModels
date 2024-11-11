@@ -1,0 +1,21 @@
+#Mon Apr 09 09:23:26 EDT 2012
+dataTypeFileName=../nwsrfs_datatype_mapping_file.txt
+debugFlag=1
+diagFileName=./testData/kerm8/diag.txt
+julianDayForEndOfRun=39384
+julianDayForLastObsDate=39378
+julianDayForStartOfDriverTsData=39376
+julianDayForStartOfRun=39375
+julianHourForLastObsDate=24
+julianHourForOfEndOfRun=24
+julianHourForStartOfDriverTsData=6
+julianHourForStartOfRun=24
+localHourOffset=0
+modFileName=./testData/kerm8/mods.txt
+outputStateFileName=./testData/kerm8/statesO.txt
+outputTsFileName=./testData/kerm8/outputs.txt
+paramFileName=./testData/kerm8/params.txt
+prevParamsInfo=PARAMS_UNCHANGED
+startOfDay=12
+stateFileName=./testData/kerm8/statesI.txt
+tsFileName=./testData/kerm8/ts.txt

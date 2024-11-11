@@ -1,0 +1,59 @@
+LD15-RS KERR (KERO2)
+GENERAL
+TITLE 'ROBERT S. KERR RESER'
+UNITS ENGLISH ACFT
+PARMS
+ELVSSTOR         408.20     430.00     440.00     445.00     450.00    &
+                 454.00     458.00     460.00     462.00     464.00    &
+                 468.00     472.00     478.00     484.00     489.00    &
+                     0.     19256.     60127.    102869.    187643.    &
+                296051.    441004.    525688.    618585.    722364.    &
+                956988.   1224440.   1707640.   2309336.   2883954.     
+INTERP LINEAR
+ENDP
+TIME-SERIES
+INSTQIN  KERO2    SQIN  6
+MEANQIN  INFLOW   SQME  6
+MEANQOUT OUTFLOW  SQME  6
+INSTQOUT KERO2P   QINE  6
+POOL     POOL     SPEL  6
+ENDTS
+CARRYOVER
+INFLOW   141852.22
+Q-MEAN   141200.00
+Q-INST   140554.00
+POOL0      459.54
+POOL1      459.48
+STORAGE   503672.28
+ENDCO
+ENDGENL
+SPECIFIC
+SETQ(1)
+PARMS
+QVALUE TS
+OPTION     0
+ENDP
+TIME-SERIES
+SQTS KERO2    RQOT  6
+ENDTS
+ENDSETQ
+ADJUST(1)
+PARMS
+BLEND     4
+CFACTOR DIFF    
+ENDP
+TIME-SERIES
+OBSQO    KERO2    RQOT  6
+OBSH     KERO2    PELV  6
+ADJH     KERO2    PELE  6
+ENDTS
+CARRYOVER
+QDIFF     6.01
+STEPS      0
+ENDCO
+ENDADJ
+ENDSPEC
+RCL
+DO SETQ                                                                 
+ENDRCL                                                                  
+END

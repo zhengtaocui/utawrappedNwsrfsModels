@@ -1,0 +1,11 @@
+POTTER COUNTY, PA       6       POTTERPA RAIM       POTTERP1 INFW
+  AEI      SASC      SURO GWRO                APIC AEIS           PROT 0
+  IPT      MAPE 1.00
+  POTTERPA    6               
+  POTTERPA  POTTERPA                                             
+  POTTERPA    6  POTTERPA   24                              
+ 1.00 4.1531.000.2700.510 1.50 0.00 0.86
+0.005 0.900.2500.001 0.05 0.00 0.00 10.0 0.95
+ 9.00 1.100.980
+.98600.890 4.00 3.50 0.68
+    1.540418    1.330889    1.052372   0.3795952    5.979461

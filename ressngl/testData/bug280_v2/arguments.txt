@@ -1,0 +1,22 @@
+#Wed Jul 14 11:39:02 EDT 2010
+dataTypeFileName=../nwsrfs_datatype_mapping_file.txt
+debugFlag=0
+ressnglTechnique=1
+diagFileName=./testData/bug280_v2/diag.txt
+julianDayForEndOfRun=40490
+julianDayForLastObsDate=40370
+julianDayForStartOfDriverTsData=40371
+julianDayForStartOfRun=40370
+julianHourForLastObsDate=24
+julianHourForOfEndOfRun=24
+julianHourForStartOfDriverTsData=6
+julianHourForStartOfRun=24
+localHourOffset=-6
+modFileName=./testData/bug280_v2/mods.txt
+outputStateFileName=./testData/bug280_v2/statesO.txt
+outputTsFileName=./testData/bug280_v2/output.txt
+paramFileName=./testData/bug280_v2/params.txt
+prevParamsInfo=PARAMS_UNCHANGED
+startOfDay=12
+stateFileName=./testData/bug280_v2/statesI.txt
+tsFileName=./testData/bug280_v2/ts.txt

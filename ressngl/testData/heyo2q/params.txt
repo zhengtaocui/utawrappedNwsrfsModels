@@ -1,0 +1,72 @@
+HEYBURN LAKE (HEYO2Q)
+GENERAL
+TITLE 'HEYBURN LAKE (DCP)  '
+UNITS ENGLISH ACFT
+PARMS
+ELVSSTOR         730.60     745.00     755.00     760.00     765.00    &
+                 770.00     776.10     780.00     782.00     788.00    &
+                 792.00     796.00     798.00     800.00     802.00    &
+                 805.90                                                &
+                     0.       560.      2783.      5690.     10755.    &
+                 17970.     31077.     42270.     48990.     71820.    &
+                 89750.    110010.    121080.    132800.    145220.    &
+                171590.                                                 
+INTERP LINEAR
+ENDP
+TIME-SERIES
+INSTQIN  HEYO2    SQIN  6
+MEANQIN  INFLOW   SQME  6
+MEANQOUT OUTFLOW  SQME  6
+INSTQOUT OUTFLOW  SQIN  6
+POOL     POOL     SPEL  6
+ENDTS
+CARRYOVER
+INFLOW       45.77
+Q-MEAN       86.40
+Q-INST       88.63
+POOL0      762.39
+POOL1      762.36
+STORAGE     8080.68
+ENDCO
+ENDGENL
+SPECIFIC
+SETQ(1)
+PARMS
+QVALUE        0.00 INST
+ENDP
+ENDSETQ
+SPILLWAY(1)
+PARMS
+TYPE UNC
+CREST      761.50
+ELVSQ            761.50     761.70     761.90     762.10     762.80    &
+                 764.00     765.90     771.50     778.00     784.00    &
+                 788.00     790.00     792.00     795.00     798.00    &
+                 802.00     805.00     805.40                          &
+                   0.00       8.50      27.00      56.00     180.00    &
+                 600.01    1480.02    1910.02    2080.02    2100.03    &
+                7700.00   11400.00   16000.00   25000.00   35600.00    &
+               52301.00   66001.00   68001.00                           
+INTERP LOG
+QGEN        0.00
+QSLUICE        0.00
+ENDP
+CARRYOVER
+OLDQ        0.00
+ENDCO
+ENDSPWY
+ADJUST(1)
+TIME-SERIES
+OBSH     HEYO2    PELV  6
+ADJQO    HEYO2    RQIE  6
+ADJH     HEYO2    PELE  6
+ENDTS
+ENDADJ
+ENDSPEC
+RCL
+SET XA=761.50                                                           
+DO SETQ                                                                 
+IF (POOL.GT.XA) THEN DO SPILLWAY                                        
+ENDIF                                                                   
+ENDRCL                                                                  
+END

@@ -1,0 +1,22 @@
+#Wed Aug 27 13:31:36 GMT 2014
+dataTypeFileName=../nwsrfs_datatype_mapping_file.txt
+debugFlag=9
+diagFileName=./testData/hsjt2_fb1488/work/diag.txt
+julianDayForEndOfRun=40084
+julianDayForLastObsDate=40084
+julianDayForStartOfDriverTsData=21823
+julianDayForStartOfRun=21822
+julianHourForLastObsDate=24
+julianHourForOfEndOfRun=24
+julianHourForStartOfDriverTsData=3
+julianHourForStartOfRun=24
+localHourOffset=-6
+modFileName=./testData/hsjt2_fb1488/work/mods.txt
+outputStateFileName=./testData/hsjt2_fb1488/statesO.txt
+outputTsFileName=./testData/hsjt2_fb1488/output.txt
+paramFileName=./testData/hsjt2_fb1488/work/params.txt
+prevParamsInfo=PARAMS_UNCHANGED
+ressnglTechnique=1
+startOfDay=12
+stateFileName=./testData/hsjt2_fb1488/work/statesI.txt
+tsFileName=./testData/hsjt2_fb1488/work/ts.txt

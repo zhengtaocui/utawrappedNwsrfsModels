@@ -1,0 +1,80 @@
+GENERAL
+TITLE 'WIS                 '
+UNITS ENGLISH ACFT
+PARMS
+ELVSSTOR 892.00     900.00     905.00     910.00     915.00    &
+         919.00     920.00     921.00     922.00     923.00    &
+         924.00     925.00     926.00     927.00     928.00    &
+             0.     32000.    140000.    200000.    270000.    &
+        335000.    352000.    371000.    391000.    411000.    &
+        432000.    460000.    485000.    515000.    550000.
+INTERP LOG
+ENDP
+TIME-SERIES
+INSTQIN  PETW3IN  SQIN  6
+MEANQIN  PETW3IN  SQME  6
+MEANQOUT PETW3OUT SQME  6
+INSTQOUT PETW3OUT SQIN  6
+POOL     PETW3    SPEL  6
+STORAGE  PETW3    SRSO  6
+ENDTS
+CARRYOVER
+INFLOW     2503.47
+Q-MEAN      163.76
+Q-INST      163.76
+POOL0      923.34
+POOL1      923.40
+STORAGE    86459.79
+ENDCO
+ENDGENL
+SPECIFIC
+ADJUST(1)
+TIME-SERIES
+OBSH     PETW3D   PELV  6
+ADJH     PETW3    PELE  6
+ADJQO    PETW3    QINE  6
+ADJQOM   PETW3    RQMP  6
+ADJS     PETW3    RSTE  6
+ENDTS
+ENDADJ
+RULECURVE(1)
+PARMS
+CURVE         1        41        79       121       135         &
+            166       366                                       &
+          923.40     923.40     919.40     923.40     924.00    &
+          923.40     923.40
+RULETIME    12
+BLEND    24
+ENDP
+ENDRULE
+SUMINF(1)
+PARMS
+NORMQ     8000.00
+ELTEST     924
+ENDP
+ENDSUM
+MINQ(1)
+PARMS
+INCOPT     1
+HUPPER     925
+HLOWER     923
+ELVSMAXQ        906.00     908.00     910.00     912.00     914.00    &
+                916.00     918.00     920.00     922.00     924.00    &
+                926.00     928.00                                     &
+                  0.00    5000.00   12500.00   22500.00   37500.00    &
+              55000.00   72500.00   95000.00  120000.00  145000.00    &
+             172500.00  202500.00  
+NPERR    4
+EVOPT     2
+NPERF    4
+TARGETH     RULE
+CURVE RULECURVE(1)
+RULETIME 12
+LOWRLIMQ 20000.0
+ENDP
+ENDMINQ
+ENDSPEC
+RCL
+DO MINQ
+ENDRCL
+END

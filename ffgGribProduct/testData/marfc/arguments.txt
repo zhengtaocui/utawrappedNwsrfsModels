@@ -1,0 +1,22 @@
+#Mon Nov 25 16:13:55 EST 2013
+computationDay=07
+computationHrMin=1200
+computationMon=06
+computationYear=2013
+debugFlag=5
+decimalScaleFactor=0
+diagFileName=./testData/marfc/diag.txt
+forecastTimeUnit=1
+inputNetcdfFile=./testData/marfc/inputFFG.nc
+latOfFirstGridPoint=38025.0
+lonOfFirstGridPoint=-83347.0
+lonOrigin=-105000
+outputGrib1FilePref=./testData/marfc/FFGBIN
+processId=151
+projectionType=32
+siteId=KRHA
+subCenterId=155
+timeRangeIndicator=2
+wmoId=ZEGZ98
+xCellSize=4762
+yCellSize=4762

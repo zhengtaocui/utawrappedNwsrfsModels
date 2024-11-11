@@ -1,0 +1,75 @@
+MARIPOSA RESERVOIR (MPAC1)
+GENERAL
+TITLE 'MARIPOSA RESERVOIR  '
+UNITS ENGLISH ACFT
+PARMS
+ELVSSTOR         365.00     370.00     375.00     380.00     385.00    &
+                 390.00     395.00     400.00     405.00     410.00    &
+                 415.00     420.00     425.00     430.00     435.00    &
+                 440.00     445.00     450.00     455.00     460.00    &
+                   0.00      12.00     150.00     453.00     840.00    &
+                1308.00    1890.00    2620.00    3508.00    4553.00    &
+                5763.00    7173.00    8818.00   10720.00   12876.00    &
+               15300.00   18062.00   21202.00   24762.00   28000.00     
+INTERP LINEAR
+ENDP
+TIME-SERIES
+INSTQIN  MPAC1_1  QINE  1
+MEANQIN  MPAC1_I  AQME  1
+MEANQOUT MPAC1O_1 SQME  1
+INSTQOUT MPAC1O_1 SQIN  1
+POOL     MPAC1_1  SPEL  1
+ENDTS
+CARRYOVER
+INFLOW       63.00
+Q-MEAN      130.04
+Q-INST      129.89
+POOL0      374.95
+POOL1      374.96
+STORAGE      148.90
+ENDCO
+ENDGENL
+SPECIFIC
+POOLQ(1)
+PARMS
+POOLVSQ          370.00     372.00     374.00     376.00     378.00    &
+                 380.00     385.00     390.00     395.00     400.00    &
+                 410.00     420.00     430.00     440.00               &
+                   0.00      45.00     100.00     200.00     285.04    &
+                 350.04     445.04     520.04     590.04     645.04    &
+                 760.08     855.08     932.08     995.08                
+LINEAR
+ENDP
+ENDPOOLQ
+SPILLWAY(1)
+PARMS
+TYPE UNC
+CREST      439.50
+ELVSQ            439.50     440.00     441.00     442.00     443.00    &
+                 444.00     445.00     446.00     448.00     450.00    &
+                 451.00     451.50                                     &
+                 990.00    1495.00    2700.00    4200.00    6000.00    &
+                8100.00   11000.00   14000.00   21000.00   29000.00    &
+               33500.00   35850.00                                      
+INTERP LINEAR
+QGEN        0.00
+QSLUICE      990.00
+ENDP
+CARRYOVER
+OLDQ      130.04
+ENDCO
+ENDSPWY
+ADJUST(1)
+TIME-SERIES
+OBSH     MPAC1NM  SPEL  1
+ADJH     MPAC1_1  PELE  1
+ENDTS
+ENDADJ
+ENDSPEC
+RCL
+IF (POOL.GE.439.50) THEN DO SPILLWAY                                    
+ELSEIF (POOL.GE.370.00) THEN DO POOLQ                                   
+ELSE DO PASSFLOW                                                        
+ENDIF                                                                   
+ENDRCL                                                                  
+END

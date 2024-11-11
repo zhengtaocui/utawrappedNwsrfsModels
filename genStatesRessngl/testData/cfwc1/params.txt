@@ -1,0 +1,93 @@
+BEAR - CAMP FAR WEST (CFWC1)
+GENERAL
+TITLE 'CAMP FAR WEST RESERV'
+UNITS ENGLISH ACFT
+PARMS
+ELVSSTOR         150.00     170.00     200.00     220.00     240.00    &
+                 260.00     270.00     280.00     290.00     300.00    &
+                 302.00     304.00     306.00     308.00     310.00    &
+                 312.00     314.00     316.00     318.00     320.00    &
+                     0.      1400.      7000.     14000.     25800.    &
+                 44000.     55800.     69500.     85600.    104400.    &
+                108700.    113050.    117415.    121800.    126300.    &
+                131000.    136000.    141100.    146200.    151400.     
+INTERP LINEAR
+ENDP
+TIME-SERIES
+INSTQIN  CFWC1    SQIN  6
+MEANQIN  CFWC1_I  SQME  6
+MEANQOUT CFWC1_O  SQME  6
+INSTQOUT CFWC1_O  SQIN  6
+POOL     CFWC1    SPEL  6
+ENDTS
+CARRYOVER
+INFLOW       85.88
+Q-MEAN       79.61
+Q-INST      372.23
+POOL0      300.09
+POOL1      300.09
+STORAGE   104588.45
+ENDCO
+ENDGENL
+SPECIFIC
+SPILLWAY(1)
+PARMS
+TYPE UNC
+CREST      300.00
+ELVSQ            300.00     300.50     301.00     301.50     302.00    &
+                 303.00     304.00     305.00     306.00     307.00    &
+                 308.00     309.00     310.00     311.00     312.00    &
+                 313.00     314.00     315.00     316.00     317.00    &
+                 318.00                                                &
+                  10.00     350.00     900.00    1700.00    2900.00    &
+                5200.00    8000.00   11000.00   15000.00   19000.00    &
+               24000.00   29000.00   34000.00   40000.00   46000.00    &
+               52000.00   58000.00   65000.00   75000.00   86000.00    &
+               98000.00                                                 
+INTERP LINEAR
+QGEN      120.00
+QSLUICE        0.00
+ENDP
+TIME-SERIES
+QGEN     CFWC1_O  RQME  6
+ENDTS
+CARRYOVER
+OLDQ       10.00
+ENDCO
+ENDSPWY
+SETQ(1)
+PARMS
+QVALUE      105.00 MEAN
+ENDP
+ENDSETQ
+SETQ(2)
+PARMS
+QVALUE TS
+OPTION     1
+ENDP
+TIME-SERIES
+SQTS CFWC1_O  RQME  6
+ENDTS
+CARRYOVER
+OLDQ             372.23                                                 
+ENDCO
+ENDSETQ
+RAINEVAP(1)
+PARMS
+EVAP      0.030     0.060     0.120     0.160     0.230     0.640      &
+          1.230     1.690     1.630     0.410     0.090     0.030
+DIST   0.250000  0.250000  0.250000  0.250000
+ENDP
+TIME-SERIES
+PCPN CFWC1RES MAP   6
+ADDQ RAINEVAP SQME  6
+ENDTS
+ENDRAIN
+ENDSPEC
+RCL
+IF (POOL.LT.200.00) THEN DO SETQ                                        
+ELSEIF (POOL.GE.200.00.AND.POOL.LE.300.00) THEN DO SETQ(2)              
+ELSEIF (POOL.GT.300.00) THEN DO SPILLWAY                                
+ENDIF                                                                   
+ENDRCL                                                                  
+END

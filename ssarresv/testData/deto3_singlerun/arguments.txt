@@ -1,0 +1,21 @@
+#Thu Apr 09 16:11:44 EDT 2009
+julianHourForOfEndOfRun=24
+julianDayForEndOfRun=39803
+localHourOffset=0
+dataTypeFileName=../nwsrfs_datatype_mapping_file.txt
+outputTsFileName=./testData/deto3_singlerun/outputs.txt
+julianHourForLastObsDate=24
+julianDayForStartOfRun=39798
+outputStateFileName=./testData/deto3_singlerun/statesO.txt
+prevParamsInfo=PARAMS_UNCHANGED
+modFileName=./testData/deto3_singlerun/mods.txt
+diagFileName=./testData/deto3_singlerun/diag.txt
+julianHourForStartOfRun=24
+julianHourForStartOfDriverTsData=6
+debugFlag=4
+tsFileName=./testData/deto3_singlerun/ts.txt
+julianDayForLastObsDate=39803
+julianDayForStartOfDriverTsData=39799
+paramFileName=./testData/deto3_singlerun/params.txt
+stateFileName=./testData/deto3_singlerun/statesI.txt
+startOfDay=12

@@ -1,0 +1,22 @@
+#Tue Oct 21 19:02:47 GMT 2014
+dataTypeFileName=../nwsrfs_datatype_mapping_file.txt
+debugFlag=0
+diagFileName=./testData/petw3_noMod_fb1354/diag.txt
+julianDayForEndOfRun=41772
+julianDayForLastObsDate=41758
+julianDayForStartOfDriverTsData=41749
+julianDayForStartOfRun=41748
+julianHourForLastObsDate=24
+julianHourForOfEndOfRun=24
+julianHourForStartOfDriverTsData=6
+julianHourForStartOfRun=24
+localHourOffset=-6
+modFileName=./testData/petw3_noMod_fb1354/mods.txt
+outputStateFileName=./testData/petw3_noMod_fb1354/statesO.txt
+outputTsFileName=./testData/petw3_noMod_fb1354/output.txt
+paramFileName=./testData/petw3_noMod_fb1354/params.txt
+prevParamsInfo=./testData/petw3_noMod_fb1354/params_saved.txt
+ressnglTechnique=1
+startOfDay=12
+stateFileName=./testData/petw3_noMod_fb1354/statesI.txt
+tsFileName=./testData/petw3_noMod_fb1354/ts.txt

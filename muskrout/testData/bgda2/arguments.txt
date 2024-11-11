@@ -1,0 +1,20 @@
+#Fri Mar 13 12:44:37 EST 2009
+tsFileName=./testData/bgda2/ts.txt
+paramFileName=./testData/bgda2/params.txt
+stateFileName=./testData/bgda2/statesI.txt
+outputTsFileName=./testData/bgda2/output_ts.txt
+outputStateFileName=./testData/bgda2/output_states.txt
+diagFileName=./testData/bgda2/diag.txt
+debugFlag=4
+julianHourForOfEndOfRun=24
+julianDayForEndOfRun=39705
+julianHourForLastObsDate=24
+julianDayForStartOfRun=39678
+julianHourForStartOfRun=24
+julianHourForStartOfDriverTsData=6
+julianDayForLastObsDate=39700
+julianDayForStartOfDriverTsData=39679
+localHourOffset=0
+prevParamsInfo=PARAMS_UNCHANGED
+dataTypeFileName=../../../ohd-common-chps/ohdcommonchps/utils/nwsrfs_datatype_mapping_file.txt
+startOfDay=12

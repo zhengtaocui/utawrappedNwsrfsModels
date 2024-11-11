@@ -1,0 +1,2 @@
+CAMBRIDGE             CDIO1    QINE    6  CDIO1R   SQIN    6 18.0.0500 1
+59.7382   38.5572

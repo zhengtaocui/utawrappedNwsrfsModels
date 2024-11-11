@@ -1,0 +1,10 @@
+N.BR.POT-KITZMILLER     6       KITM2POT RAIM       KITM2POT INFW                                   
+  WKN      SASC      SURO GWRO                APIC                PROT 0                            
+  KITM2POT    6                                                                                     
+  KITM2SFC  KITM2POT                                                                                
+  KITM2POT    6                                                                                     
+ 1.00 4.0011.000.6000.750 0.60 1.40 0.80                                                            
+0.011 0.900.0900.005 0.05 0.10 8.50 10.0 0.92                                                       
+   9.  31.                                                                                          
+.98000.850 3.50 4.00 0.50                                                                           
+        1.10        0.60        1.87        0.56                                                                                

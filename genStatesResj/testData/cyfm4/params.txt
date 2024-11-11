@@ -1,0 +1,775 @@
+#                                                                       
+TIMESERIES                                                              
+TIMESTEP    6                                                           
+INPUT  CYFM4    RQOT 06 CYFM4_RQOT # Observed Discharge                 
+INPUT  CYFM4    PELV 06 CYFM4_PELV # Observed Pool                      
+INPUT  SPRING_Q SQIN 06 SPRING_Q   # Fraction of the total      \       
+project inflow                                                          
+INPUT  DUMMYIN  SQIN 06 DUMMYIN    # Dummy Inflow                       
+INPUT  CYFM4    SQIN 06 CYFM4IN    # Way Dam Inflow                     
+INPUT  DELTA1   SQIN 06 DELTA1     # Delta Way Dam Inflow               
+INPUT  DELTA2   SQIN 06 DELTA2     # Delta Delta Way Dam Inflow         
+INPUT  CYF_DIFF SQIN 06 CYF_DIFF   # Difference between max and \       
+current SWE.                                                            
+INPUT  SETQ     RQOT 06 SETQ       # Override outflow simulation        
+OUTPUT CYFM4OUT SQIN 06 CYFM4      # Release from CYFM4                 
+OUTPUT CYFM4_P  SPEL 06 CYFM4_P    # CYFM4 pool elevation               
+OUTPUT CYFM4_S  SRSO 06 CYFM4_S    # CYFM4 storage                      
+OUTPUT WHICH_P  SPEL 06 WHICH_P    # WHICH pool elevation               
+OUTPUT WHICH_R  SQIN 06 WHICH_R    # Release from WHICH                 
+OUTPUT TEMPOUT  SQIN 06 TEMPOUT                                         
+ENDTIMESERIES                                                           
+#                                                                       
+TOPOLOGY                                                                
+RESERVOIR  SYN_IN                                                       
+RESERVOIR  SYN_1D                                                       
+RESERVOIR  SYN_2D                                                       
+RESERVOIR  SYN_SWE_DIFF                                                 
+RESERVOIR  SYN_WHICH                                                    
+RESERVOIR  CYFM4                                                        
+NODE       FAKE BELOW SYN_IN BELOW SYN_1D BELOW SYN_2D \                
+BELOW SYN_SWE_DIFF BELOW SYN_WHICH \                                    
+BELOW CYFM4                                                             
+ENDTOPOLOGY                                                             
+#                                                                       
+PARAMETERS                                                              
+UNITS  ENGLISH                                                          
+#                                                                       
+# Way Dam                                                               
+#                                                                       
+RESERVOIR  CYFM4                                                        
+TSINPUT  INFLOW CYFM4IN                                                 
+TSOUTPUT  RELEASE CYFM4                                                 
+TSOUTPUT  POOL CYFM4_P                                                  
+TSOUTPUT  STORAGE CYFM4_S                                               
+TABLE ELEV_STOR                                                         
+1339.30       0.00                                                      
+1340.00     256.00                                                      
+1342.00    1108.00                                                      
+1344.00    2170.00                                                      
+1346.00    3542.00                                                      
+1348.00    5354.00                                                      
+1350.00    7736.00                                                      
+1352.00   10788.00                                                      
+1354.00   14575.00                                                      
+1356.00   19015.00                                                      
+1358.00   24355.00                                                      
+1360.00   30585.00                                                      
+1362.00   37715.00                                                      
+1364.00   45735.00                                                      
+1366.00   54645.00                                                      
+1368.00   64325.00                                                      
+1370.00   74785.00                                                      
+1372.00   86155.00                                                      
+1374.00   98535.00                                                      
+1376.00  111975.00                                                      
+1378.00  126715.00                                                      
+1378.90  134113.00                                                      
+ENDTABLE                                                                
+MINPOOL            1339.3                                               
+MINRELEASE            0.0                                               
+INITIALINFLOW  367.463361                                               
+INITIALPOOL  1373.009843                                                
+INITIALRELEASE  572.074372                                              
+PREVIOUSINFLOW  371.536886                                              
+PREVIOUSPOOL  1373.401247                                               
+PREVIOUSRELEASE  576.693506                                             
+INITIALWITHDRAW  0.000000                                               
+PREVIOUSWITHDRAW  0.000000                                              
+ENDRESERVOIR                                                            
+#                                                                       
+# Synthetic reservoir:  Inflow                                          
+#                                                                       
+RESERVOIR  SYN_IN                                                       
+TSINPUT  INFLOW CYFM4IN                                                 
+TABLE ELEV_STOR                                                         
+1339.30       0.00                                                      
+1340.00     256.00                                                      
+1342.00    1108.00                                                      
+1344.00    2170.00                                                      
+1346.00    3542.00                                                      
+1348.00    5354.00                                                      
+1350.00    7736.00                                                      
+1352.00   10788.00                                                      
+1354.00   14575.00                                                      
+1356.00   19015.00                                                      
+1358.00   24355.00                                                      
+1360.00   30585.00                                                      
+1362.00   37715.00                                                      
+1364.00   45735.00                                                      
+1366.00   54645.00                                                      
+1368.00   64325.00                                                      
+1370.00   74785.00                                                      
+1372.00   86155.00                                                      
+1374.00   98535.00                                                      
+1376.00  111975.00                                                      
+1378.00  126715.00                                                      
+1378.90  134113.00                                                      
+ENDTABLE                                                                
+MINPOOL            1339.3                                               
+MINRELEASE            0.0                                               
+INITIALINFLOW  367.463361                                               
+INITIALPOOL  1374.299541                                                
+INITIALRELEASE  367.463361                                              
+INITIALWITHDRAW  0.000000                                               
+PREVIOUSINFLOW  371.536886                                              
+PREVIOUSPOOL  1374.299541                                               
+PREVIOUSRELEASE  371.536886                                             
+PREVIOUSWITHDRAW  0.000000                                              
+ENDRESERVOIR                                                            
+#                                                                       
+# Synthetic reservoir:  Delta Inflow                                    
+#                                                                       
+RESERVOIR  SYN_1D                                                       
+TSINPUT  INFLOW DELTA1                                                  
+TABLE ELEV_STOR                                                         
+1339.30       0.00                                                      
+1340.00     256.00                                                      
+1342.00    1108.00                                                      
+1344.00    2170.00                                                      
+1346.00    3542.00                                                      
+1348.00    5354.00                                                      
+1350.00    7736.00                                                      
+1352.00   10788.00                                                      
+1354.00   14575.00                                                      
+1356.00   19015.00                                                      
+1358.00   24355.00                                                      
+1360.00   30585.00                                                      
+1362.00   37715.00                                                      
+1364.00   45735.00                                                      
+1366.00   54645.00                                                      
+1368.00   64325.00                                                      
+1370.00   74785.00                                                      
+1372.00   86155.00                                                      
+1374.00   98535.00                                                      
+1376.00  111975.00                                                      
+1378.00  126715.00                                                      
+1378.90  134113.00                                                      
+ENDTABLE                                                                
+MINPOOL            1339.3                                               
+MINRELEASE        -1000.0                                               
+INITIALINFLOW  0.000000                                                 
+INITIALPOOL  1378.667323                                                
+INITIALRELEASE  0.000000                                                
+INITIALWITHDRAW  0.000000                                               
+PREVIOUSINFLOW  0.000000                                                
+PREVIOUSPOOL  1378.667323                                               
+PREVIOUSRELEASE  0.000000                                               
+PREVIOUSWITHDRAW  0.000000                                              
+ENDRESERVOIR                                                            
+#                                                                       
+# Synthetic reservoir:  Delta Delta Inflow                              
+#                                                                       
+RESERVOIR  SYN_2D                                                       
+TSINPUT  INFLOW DELTA2                                                  
+TABLE ELEV_STOR                                                         
+1339.30       0.00                                                      
+1340.00     256.00                                                      
+1342.00    1108.00                                                      
+1344.00    2170.00                                                      
+1346.00    3542.00                                                      
+1348.00    5354.00                                                      
+1350.00    7736.00                                                      
+1352.00   10788.00                                                      
+1354.00   14575.00                                                      
+1356.00   19015.00                                                      
+1358.00   24355.00                                                      
+1360.00   30585.00                                                      
+1362.00   37715.00                                                      
+1364.00   45735.00                                                      
+1366.00   54645.00                                                      
+1368.00   64325.00                                                      
+1370.00   74785.00                                                      
+1372.00   86155.00                                                      
+1374.00   98535.00                                                      
+1376.00  111975.00                                                      
+1378.00  126715.00                                                      
+1378.90  134113.00                                                      
+ENDTABLE                                                                
+MINPOOL            1339.3                                               
+MINRELEASE        -1000.0                                               
+INITIALINFLOW  2.751315                                                 
+INITIALPOOL  1376.022966                                                
+INITIALRELEASE  2.751315                                                
+INITIALWITHDRAW  0.000000                                               
+PREVIOUSINFLOW  5.710386                                                
+PREVIOUSPOOL  1376.022966                                               
+PREVIOUSRELEASE  5.710386                                               
+PREVIOUSWITHDRAW  0.000000                                              
+ENDRESERVOIR                                                            
+#                                                                       
+# Synthetic reservoir:  SWE_DIFF                                        
+#                                                                       
+RESERVOIR  SYN_SWE_DIFF                                                 
+TSINPUT  INFLOW CYF_DIFF                                                
+TSOUTPUT  RELEASE TEMPOUT                                               
+TABLE ELEV_STOR                                                         
+1339.30       0.00                                                      
+1340.00     256.00                                                      
+1342.00    1108.00                                                      
+1344.00    2170.00                                                      
+1346.00    3542.00                                                      
+1348.00    5354.00                                                      
+1350.00    7736.00                                                      
+1352.00   10788.00                                                      
+1354.00   14575.00                                                      
+1356.00   19015.00                                                      
+1358.00   24355.00                                                      
+1360.00   30585.00                                                      
+1362.00   37715.00                                                      
+1364.00   45735.00                                                      
+1366.00   54645.00                                                      
+1368.00   64325.00                                                      
+1370.00   74785.00                                                      
+1372.00   86155.00                                                      
+1374.00   98535.00                                                      
+1376.00  111975.00                                                      
+1378.00  126715.00                                                      
+1378.90  134113.00                                                      
+ENDTABLE                                                                
+MINPOOL            1339.3                                               
+MINRELEASE            0.0                                               
+INITIALINFLOW  0.000000                                                 
+INITIALPOOL  1374.299541                                                
+INITIALRELEASE  0.000000                                                
+INITIALWITHDRAW  0.000000                                               
+PREVIOUSINFLOW  0.000000                                                
+PREVIOUSPOOL  1374.299541                                               
+PREVIOUSRELEASE  0.000000                                               
+PREVIOUSWITHDRAW  0.000000                                              
+ENDRESERVOIR                                                            
+#                                                                       
+# Synthetic reservoir:  Which Conditional?                              
+#                                                                       
+RESERVOIR  SYN_WHICH                                                    
+TSINPUT  INFLOW DUMMYIN                                                 
+TSOUTPUT  RELEASE WHICH_R                                               
+TSOUTPUT  POOL WHICH_P                                                  
+TABLE ELEV_STOR                                                         
+1339.30       0.00                                                      
+1378.90    1000.00                                                      
+ENDTABLE                                                                
+MINPOOL            1339.3                                               
+MINRELEASE            0.0                                               
+INITIALINFLOW  10000.000000                                             
+INITIALPOOL  1373.799869                                                
+INITIALRELEASE  10000.000000                                            
+INITIALWITHDRAW  0.000000                                               
+PREVIOUSINFLOW  10000.000000                                            
+PREVIOUSPOOL  1373.799869                                               
+PREVIOUSRELEASE  10000.000000                                           
+PREVIOUSWITHDRAW  0.000000                                              
+ENDRESERVOIR                                                            
+#                                                                       
+# Synthetic Node                                                        
+#                                                                       
+NODE FAKE                                                               
+   DISCHARGE 10942.289084                                               
+   PREVIOUSDISCHARGE 10953.939330                                       
+   INITIALINFLOW 10942.289084                                           
+   PREVIOUSINFLOW 10953.939330                                          
+   INITIALDIVERSION 0.000000                                            
+   PREVIOUSDIVERSION 0.000000                                           
+ENDNODE                                                                 
+#                                                                       
+# CYFM4 Component Methods                                               
+# -----------------------                                               
+#                                                                       
+SETRELEASE  CYFM4  INFLOW                                               
+TSINPUT  OBSERVEDRELEASE  CYFM4IN                                       
+VALUES                                                                  
+ELEV        1339.3  1378.9  ENDELEV                                     
+01/01_00:00  258.0   258.0                                              
+01/15        226.0   226.0                                              
+02/15        209.0   209.0                                              
+03/15        360.0   360.0                                              
+04/15       1105.0  1105.0                                              
+05/15        662.0   662.0                                              
+06/15        470.0   470.0                                              
+07/15        330.0   330.0                                              
+08/15        266.0   266.0                                              
+09/15        328.0   328.0                                              
+10/15        386.0   386.0                                              
+11/15        414.0   414.0                                              
+12/15        291.0   291.0                                              
+12/31_23:00  258.0   258.0                                              
+ENDVALUES                                                               
+BLENDTS  28  29                                                         
+INTERPOLATE  BOTH                                                       
+ENDSETRELEASE                                                           
+#                                                                       
+SETRELEASE  CYFM4  MIN_Q1                                               
+VALUES                                                                  
+ELEV         1339.3  1378.9  ENDELEV                                    
+01/01_00:00   250.0   250.0                                             
+04/30         250.0   250.0                                             
+05/01         400.0   400.0                                             
+06/30         400.0   400.0                                             
+07/01         300.0   300.0                                             
+07/31         300.0   300.0                                             
+08/01         250.0   250.0                                             
+12/31_23:00   250.0   250.0                                             
+ENDVALUES                                                               
+BLENDTS  28  29                                                         
+INTERPOLATE  BOTH                                                       
+ENDSETRELEASE                                                           
+#                                                                       
+SETRELEASE  CYFM4  SPRING_Q                                             
+TSINPUT  OBSERVEDRELEASE  SPRING_Q                                      
+VALUES                                                                  
+ELEV         1339.3  1378.9  ENDELEV                                    
+01/01_00:00   250.0   250.0                                             
+04/30         250.0   250.0                                             
+05/01         400.0   400.0                                             
+06/30         400.0   400.0                                             
+07/01         300.0   300.0                                             
+07/31         300.0   300.0                                             
+08/01         250.0   250.0                                             
+12/31_23:00   250.0   250.0                                             
+ENDVALUES                                                               
+BLENDTS  28  29                                                         
+INTERPOLATE  BOTH                                                       
+ENDSETRELEASE                                                           
+#                                                                       
+# Original                                                              
+#                                                                       
+# SETRELEASE  CYFM4  RAMP                                               
+# VALUES                                                                
+# ELEV   1369.3 1370.0 1371.0 1372.0  1373.0  1374.0  1375.0  ENDELEV   
+# 06/15     0.0   17.0   43.0   71.0    99.0   128.0   159.0            
+# 07/01     0.0   21.0   51.0   83.0   116.0   151.0   187.0            
+# 07/15     0.0   24.0   60.0   98.0   137.0   178.0   220.0            
+# 08/01     0.0   31.0   77.0  125.0   175.0   227.0   282.0            
+# 08/15     0.0   40.0  100.0  162.0   227.0   295.0   366.0            
+# 09/01     0.0   63.0  156.0  254.0   356.0   462.0   573.0            
+# 09/15     0.0  118.0  293.0  476.0   668.0   867.0  1075.0            
+# 09/30     0.0 1886.0 4687.0 7624.0 10687.0 13871.0 17197.0            
+# ENDVALUES                                                             
+# INTERPOLATE  BOTH                                                     
+# ENDSETRELEASE                                                         
+#                                                                       
+# Multiply days by 0.75                                                 
+#                                                                       
+# SETRELEASE  CYFM4  RAMP                                               
+# VALUES                                                                
+# ELEV   1369.3 1370.0 1371.0 1372.0  1373.0  1374.0  1375.0  ENDELEV   
+# 06/15     0.0   21.0   51.0   83.0   116.0   151.0   187.0            
+# 07/01     0.0   24.0   60.0   97.0   137.0   177.0   220.0            
+# 07/15     0.0   28.0   71.0  115.0   161.0   209.0   259.0            
+# 08/01     0.0   36.0   90.0  147.0   206.0   268.0   332.0            
+# 08/15     0.0   47.0  117.0  191.0   268.0   347.0   430.0            
+# 09/01     0.0   74.0  184.0  299.0   419.0   544.0   674.0            
+# 09/15     0.0  139.0  345.0  561.0   786.0  1020.0  1264.0            
+# 09/30     0.0 2219.0 5514.0 8969.0 12573.0 16319.0 20231.0            
+# ENDVALUES                                                             
+# INTERPOLATE  BOTH                                                     
+# ENDSETRELEASE                                                         
+#                                                                       
+# Multiply days by 0.65-1.0                                             
+#                                                                       
+# SETRELEASE  CYFM4  RAMP                                               
+# VALUES                                                                
+# ELEV   1369.3 1370.0 1371.0 1372.0  1373.0  1374.0  1375.0  ENDELEV   
+# 06/15     0.0   27.0   67.0  109.0   152.0   198.0   245.0            
+# 07/01     0.0   29.0   73.0  118.0   166.0   215.0   267.0            
+# 07/15     0.0   32.0   80.0  130.0   183.0   237.0   294.0            
+# 08/01     0.0   39.0   96.0  156.0   219.0   284.0   352.0            
+# 08/15     0.0   47.0  117.0  191.0   268.0   347.0   430.0            
+# 09/01     0.0   70.0  174.0  282.0   396.0   514.0   637.0            
+# 09/15     0.0  124.0  308.0  502.0   703.0   913.0  1131.0            
+# 09/20     0.0  171.0  426.0  693.0   972.0  1261.0  1563.0            
+# 09/25     0.0  314.0  781.0 1271.0  1781.0  2312.0  2866.0            
+# 09/28     0.0  629.0 1562.0 2541.0  3562.0  4624.0  5732.0            
+# 09/30     0.0 1886.0 4687.0 7624.0 10687.0 13871.0 17197.0            
+# ENDVALUES                                                             
+# INTERPOLATE  BOTH                                                     
+# ENDSETRELEASE                                                         
+#                                                                       
+# Limit release to 1500.0 so you don't get ridiculously                 
+# high values towards the end of the rampdown period when               
+# runoff is occurring.  Chose 1500 because it was about                 
+# half the Peavy Falls Dam capacity and a bit less than                 
+# the Big Q capacity.                                                   
+#                                                                       
+SETRELEASE  CYFM4  RAMP                                                 
+VALUES                                                                  
+ELEV   1369.3 1370.0 1371.0 1372.0  1373.0  1374.0  1375.0  ENDELEV     
+06/15     0.0   27.0   67.0  109.0   152.0   198.0   245.0              
+07/01     0.0   29.0   73.0  118.0   166.0   215.0   267.0              
+07/15     0.0   32.0   80.0  130.0   183.0   237.0   294.0              
+08/01     0.0   39.0   96.0  156.0   219.0   284.0   352.0              
+08/15     0.0   47.0  117.0  191.0   268.0   347.0   430.0              
+09/01     0.0   70.0  174.0  282.0   396.0   514.0   637.0              
+09/15     0.0  124.0  308.0  502.0   703.0   913.0  1131.0              
+09/20     0.0  171.0  426.0  693.0   972.0  1261.0  1500.0              
+09/25     0.0  314.0  781.0 1271.0  1500.0  1500.0  1500.0              
+09/28     0.0  629.0 1500.0 1500.0  1500.0  1500.0  1500.0              
+09/30     0.0 1500.0 1500.0 1500.0  1500.0  1500.0  1500.0              
+12/31     0.0 1500.0 1500.0 1500.0  1500.0  1500.0  1500.0              
+ENDVALUES                                                               
+INTERPOLATE  BOTH                                                       
+ENDSETRELEASE                                                           
+#                                                                       
+SETRELEASE  CYFM4  PASSFLOW                                             
+TSINPUT  OBSERVEDRELEASE  CYFM4IN                                       
+VALUES                                                                  
+ELEV        1339.3  1378.9  ENDELEV                                     
+01/01_00:00  258.0   258.0                                              
+01/15        226.0   226.0                                              
+02/15        209.0   209.0                                              
+03/15        360.0   360.0                                              
+04/15       1105.0  1105.0                                              
+05/15        662.0   662.0                                              
+06/15        470.0   470.0                                              
+07/15        330.0   330.0                                              
+08/15        266.0   266.0                                              
+09/15        328.0   328.0                                              
+10/15        386.0   386.0                                              
+11/15        414.0   414.0                                              
+12/15        291.0   291.0                                              
+12/31_23:00  258.0   258.0                                              
+ENDVALUES                                                               
+INTERPOLATE  BOTH                                                       
+ENDSETRELEASE                                                           
+#                                                                       
+SETELEVATION CYFM4 RULECURVE                                            
+VALUES                                                                  
+01/01_00:00 1372.3                                                      
+02/01       1368.3                                                      
+02/02       1368.3                                                      
+02/27       1359.6                                                      
+02/28       1359.3                                                      
+03/01       1359.3                                                      
+03/02       1359.3                                                      
+04/01       1374.3                                                      
+06/15       1374.3                                                      
+09/30       1369.3                                                      
+12/07       1374.3                                                      
+12/22       1373.4                                                      
+12/31_23:00 1372.3                                                      
+ENDVALUES                                                               
+INTERPOLATE                                                             
+BLENDTS  28  29                                                         
+ENDSETELEVATION                                                         
+#                                                                       
+SETELEVATION CYFM4 MAXPOOL                                              
+VALUES                                                                  
+01/01_00:00 1374.3                                                      
+12/31_23:00 1374.3                                                      
+ENDVALUES                                                               
+INTERPOLATE                                                             
+ENDSETELEVATION                                                         
+#                                                                       
+SETMAX CYFM4 WINTER                                                     
+SETELEVATION  CYFM4  RULECURVE                                          
+SETRELEASE    CYFM4  MIN_Q1                                             
+ENDSETMAX                                                               
+#                                                                       
+SETMAX CYFM4 SPRING_Q                                                   
+SETRELEASE    CYFM4  SPRING_Q                                           
+SETRELEASE    CYFM4  MIN_Q1                                             
+SETELEVATION  CYFM4  MAXPOOL                                            
+ENDSETMAX                                                               
+#                                                                       
+SETMAX CYFM4 SUMMER_CUT1                                                
+SETELEVATION  CYFM4  MAXPOOL                                            
+SETRELEASE    CYFM4  MIN_Q1                                             
+ENDSETMAX                                                               
+#                                                                       
+SETMAX CYFM4 SUMMER_CUT2                                                
+SETELEVATION  CYFM4  MAXPOOL                                            
+SETRELEASE    CYFM4  MIN_Q1                                             
+ENDSETMAX                                                               
+#                                                                       
+SETMAX CYFM4 FALL_FILL                                                  
+SETELEVATION  CYFM4  MAXPOOL                                            
+SETRELEASE    CYFM4  MIN_Q1                                             
+ENDSETMAX                                                               
+#                                                                       
+ADJUST CYFM4 CYFM4_ADJUST                                               
+  TSINPUT OBSERVEDRELEASE SETQ                                          
+BLEND  4  5                                                             
+ENDADJUST                                                               
+#                                                                       
+ADJUST CYFM4 CYFM4_PELV                                                 
+  TSINPUT OBSERVEDPOOL CYFM4_PELV                                       
+ADJSIM OFF                                                              
+ENDADJUST                                                               
+#                                                                       
+SETSUM CYFM4 RAMPDOWN                                                   
+SETRELEASE    CYFM4  PASSFLOW                                           
+SETRELEASE    CYFM4  RAMP                                               
+ENDSETSUM                                                               
+#                                                                       
+SETRELEASE  CYFM4  LIMIT                                                
+VALUES                                                                  
+ELEV         1339.3  1378.9  ENDELEV                                    
+01/01_00:00  1500.0  1500.0                                             
+12/31_23:00  1500.0  1500.0                                             
+ENDVALUES                                                               
+BLENDTS  28  29                                                         
+INTERPOLATE  BOTH                                                       
+ENDSETRELEASE                                                           
+#                                                                       
+SETMIN CYFM4 RAMPDOWN                                                   
+SETSUM  CYFM4  RAMPDOWN                                                 
+SETRELEASE    CYFM4  LIMIT                                              
+ENDSETMIN                                                               
+#                                                                       
+SETMAX CYFM4 RAMPDOWN                                                   
+SETMIN        CYFM4  RAMPDOWN                                           
+SETRELEASE    CYFM4  MIN_Q1                                             
+ENDSETMAX                                                               
+#                                                                       
+#                                                                       
+# SYN_IN Component Methods                                              
+# -----------------------                                               
+#                                                                       
+SETRELEASE  SYN_IN  INFLOW                                              
+TSINPUT  OBSERVEDRELEASE  CYFM4IN                                       
+VALUES                                                                  
+ELEV         1339.3  1378.9  ENDELEV                                    
+01/01_00:00   250.0   250.0                                             
+04/30         250.0   250.0                                             
+05/01         400.0   400.0                                             
+06/30         400.0   400.0                                             
+07/01         300.0   300.0                                             
+07/31         300.0   300.0                                             
+08/01         250.0   250.0                                             
+12/31_23:00   250.0   250.0                                             
+ENDVALUES                                                               
+BLENDTS  28  1                                                          
+INTERPOLATE  BOTH                                                       
+ENDSETRELEASE                                                           
+#                                                                       
+# SYN_1D Component Methods                                              
+# -----------------------                                               
+#                                                                       
+SETRELEASE  SYN_1D  DELTA1                                              
+TSINPUT  OBSERVEDRELEASE  DELTA1                                        
+VALUES                                                                  
+ELEV         1339.3  1378.9  ENDELEV                                    
+01/01_00:00   250.0   250.0                                             
+04/30         250.0   250.0                                             
+05/01         400.0   400.0                                             
+06/30         400.0   400.0                                             
+07/01         300.0   300.0                                             
+07/31         300.0   300.0                                             
+08/01         250.0   250.0                                             
+12/31_23:00   250.0   250.0                                             
+ENDVALUES                                                               
+BLENDTS  28  1                                                          
+INTERPOLATE  BOTH                                                       
+ENDSETRELEASE                                                           
+#                                                                       
+# SYN_2D Component Methods                                              
+# ------------------------                                              
+#                                                                       
+SETRELEASE  SYN_2D  DELTA2                                              
+TSINPUT  OBSERVEDRELEASE  DELTA2                                        
+VALUES                                                                  
+ELEV         1339.3  1378.9  ENDELEV                                    
+01/01_00:00   250.0   250.0                                             
+04/30         250.0   250.0                                             
+05/01         400.0   400.0                                             
+06/30         400.0   400.0                                             
+07/01         300.0   300.0                                             
+07/31         300.0   300.0                                             
+08/01         250.0   250.0                                             
+12/31_23:00   250.0   250.0                                             
+ENDVALUES                                                               
+BLENDTS  28  1                                                          
+INTERPOLATE  BOTH                                                       
+ENDSETRELEASE                                                           
+#                                                                       
+# SYN_SWE_DIFF Component Methods                                        
+# ------------------------------                                        
+#                                                                       
+SETRELEASE  SYN_SWE_DIFF  INFLOW                                        
+TSINPUT  OBSERVEDRELEASE  CYF_DIFF                                      
+VALUES                                                                  
+ELEV         1339.3  1378.9  ENDELEV                                    
+01/01_00:00   100.0   100.0                                             
+12/31_23:00   100.0   100.0                                             
+ENDVALUES                                                               
+INTERPOLATE  BOTH                                                       
+ENDSETRELEASE                                                           
+#                                                                       
+# SYN_WHICH Component Methods                                           
+# ---------------------------                                           
+#                                                                       
+SETELEVATION SYN_WHICH POOL_1                                           
+VALUES                                                                  
+01/01_00:00 1373.1                                                      
+12/31_23:00 1373.1                                                      
+ENDVALUES                                                               
+INTERPOLATE                                                             
+ENDSETELEVATION                                                         
+#                                                                       
+SETELEVATION SYN_WHICH POOL_2                                           
+VALUES                                                                  
+01/01_00:00 1373.2                                                      
+12/31_23:00 1373.2                                                      
+ENDVALUES                                                               
+INTERPOLATE                                                             
+ENDSETELEVATION                                                         
+#                                                                       
+SETELEVATION SYN_WHICH POOL_3                                           
+VALUES                                                                  
+01/01_00:00 1373.3                                                      
+12/31_23:00 1373.3                                                      
+ENDVALUES                                                               
+INTERPOLATE                                                             
+ENDSETELEVATION                                                         
+#                                                                       
+SETELEVATION SYN_WHICH POOL_4                                           
+VALUES                                                                  
+01/01_00:00 1373.4                                                      
+12/31_23:00 1373.4                                                      
+ENDVALUES                                                               
+INTERPOLATE                                                             
+ENDSETELEVATION                                                         
+#                                                                       
+SETELEVATION SYN_WHICH POOL_5                                           
+VALUES                                                                  
+01/01_00:00 1373.5                                                      
+12/31_23:00 1373.5                                                      
+ENDVALUES                                                               
+INTERPOLATE                                                             
+ENDSETELEVATION                                                         
+#                                                                       
+SETELEVATION SYN_WHICH POOL_6                                           
+VALUES                                                                  
+01/01_00:00 1373.6                                                      
+12/31_23:00 1373.6                                                      
+ENDVALUES                                                               
+INTERPOLATE                                                             
+ENDSETELEVATION                                                         
+#                                                                       
+SETELEVATION SYN_WHICH POOL_7                                           
+VALUES                                                                  
+01/01_00:00 1373.7                                                      
+12/31_23:00 1373.7                                                      
+ENDVALUES                                                               
+INTERPOLATE                                                             
+ENDSETELEVATION                                                         
+#                                                                       
+SETELEVATION SYN_WHICH POOL_8                                           
+VALUES                                                                  
+01/01_00:00 1373.8                                                      
+12/31_23:00 1373.8                                                      
+ENDVALUES                                                               
+INTERPOLATE                                                             
+ENDSETELEVATION                                                         
+#                                                                       
+SETELEVATION SYN_WHICH POOL_9                                           
+VALUES                                                                  
+01/01_00:00 1373.9                                                      
+12/31_23:00 1373.9                                                      
+ENDVALUES                                                               
+INTERPOLATE                                                             
+ENDSETELEVATION                                                         
+ENDPARAMETERS                                                           
+#                                                                       
+RULES                                                                   
+#                                                                       
+# ------------------------------------------------------------------    
+# Initialize synthetic reservoirs.                                      
+#                                                                       
+[TRUE]                                                                  
+::SETRELEASE    SYN_IN        INFLOW                                    
+::SETRELEASE    SYN_1D        DELTA1                                    
+::SETRELEASE    SYN_2D        DELTA2                                    
+::SETRELEASE    SYN_SWE_DIFF  INFLOW                                    
+::SETELEVATION  SYN_WHICH     POOL_1                                    
+#                                                                       
+#-------------------------------------------------------------------    
+# Drawdown                                                              
+#                                                                       
+# During late fall and winter WEPCO lowers the pools behind Way Dam     
+# and Peavy Falls Dam to make room for spring runoff.  First they       
+# lower Michigamme Reservoir behind Way Dam 15 feet, and then they      
+# lower Peavy Pond behind Peavy Falls Dam 15 feet.  Wepco attempts      
+# to drawdown these reservoirs in such a way as to maintain flows       
+# for maximum power  generation and Big Quinnesec Falls Dam (3760       
+# cfs).                                                                 
+#                                                                       
+# It would be quite complicated to try and mimic this behavior.         
+# Since drawdown occurs during the winter when there is generally       
+# no river  activity, an "average" drawdown of the reservoirs is        
+# implemented.                                                          
+#-------------------------------------------------------------------    
+#                                                                       
+[(DATE >= 10/01) && (DATE <= 12/07)]                                    
+::SETMAX        CYFM4      FALL_FILL                                    
+::SETELEVATION  SYN_WHICH  POOL_2                                       
+#                                                                       
+[(DATE > 12/07) || (DATE < 03/01)]                                      
+::SETMAX    CYFM4  WINTER                                               
+::SETELEVATION  SYN_WHICH  POOL_3                                       
+#                                                                       
+# ------------------------------------------------------------------    
+# During spring runoff fill the reservoir with a fraction of the        
+# inflow.  That fraction depends on the maximum water equivalent        
+# in the watershed that winter.  This maximum water equivalent is       
+# contained in the DUMMY time series.                                   
+#                                                                       
+# If the inflow is less than about 500 cfs then spring runoff \         
+probably                                                                
+# has not begun and we discharge the inflow.                            
+# ------------------------------------------------------------------    
+#                                                                       
+[((DATE >= 03/01) && (DATE < 06/15) && \                                
+(SYN_SWE_DIFF.STARTINGRELEASE >= 1.5) && \                              
+(CYFM4.STARTINGPOOL < 1374.3))]                                         
+::SETMAX        CYFM4      SPRING_Q                                     
+::SETELEVATION  SYN_WHICH  POOL_4                                       
+#                                                                       
+[((DATE >= 03/01) && (DATE < 06/15) && \                                
+(SYN_SWE_DIFF.STARTINGRELEASE < 1.5))]                                  
+::SETRELEASE    CYFM4      INFLOW                                       
+::SETELEVATION  SYN_WHICH  POOL_5                                       
+# ------------------------------------------------------------------    
+# During the summer...                                                  
+# ------------------------------------------------------------------    
+# Default Condition                                                     
+# ------------------                                                    
+[(DATE >= 06/15) && (DATE < 10/01)]                                     
+::SETMAX        CYFM4      RAMPDOWN                                     
+::SETELEVATION  SYN_WHICH  POOL_8                                       
+# Water level is rising or falling rapidly                              
+# -----------------------------------------                             
+[((DATE >= 06/15) && (DATE < 10/01) && \                                
+(CYFM4.STARTINGINFLOW > 500) && \                                       
+((SYN_1D.STARTINGRELEASE < -40.0) || (SYN_1D.STARTINGRELEASE > \        
+10.0)))]                                                                
+::SETMAX        CYFM4      SUMMER_CUT1                                  
+::SETELEVATION  SYN_WHICH  POOL_6                                       
+# Hydrograph is cresting                                                
+# -----------------------                                               
+[((DATE >= 06/15) && (DATE < 10/01) && \                                
+(CYFM4.STARTINGINFLOW > 500) && \                                       
+(SYN_1D.STARTINGRELEASE >= -40.0) && (SYN_1D.STARTINGRELEASE <= \       
+10.0) && \                                                              
+(SYN_2D.STARTINGRELEASE <  -5.0))]                                      
+::SETMAX        CYFM4      SUMMER_CUT2                                  
+::SETELEVATION  SYN_WHICH  POOL_7                                       
+#                                                                       
+# ------------------------------------------------------------------    
+# Ensure the pool does not exceed the maximum pool elevation.           
+# ------------------------------------------------------------------    
+#                                                                       
+[(CYFM4.STARTINGPOOL >= 1374.3)]                                        
+::SETELEVATION  CYFM4      MAXPOOL                                      
+::SETELEVATION  SYN_WHICH  POOL_9                                       
+#                                                                       
+# ------------------------------------------------------------------    
+# Run the ADJUST scheme                                                 
+# ------------------------------------------------------------------    
+#                                                                       
+[TRUE]                                                                  
+::ADJUST        CYFM4      CYFM4_ADJUST                                 
+::ADJUST        CYFM4      CYFM4_PELV                                   
+#                                                                       
+ENDRULES                                                                
+ENDRES-J                                                                

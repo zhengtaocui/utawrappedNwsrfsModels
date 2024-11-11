@@ -1,0 +1,21 @@
+#Mon Apr 13 10:37:58 EDT 2009
+julianHourForOfEndOfRun=24
+julianDayForEndOfRun=39858
+localHourOffset=0
+dataTypeFileName=../nwsrfs_datatype_mapping_file.txt
+outputTsFileName=./testData/annm7/output_ts.txt
+julianHourForLastObsDate=24
+julianDayForStartOfRun=39849
+outputStateFileName=./testData/annm7/output_states.txt
+prevParamsInfo=PARAMS_UNCHANGED
+diagFileName=./testData/annm7/diag.txt
+julianHourForStartOfRun=24
+julianHourForStartOfDriverTsData=24
+debugFlag=1
+tsFileName=./testData/annm7/ts.txt
+julianDayForLastObsDate=39858
+julianDayForStartOfDriverTsData=39849
+paramFileName=./testData/annm7/params.txt
+stateFileName=./testData/annm7/statesI.txt
+baseflowModelTimeInterval=6
+startOfDay=12

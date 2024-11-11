@@ -1,0 +1,20 @@
+#Fri Mar 13 12:44:37 EST 2009
+tsFileName=./testData/mnda2/ts.txt
+paramFileName=./testData/mnda2/params.txt
+stateFileName=./testData/mnda2/statesI.txt
+outputTsFileName=./testData/mnda2/output_ts.txt
+outputStateFileName=./testData/mnda2/output_states.txt
+diagFileName=./testData/mnda2/diag.txt
+debugFlag=4
+julianDayForStartOfRun=39680
+julianHourForStartOfRun=24
+julianDayForStartOfDriverTsData=39681
+julianHourForStartOfDriverTsData=6
+julianDayForLastObsDate=39700
+julianHourForLastObsDate=24
+julianDayForEndOfRun=39705
+julianHourForOfEndOfRun=24
+localHourOffset=0
+prevParamsInfo=PARAMS_UNCHANGED
+dataTypeFileName=../../../ohd-common-chps/ohdcommonchps/utils/nwsrfs_datatype_mapping_file.txt
+startOfDay=12

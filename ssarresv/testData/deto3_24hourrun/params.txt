@@ -1,0 +1,37 @@
+TITLE  'DETROIT LAKE        '                                                                       
+UNITS  ENGLISH                                                                                      
+INFLOW                                                                                              
+TIME-SERIES                                                                                         
+INSTQI2   DETO3I    QINE   6                                                                        
+ENDTS                                                                                               
+CARRYOVER                                                                                           
+Q-INST       1492.                                                                                  
+ENDCO                                                                                               
+ENDINFLW                                                                                            
+SAR                                                                                                 
+PARMS                                                                                               
+ELVSSTOR    1100.00   1425.00   1430.00   1440.00   1450.00   1460.00  &                            
+            1480.00   1490.00   1500.00   1510.00   1520.00   1530.00  &                            
+            1540.00   1550.00   1560.00   1570.00   1573.80            &                            
+                 0.   115000.   122200.   137700.   154400.   172200.  &                            
+            210900.   232000.   254600.   278700.   304400.   331500.  &                            
+            360200.   390900.   424000.   458600.   471100.                                         
+MAXEL    1573.80                                                                                    
+MINEL    1425.00                                                                                    
+MINQREL       700.                                                                                  
+ENDP                                                                                                
+TIME-SERIES                                                                                         
+INSTQO1   DETO3     SQIB   6                                                                        
+INSTQO2   DETO3     QINE   6                                                                        
+POOL      DETO3     PELE   6                                                                        
+STORAGE   DETO3     RSTE   6                                                                        
+OBSQO     DETO3MRG  RQOT   6                                                                        
+OBSH      DETO3     FBEL   6                                                                        
+ENDTS                                                                                               
+CARRYOVER                                                                                           
+Q-INST        401.                                                                                  
+POOL       1446.93                                                                                  
+STORAGE    149273.                                                                                  
+ENDCO                                                                                               
+ENDSAR                                                                                              
+END                                                                                                 

@@ -1,0 +1,11 @@
+LTL.LEHIGH-ALLENTOWN    3       APAP1LLH RAIM       APAP1LLH INFW
+  AEI      SASC      SURO GWRO                APIC AEIS           PROT 0
+  PHL      MAPE 1.00
+  APAP1LLH    6               
+  APAP1LLH  APAP1LLH                                             
+  APAP1LLH    3  APAP1LLH    3                              
+ 1.00 3.1031.000.7500.690 1.00 0.00 0.98
+0.020 0.900.1700.036 0.01 0.1012.00 10.0 0.90
+ 9.30 1.700.980
+.99100.780 4.00 3.20 0.78
+    0.660000     0.980000     2.100000     0.020000     4.970000

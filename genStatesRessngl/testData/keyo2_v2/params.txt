@@ -1,0 +1,63 @@
+GENERAL
+TITLE 'KEYSTONE LAKE (DCP) '
+UNITS ENGLISH ACFT
+PARMS
+ELVSSTOR         654.40     660.00     666.00     670.00     674.00    &
+                 680.00     684.00     690.00     696.00     700.00    &
+                 706.00     710.00     716.00     724.00     730.00    &
+                 740.00     746.00     754.00     759.90               &
+                   0.00     538.00    5086.00   11043.00   20137.00    &
+                 40669.     59872.     97793.    147742.    188148.    &
+                260917.    316586.    412930.    581682.    746032.    &
+               1088393.   1341098.   1737811.   2080077.                
+INTERP LINEAR
+ENDP
+TIME-SERIES
+INSTQIN  KEYO2    SQIN  6
+MEANQIN  KEYO2    SQME  6
+MEANQOUT KEYO2    RQMP  6
+INSTQOUT KEYO2    QINE  6
+POOL     KEYO2    SPEL  6
+ENDTS
+CARRYOVER
+INFLOW     1433.20
+Q-MEAN        0.00
+Q-INST        0.00
+POOL0      722.95
+POOL1      722.98
+STORAGE   445066.25
+ENDCO
+ENDGENL
+SPECIFIC
+SETQ(1)
+PARMS
+QVALUE TS
+OPTION     1
+ENDP
+TIME-SERIES
+SQTS KEYO2    RQOT  6
+ENDTS
+CARRYOVER
+OLDQ               0.00                                                 
+ENDCO
+ENDSETQ
+ADJUST(1)
+PARMS
+BLEND     4
+CFACTOR DIFF    
+ENDP
+TIME-SERIES
+OBSQO    KEYO2    RQOT  6
+OBSH     KEYO2    PELV  6
+ADJH     KEYO2    PELE  6
+ENDTS
+CARRYOVER
+QDIFF    -0.01
+STEPS     20
+ENDCO
+ENDADJ
+ENDSPEC
+RCL
+DO SETQ
+ENDRCL                                                                          
+END                                                                             

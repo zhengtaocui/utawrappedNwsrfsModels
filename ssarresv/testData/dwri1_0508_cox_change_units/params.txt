@@ -1,0 +1,40 @@
+UNITS  METRIC                                                          
+INFLOW                                                                  
+TIME-SERIES                                                             
+INSTQI2   DWRI1I    QINE   6                                            
+ENDTS                                                                   
+CARRYOVER                                                               
+Q-INST       8577.                                                      
+ENDCO                                                                   
+ENDINFLW                                                                
+SAR                                                                     
+PARMS                                                                   
+ELVSSTOR    1150.00   1200.00   1250.00   1300.00   1350.00   1400.00  &
+            1420.00   1440.00   1445.00   1450.00   1460.00   1470.00  &
+            1480.00   1490.00   1500.00   1510.00   1520.00   1530.00  &
+            1540.00   1550.00   1560.00   1570.00   1580.00   1590.00  &
+            1600.00   1600.50   1605.00                                &
+                 0.   193000.   328000.   520000.   765000.  1098000.  &
+           1252000.  1410000.  1414000.  1498000.  1586000.  1681000.  &
+           1782000.  1887000.  1998000.  2115000.  2238000.  2367000.  &
+           2502000.  2644000.  2794000.  2950000.  3115000.  3287000.  &
+           3468000.  3478000.  3562000.                                 
+MAXEL    1600.00                                                        
+MINEL    1445.00                                                        
+MINQREL      1000.                                                      
+ENDP                                                                    
+TIME-SERIES                                                             
+INSTQO1   DWRI1     SQIB   6                                            
+INSTQO2   DWRI1     QINE   6                                            
+POOL      DWRI1     SPEL   6                                            
+STORAGE   DWRI1     RSTE   6                                            
+OBSQO     DWRI1MRG  RQOT   6                                            
+OBSH      DWRI1     FBEL   6                                            
+ENDTS                                                                   
+CARRYOVER                                                               
+Q-INST      10800.                                                      
+POOL       1475.04                                                      
+STORAGE   1731904.                                                      
+ENDCO                                                                   
+ENDSAR                                                                  
+END                                                                     

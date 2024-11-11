@@ -1,0 +1,22 @@
+#Tue Aug 01 22:00:40 GMT 2017
+dataTypeFileName=../nwsrfs_datatype_mapping_file.txt
+debugFlag=0
+diagFileName=./testData/threeSetMods/diag.txt
+julianDayForEndOfRun=42584
+julianDayForLastObsDate=42570
+julianDayForStartOfDriverTsData=42561
+julianDayForStartOfRun=42560
+julianHourForLastObsDate=24
+julianHourForOfEndOfRun=24
+julianHourForStartOfDriverTsData=6
+julianHourForStartOfRun=24
+localHourOffset=-6
+modFileName=./testData/threeSetMods/mods.txt
+outputStateFileName=./testData/threeSetMods/statesO.txt
+outputTsFileName=./testData/threeSetMods/output.txt
+paramFileName=./testData/threeSetMods/params.txt
+prevParamsInfo=PARAMS_UNCHANGED
+ressnglTechnique=1
+startOfDay=12
+stateFileName=./testData/threeSetMods/statesI.txt
+tsFileName=./testData/threeSetMods/ts.txt

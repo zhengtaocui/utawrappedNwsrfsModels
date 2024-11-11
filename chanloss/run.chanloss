@@ -1,0 +1,43 @@
+#!/usr/bin/ksh
+# set -vx
+usage="USAGE: run.chanloss basin_name\n"
+if [[ $# -eq 0 ]]
+then
+    print "\n$usage"
+    exit 0
+fi
+
+BASIN_NAME=$1
+CURRENT_DIR=$PWD
+TEST_DATA_DIR=./testData/$BASIN_NAME
+CHANLOSS_BIN_DIR=$CURRENT_DIR/bin/
+CHANLOSS_EXE_NAME=chanloss
+
+#ARGUMENT FILE
+ARGUMENT_FILE=$TEST_DATA_DIR/arguments.txt
+
+PARAMS_STATUS=PARAMS_UNCHANGED
+
+#OUTPUT FILES 
+OUTPUT_TS_FILE=$TEST_DATA_DIR/output_ts.txt
+OUTPUT_STATES_FILE=$TEST_DATA_DIR/output_states.txt
+DIAG_FILE=$TEST_DATA_DIR/diag.txt
+
+# rm old files
+rm -rf OUTPUT_TS_FILE OUTPUT_STATES_FILE DIAG_FILE
+
+$CHANLOSS_BIN_DIR/$CHANLOSS_EXE_NAME $ARGUMENT_FILE
+#valgrind --track-origins=yes --tool=memcheck --leak-check=full --show-reachable=yes $CHANLOSS_BIN_DIR/$CHANLOSS_EXE_NAME $ARGUMENT_FILE
+
+echo
+diff $CURRENT_DIR/testData/$BASIN_NAME/output_ts.txt.orig $OUTPUT_TS_FILE 
+if [[ $? == 0 ]]
+then
+   echo -e " No time series diffs found.\n"
+fi
+
+diff  $CURRENT_DIR/testData/$BASIN_NAME/output_states.txt.orig $OUTPUT_STATES_FILE 
+if [[ $? == 0 ]]
+then
+   echo -e " No StatesO diffs found.\n"
+fi

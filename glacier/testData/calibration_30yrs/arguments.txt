@@ -1,0 +1,20 @@
+#Mon May 18 14:41:30 EDT 2009
+dataTypeFileName=../../../ohd-common-chps/ohdcommonchps/utils/nwsrfs_datatype_mapping_file.txt
+debugFlag=4
+diagFileName=./testData/calibration_30yrs/diag.txt
+julianDayForEndOfRun=36890
+julianDayForLastObsDate=36890
+julianDayForStartOfDriverTsData=25933
+julianDayForStartOfRun=25932
+julianHourForLastObsDate=24
+julianHourForOfEndOfRun=24
+julianHourForStartOfDriverTsData=6
+julianHourForStartOfRun=24
+localHourOffset=0
+outputStateFileName=./testData/calibration_30yrs/output_states.txt
+outputTsFileName=./testData/calibration_30yrs/output_ts.txt
+paramFileName=./testData/calibration_30yrs/params.txt
+prevParamsInfo=PARAMS_UNCHANGED
+stateFileName=./testData/calibration_30yrs/statesI.txt
+tsFileName=./testData/calibration_30yrs/ts.txt
+startOfDay=0

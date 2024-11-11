@@ -1,0 +1,20 @@
+#Fri Mar 13 12:44:37 EST 2009
+tsFileName=./testData/tafa2/ts.txt
+paramFileName=./testData/tafa2/params.txt
+stateFileName=./testData/tafa2/statesI.txt
+outputTsFileName=./testData/tafa2/output_ts.txt
+outputStateFileName=./testData/tafa2/output_states.txt
+diagFileName=./testData/tafa2/diag.txt
+debugFlag=4
+julianHourForOfEndOfRun=24
+julianDayForEndOfRun=39705
+julianHourForLastObsDate=24
+julianDayForStartOfRun=39678
+julianHourForStartOfRun=24
+julianHourForStartOfDriverTsData=6
+julianDayForLastObsDate=39700
+julianDayForStartOfDriverTsData=39679
+localHourOffset=0
+prevParamsInfo=PARAMS_UNCHANGED
+dataTypeFileName=../../../ohd-common-chps/ohdcommonchps/utils/nwsrfs_datatype_mapping_file.txt
+startOfDay=12

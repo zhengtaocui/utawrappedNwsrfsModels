@@ -1,0 +1,57 @@
+TUOLUMNE - H_HETCHY (HETC1)
+GENERAL
+TITLE 'SYN HETCH HETCHY    '
+UNITS ENGLISH ACFT
+PARMS
+ELVSSTOR        3512.00    3513.00    3515.00    3520.00    3530.00    &
+                3540.00    3560.00    3580.00    3600.00    3620.00    &
+                3640.00    3660.00    3680.00    3700.00    3720.00    &
+                3740.00    3760.00    3780.00    3800.00    3806.00    &
+                3810.40                                                &
+                     0.        51.       154.       410.      3300.    &
+                  8700.     22900.     39500.     57400.     76500.    &
+                 97000.    119900.    146200.    175000.    206000.    &
+                238900.    273700.    310400.    348600.    360360.    &
+                369100.                                                 
+INTERP LINEAR
+ENDP
+TIME-SERIES
+INSTQIN  HETC1    SQIN  6
+MEANQIN  HETC1_I  SQME  6
+MEANQOUT HETC1O   SQME  6
+INSTQOUT HETC1O   SQIN  6
+POOL     HETC1    SPEL  6
+STORAGE  HETC1    SRSO  6
+ENDTS
+CARRYOVER
+INFLOW      542.91
+Q-MEAN     1057.50
+Q-INST      917.62
+POOL0     3692.85
+POOL1     3692.73
+STORAGE   164531.09
+ENDCO
+ENDGENL
+SPECIFIC
+RAINEVAP(1)
+PARMS
+EVAP      0.020     0.020     0.030     0.060     0.090     0.140      &
+          0.220     0.270     0.250     0.160     0.090     0.030
+DIST   0.250000  0.250000  0.250000  0.250000
+ENDP
+TIME-SERIES
+PCPN HETLAK   MAP   6
+ADDQ RAINEVAP SQME  6
+ENDTS
+ENDRAIN
+ADJUST(1)
+TIME-SERIES
+OBSH     HETC1    PELV  6
+ADJH     HETC1    PELE  6
+ENDTS
+ENDADJ
+ENDSPEC
+RCL
+DO PASSFLOW                                                             
+ENDRCL                                                                  
+END

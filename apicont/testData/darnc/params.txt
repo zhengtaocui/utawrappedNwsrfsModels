@@ -1,0 +1,12 @@
+PECATONICA-DARNC        6       DARNC    RAIM       DARNC    INFW
+  WKN FRZE SASC SWE  SURO GWRO           FGIX           PSRO FEIX      0
+                      DARNC    MAT     6        0.
+  DARNC       6  DARNC       6
+  DARNC     DARNC                                   DARNC      24
+                                DARNC          DARNC      24
+ 1.00 8.0015.000.7000.700 1.00 2.00 0.50
+0.005 0.900.2000.000 0.00 0.00 0.00  8.0 1.00
+  10.  36.
+.99400.800 3.00 3.21 0.61
+0.100 0.88 0.20 27.00.020 0.80.0025 1.00
+    1.771705     1.000000     1.656784     0.466468   -39.199966     1.000000

@@ -1,0 +1,11 @@
+GATHRIGHT DAM           6       GDMV2JKS RAIM       GDMV2JKS INFW
+  AEI      SASC      SURO GWRO                APIC AEIS           PROT 0
+  ROA      MAPE 1.00
+  GDMV2JKS    6               
+  GDMV2SFC  GDMV2JKS                                             
+  GDMV2JKS    6  GDMV2JKS   24                              
+ 1.00 5.6021.800.4700.640 0.90 0.00 0.82
+0.006 0.900.1850.027 0.11 0.10 8.00 10.0 0.90
+ 9.60 1.750.980
+.98700.720 4.30 3.30 0.58
+    1.507452     0.859669     1.767613     0.068555     5.583044

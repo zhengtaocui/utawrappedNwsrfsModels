@@ -1,0 +1,11 @@
+WALTON-W.BR.DELAWARE    6       WALN6DEL RAIM       WALN6DEL INFW
+  AEI      SASC      SURO GWRO                APIC AEIS           PROT 0
+  BGM      MAPE 1.00
+  WALN6DEL    6               
+  WALN6DEL  WALN6DEL                                             
+  WALN6DEL    6  WALN6DEL   24                              
+ 1.00 4.0022.600.5400.620 1.30 0.00 0.99
+0.013 0.900.1360.016 0.12 0.00 0.00 10.0 0.92
+ 8.50 0.900.980
+.98400.930 2.60 4.30 0.60
+    3.580000     1.300000     1.580000     1.680000     5.900000

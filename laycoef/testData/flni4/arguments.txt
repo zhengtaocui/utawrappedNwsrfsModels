@@ -1,0 +1,20 @@
+#Wed Apr 29 13:37:23 EDT 2009
+julianHourForOfEndOfRun=24
+julianDayForEndOfRun=39569
+localHourOffset=0
+dataTypeFileName=../../../ohd-common-chps/ohdcommonchps/utils/nwsrfs_datatype_mapping_file.txt
+outputTsFileName=testData/flni4/outputs.txt
+julianHourForLastObsDate=24
+julianDayForStartOfRun=39541
+outputStateFileName=testData/flni4/statesO.txt
+prevParamsInfo=PARAMS_UNCHANGED
+diagFileName=testData/flni4/diag.txt
+julianHourForStartOfRun=24
+julianHourForStartOfDriverTsData=6
+debugFlag=1
+tsFileName=testData/flni4///ts.txt
+julianDayForLastObsDate=39569
+julianDayForStartOfDriverTsData=39542
+paramFileName=testData/flni4///params.txt
+stateFileName=testData/flni4///statesI.txt
+startOfDay=12

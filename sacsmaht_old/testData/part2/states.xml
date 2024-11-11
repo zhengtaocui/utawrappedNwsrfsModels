@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<State xmlns="http://www.wldelft.nl/fews/PI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="1.2" xsi:schemaLocation="http://www.wldelft.nl/fews/PI pi_state.xsd">
+    <stateId>warm</stateId>
+    <stateName>warm</stateName>
+    <timeZone>0</timeZone>
+    <dateTime date="1987-01-01" time="00:00:00"></dateTime>
+    <stateLoc type="file">
+        <readLocation>Modules/sacsmaht/legacypart2/states/statesI.txt</readLocation>
+        <writeLocation>Modules/sacsmaht/legacypart2/work/statesO.txt</writeLocation>
+    </stateLoc>
+</State>

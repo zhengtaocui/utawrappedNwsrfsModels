@@ -1,0 +1,31 @@
+#!/usr/bin/ksh
+usage="USAGE: run.consuse basin_name\n"
+set -o xtrace
+
+rm -f memcheck
+
+for segdef in blbnc  darnc  darnc2  jdnm5  mtnm5  rcki2  rwdm5;
+do
+currentDir=$PWD
+progname=${PWD##*/}
+echo "Basin name="$segdef
+
+# rm old files
+rm -f $currentDir/testData/$segdef/output.txt  $currentDir/testData/$segdef/outputst.txt $currentDir/testData/$segdef/diags.txt
+dirname=bin
+ARGUMENTS_FILE=$currentDir/testData/$segdef/arguments.txt
+
+echo
+#$dirname/$progname $ARGUMENTS_FILE
+echo '==========> ' $segdef >> memcheck
+valgrind --track-origins=yes --tool=memcheck --leak-check=full --show-reachable=yes $dirname/$progname $ARGUMENTS_FILE >> memcheck 2>&1
+echo
+diff $currentDir/testData/$segdef/output.txt $currentDir/testData/$segdef/output.txt.orig
+diff $currentDir/testData/$segdef/outputst.txt $currentDir/testData/$segdef/outputst.txt.orig
+
+set +o xtrace
+printf "===================== DONE $segdef ==========================\n\n"
+set -o xtrace
+done
+
+ 

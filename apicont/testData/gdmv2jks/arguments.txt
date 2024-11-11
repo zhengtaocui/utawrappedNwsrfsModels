@@ -1,0 +1,21 @@
+#Thu Dec 03 10:03:03 GMT 2009
+dataTypeFileName=../nwsrfs_datatype_mapping_file.txt
+degdmv2jksFlag=0
+diagFileName=./testData/gdmv2jks/diag.txt
+julianDayForEndOfRun=39995
+julianDayForLastObsDate=39990
+julianDayForStartOfDriverTsData=39982
+julianDayForStartOfRun=39981
+julianHourForLastObsDate=24
+julianHourForOfEndOfRun=24
+julianHourForStartOfDriverTsData=6
+julianHourForStartOfRun=24
+localHourOffset=0
+modFileName=./testData/gdmv2jks/mods.txt
+outputStateFileName=./testData/gdmv2jks/statesO.txt
+outputTsFileName=./testData/gdmv2jks/output.txt
+paramFileName=./testData/gdmv2jks/params.txt
+prevParamsInfo=PARAMS_UNCHANGED
+startOfDay=12
+stateFileName=./testData/gdmv2jks/statesI.txt
+tsFileName=./testData/gdmv2jks/ts.txt

@@ -1,0 +1,283 @@
+RES-J       MMDN6GRL
+ ################################################################{
+ TIMESERIES
+  TIMESTEP   6
+  ###### ######## #### ## ############
+  INPUT  INFLOW   SQIN  6 MMD_INFL
+#  INPUT  CMMDIN_N SQIN  6 MMD_INFL_NEG
+  INPUT  MMDN6SIX PELV  6 MMD_ELEV    #Observed elevation
+  INPUT  MMRN6SIX RQOT  6 MMD_OUTF    #Observed release
+  INPUT  LIMIT5   SQIN  6 LIMIT5
+  INPUT  LIMIT6   SQIN  6 LIMIT6
+  INPUT  LIMIT7   SQIN  6 LIMIT7
+  OUTPUT MMDN6GRL SQIN  6 MMD_SIMRL
+  OUTPUT MMDN6GRL SSTG  6 MMD_SIMEL
+ ENDTIMESERIES
+ #################################################################
+ TOPOLOGY
+  ############ ############ ##### ############ ##### ############
+  RESERVOIR    MMD
+ ENDTOPOLOGY
+ #################################################################
+ #################################################################
+ PARAMETERS
+  UNITS   ENGLISH
+  ############ ############
+  RESERVOIR    MMD
+   ######## ######## ############
+   TSINPUT  INFLOW   MMD_INFL
+   TSOUTPUT RELEASE  MMD_SIMRL
+   TSOUTPUT POOL     MMD_SIMEL
+   TABLE   ELEV_STOR
+    #584.       173.
+    #585.       346.
+    #586.       519.
+    #587.       692.
+    #588.       865.
+    #589.      1038.
+    #590.      1211.
+    #592.      1557.
+    #596.      2249.
+    #600.      2941.
+    #604.      3633.
+    #608.      4325.
+    #612.      5017.
+    #616.      5709.
+    #620.      6748.
+    584.5        0
+    588.         1.
+    592.         8.
+    596.        68.
+    600.       253.
+    604.       673.
+    608.      1447.
+    612.      2774.
+    616.      4478.
+    620.      6748.
+    624.      9566.
+    628.     12900.
+    632.     16786.
+    636.     21164.
+    640.     26070.
+    644.     31593.
+    648.     37662.
+    652.     44183.
+    656.     51055.
+    660.     58215.
+    664.     65627.
+    668.     73268.
+    672.     81161.
+    676.     89304.
+    680.     97667.
+    684.    106231.
+    688.    114974.
+    692.    123889.
+    696.    132971.
+    700.    142208.
+    704.    151592.
+    708.    161120.
+    712.    170796.
+    716.    180626.
+    720.    190618.
+    724.    200786.
+    728.    211153.
+    732.    221715.
+    736.    232470.
+    740.    243460.
+    744.    254697.
+    748.    266169.
+    752.    277884.
+    756.    289828.
+    760.    301986.
+    764.    314378.
+    768.    327005.
+    772.    339844.
+    776.    352891.
+    780.    366158.
+    784.    379661.
+    788.    393404.
+    792.    407376.
+    796.    421582.
+    800.    436128.
+   ENDTABLE
+INITIALPOOL  655.169948
+INITIALRELEASE  3893.322033
+PREVIOUSPOOL  654.699803
+PREVIOUSRELEASE  4222.954409
+   #INITIALRELEASE    0.00
+   MINPOOL         584.5
+   #MINPOOL         588.00
+   MINRELEASE        0.00
+INITIALWITHDRAW  0.000000
+INITIALINFLOW  7733.817142
+PREVIOUSWITHDRAW  0.000000
+PREVIOUSINFLOW  7406.723876
+  ENDRESERVOIR
+  ############ ############
+  ############ ############ ############
+#  SETWITHDRAW  MMD          NEG_INFLOWS
+#   TSINPUT OBSERVEDWITHDRAW MMD_INFL_NEG
+#   VALUES
+#    ELEV  585 740 ENDELEV
+#    01/01   0   0
+#   ENDVALUES
+#  ENDSETWITHDRAW
+  ############ ############ ############
+  ############ ############ ############
+  SETRELEASE   MMD          CHECK_MB
+   #TSINPUT OBSERVEDRELEASE  MMD_OUTF
+   VALUES
+    ELEV  585 740 ENDELEV
+    01/01   0   0
+   ENDVALUES
+  ENDSETRELEASE
+  ############ ############ ############
+  ############ ############ ############
+  SETELEVATION MMD          CHECK_MB
+   TSINPUT OBSERVEDPOOL     MMD_ELEV    #Observed elevation
+   VALUES
+    01/O1    585.
+    12/31    585.
+   ENDVALUES
+  ENDSETELEVATION
+  ############ ############ ############
+  ############ ############ ############
+  SETRELEASE   MMD          DEFAULT
+   VALUES
+    ELEV   588  600  610  625  650  700  740 ENDELEV
+    01/01 1000 1500 2000 4000 5500 7000 7500
+   ENDVALUES
+   INTERPOLATE ELEV
+  ENDSETRELEASE
+  ############ ############ ############
+  SETRELEASE   MMD          MAXDOWN5
+   TSINPUT   OBSERVEDRELEASE  LIMIT5
+   VALUES
+    ELEV     590. 740.0 ENDELEV
+    01/01      0.   0.
+   ENDVALUES
+  ENDSETRELEASE
+  ############ ############ ############
+  SETMIN       MMD          RELS5
+   SETRELEASE   MMD          MAXDOWN5
+   SETRELEASE   MMD          DEFAULT
+  ENDSETMIN
+  ############ ############ ############
+  ############ ############ ############
+  SETRELEASE   MMD          MAXDOWN6
+   TSINPUT    OBSERVEDRELEASE LIMIT6
+   VALUES
+    ELEV  585. 650.  700.0  740.0 ENDELEV
+    01/01   0.   0. 7000.0 7500.0
+   ENDVALUES
+   INTERPOLATE ELEV
+  ENDSETRELEASE
+  ############ ############ ############
+  SETMIN       MMD          RELS6
+   SETRELEASE   MMD          MAXDOWN6
+   SETRELEASE   MMD          DEFAULT
+  ENDSETMIN
+  ############ ############ ############
+  ############ ############ ############
+  SETRELEASE   MMD          MAXDOWN7
+   TSINPUT    OBSERVEDRELEASE LIMIT7
+   VALUES
+    ELEV  585. 650.   700.0  740.0 ENDELEV
+    01/01   0.   0.  7000.0 7500.0
+   ENDVALUES
+   INTERPOLATE ELEV
+  ENDSETRELEASE
+  ############ ############ ############
+  SETMIN       MMD          RELS7
+   SETRELEASE   MMD          MAXDOWN7
+   SETRELEASE   MMD          DEFAULT
+  ENDSETMIN
+  ############ ############ ############
+  SETELEVATION MMD          UPPER
+   VALUES
+    01/O1    790.
+   ENDVALUES
+  ENDSETELEVATION
+  ############ ############ ############
+  SETMAX       MMD          MAXIMUM
+   SETMIN       MMD          RELS7
+   SETELEVATION MMD          UPPER
+  ENDSETMAX
+  ############ ############ ############
+  ############ ############ ############
+  SPILLWAY     MMD          UNCTRLD
+   TABLE   ELEV_SPILL
+    760.0       0.
+    762.0    5000.
+    763.0   10000.
+    765.0   20000.
+    766.0   26000.
+    768.0   42000.
+    769.0   50000.
+    770.0   60000.
+    771.0   70000.
+    772.0   80000.
+    773.0   94000.
+    775.0  116000.
+    778.0  160000.
+    780.0  190000.
+    781.0  205000.
+    782.0  222000.
+    784.0  260000.
+    785.0  278000.
+    786.0  296000.
+    788.0  340000.
+    789.0  360000.
+    790.0  386000.
+   ENDTABLE
+   INTERVALS 6
+INITIALSPILL  0.000000
+
+  ENDSPILLWAY
+  ############ ############ ############
+  SETRELEASE   MMD          TOO-LOW
+   TSINPUT OBSERVEDRELEASE  MMD_INFL
+   VALUES
+    ELEV  585 740 ENDELEV
+    01/01   0   0
+   ENDVALUES
+  ENDSETRELEASE
+  ############ ############ ############
+  ############ ############ ############
+  ADJUST       MMD          FIXIT
+#   TSINPUT  OBSERVEDRELEASE  MMD_OUTF
+   TSINPUT  OBSERVEDPOOL     MMD_ELEV
+   ADJSIM ON
+  ENDADJUST
+  ############ ############ ############
+ ENDPARAMETERS
+ #################################################################
+ RULES
+      ############ ############ ############
+#  [TRUE]
+#   ::SETWITHDRAW  MMD          NEG_INFLOWS
+  [TRUE]
+    ::SETMIN       MMD          RELS5
+      #SETRELEASE   MMD          MAXDOWN5
+      #SETRELEASE   MMD          DEFAULT
+  [(MMD.STARTINGPOOL < 600.0 && MMD.ENDINGINFLOW < 1000) || \
+   ((MMD.STARTINGPOOL < 600.0 && MMD.ENDINGINFLOW < 2000) && \
+    MMD.ENDINGINFLOW - MMD.STARTINGINFLOW < 500)]
+    ::SETRELEASE   MMD          TOO-LOW
+  [MMD.STARTINGPOOL > 630 && MMD.STARTINGPOOL <= 680]
+    ::SETMIN       MMD          RELS6
+      #SETRELEASE   MMD          MAXDOWN6
+      #SETRELEASE   MMD          DEFAULT
+  [MMD.STARTINGPOOL > 680]
+    ::SETMAX       MMD          MAXIMUM
+      #SETMIN       MMD          RELS7
+       #SETRELEASE   MMD          MAXDOWN7
+       #SETRELEASE   MMD          DEFAULT
+      #SETELEVATION MMD          UPPER
+  [TRUE]
+   ::SPILLWAY     MMD          UNCTRLD
+  [TRUE]
+   ::ADJUST       MMD          FIXIT
+ ENDRULES
+################################################################}
+ENDRES-J
