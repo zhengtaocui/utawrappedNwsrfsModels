@@ -49,18 +49,21 @@ int Reservoir::finalizeSolution( TSDate& cur_date )
 	double prescribedR = _release, newR = 0.0, prescribedW = _withdraw;
         int reviseWith = 0;
         double TSsec = Method::getTimeStepSec();
+		// double rel_value_o = 0;
 
-	// Copy some values for later reference
-	poolEntering = _pool;
+			// Copy some values for later reference
+			poolEntering = _pool;
 
-	// The first thing, and primary function of finalize Solution, is
-	// to solve the continuity equation for this reservoir.
-	if( _storage == MISSING ) {
-           /* AVCP PrintWarning( 1, routine, */
-	   logMessageWithArgsAndExitOnError( DEBUG_LEVEL, 
-	   "%s (%s) - Must have a carryover storage "
-	   "value for %s.", warnStr, routine, _id );
-	   return( STATUS_FAILURE );
+		// The first thing, and primary function of finalize Solution, is
+		// to solve the continuity equation for this reservoir.
+		if (_storage == MISSING)
+		{
+			/* AVCP PrintWarning( 1, routine, */
+			logMessageWithArgsAndExitOnError(DEBUG_LEVEL,
+											 "%s (%s) - Must have a carryover storage "
+											 "value for %s.",
+											 warnStr, routine, _id);
+			return (STATUS_FAILURE);
 	}
 
 	if( _endInflow == MISSING ) {
@@ -422,28 +425,40 @@ int Reservoir::finalizeSolution( TSDate& cur_date )
 	_storage_ts.setDataValue( cur_date, _storage / 86400.0 );
 	_outflow_ts.setDataValue( cur_date, _release );
 	_mean_outflow_ts.setDataValue( cur_date, mean_flow );
-	
-        /* AVCP PrintDebug( 5, routine */
-	if( getFewsDebugFlag() > 9 )
-        {
-	   logMessageWithArgsAndExitOnError( DEBUG_LEVEL,
-	           "(%s) - TIME \"%s\":", routine, cur_date.toString() );
-	   logMessageWithArgsAndExitOnError( DEBUG_LEVEL,
-	           "(%s) - Reservoir \"%s\":", routine, _id );
-	   logMessageWithArgsAndExitOnError( DEBUG_LEVEL,
-	           "(%s) - Inflow:  %f", routine, _endInflow );
-	   logMessageWithArgsAndExitOnError( DEBUG_LEVEL,
-	           "(%s) - Storage:  %f", routine, _storage );
-           logMessageWithArgsAndExitOnError( DEBUG_LEVEL,
-	           "(%s) - Withdrawal:  %f", routine, _withdraw );
-	   logMessageWithArgsAndExitOnError( DEBUG_LEVEL,
-	           "(%s) - Loss:  %f", routine, _loss );
-	   logMessageWithArgsAndExitOnError( DEBUG_LEVEL,
-	           "(%s) - Release:  %f", routine, _release );
-	   logMessageWithArgsAndExitOnError( DEBUG_LEVEL,
-	           "(%s) - Mean Release:  %f", routine, mean_flow );
-	   logMessageWithArgsAndExitOnError( DEBUG_LEVEL,
-	           "(%s) - Pool:  %f", routine, _pool );	  
+
+	// RMSE_obs_sim_release,
+	// 	RMSE_obs_sim_elev,
+	// 	RMSE_obs_sim_stor,
+	// 	RMSE_obs_sim_withdraw,
+	// 	Max_release,
+	// 	Max_storage,
+	// 	Max_weekly_release_volume,
+	// 	Max_monthly_release_volume,
+	// 	supply_demand_deficit,
+	// 	flood_volume_above_threshold,
+	// 	flood_duration_above_threshold;
+	/* AVCP PrintDebug( 5, routine */
+
+	// rel_value_o = _release_obs->getDataValue(cur_date) if (getFewsDebugFlag() > 9)
+	{
+		logMessageWithArgsAndExitOnError(DEBUG_LEVEL,
+										 "(%s) - TIME \"%s\":", routine, cur_date.toString());
+		logMessageWithArgsAndExitOnError(DEBUG_LEVEL,
+										 "(%s) - Reservoir \"%s\":", routine, _id);
+		logMessageWithArgsAndExitOnError(DEBUG_LEVEL,
+										 "(%s) - Inflow:  %f", routine, _endInflow);
+		logMessageWithArgsAndExitOnError(DEBUG_LEVEL,
+										 "(%s) - Storage:  %f", routine, _storage);
+		logMessageWithArgsAndExitOnError(DEBUG_LEVEL,
+										 "(%s) - Withdrawal:  %f", routine, _withdraw);
+		logMessageWithArgsAndExitOnError(DEBUG_LEVEL,
+										 "(%s) - Loss:  %f", routine, _loss);
+		logMessageWithArgsAndExitOnError(DEBUG_LEVEL,
+										 "(%s) - Release:  %f", routine, _release);
+		logMessageWithArgsAndExitOnError(DEBUG_LEVEL,
+										 "(%s) - Mean Release:  %f", routine, mean_flow);
+		logMessageWithArgsAndExitOnError(DEBUG_LEVEL,
+										 "(%s) - Pool:  %f", routine, _pool);	  
 
 	}	
 
