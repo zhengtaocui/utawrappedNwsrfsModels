@@ -58,6 +58,7 @@
 #include "SetMin.h"
 #include "SetRelease.h"
 #include "SetRbfRelease.h"
+#include "SetFiroRbfRelease.h"
 #include "SetSum.h"
 #include "SetWithdraw.h"
 #include "Spillway.h"
@@ -96,26 +97,28 @@ int ResJSys::parseRules( char** list, int nlist, char** param_list,
 		}
 
 		// Check for keywords, if none found, continue
-		if( strcasecmp( sub_list[0], "ADJUST" ) && 
-			strcasecmp( sub_list[0], "BALANCE" ) && 
-			strcasecmp( sub_list[0], "CALCINFLOW" ) &&
-			strcasecmp( sub_list[0], "HELLOWORLD" ) &&
-			strcasecmp( sub_list[0], "SETRBFREL" ) &&
-			strcasecmp( sub_list[0], "LAGK" ) && 
-			strcasecmp( sub_list[0], "LOOKUP3" ) && 
-			strcasecmp( sub_list[0], "MAXDECREASE" ) && 
-			strcasecmp( sub_list[0], "MAXINCREASE" ) && 
-			strcasecmp( sub_list[0], "MAXSTAGE" ) && 
-			strcasecmp( sub_list[0], "RAINEVAP" ) && 
-			strcasecmp( sub_list[0], "PASSFLOW" ) && 
-			strcasecmp( sub_list[0], "SETELEVATION" ) && 
-			strcasecmp( sub_list[0], "SETMAX" ) && 
-			strcasecmp( sub_list[0], "SETMIN" ) && 
-			strcasecmp( sub_list[0], "SETRELEASE" ) && 
-			strcasecmp( sub_list[0], "SETSUM" ) && 
-			strcasecmp( sub_list[0], "SETWITHDRAW" ) &&
-			strcasecmp( sub_list[0], "SPILLWAY" ) ) {
-			
+		if (strcasecmp(sub_list[0], "ADJUST") &&
+			strcasecmp(sub_list[0], "BALANCE") &&
+			strcasecmp(sub_list[0], "CALCINFLOW") &&
+			strcasecmp(sub_list[0], "HELLOWORLD") &&
+			strcasecmp(sub_list[0], "SETRBFREL") &&
+			strcasecmp(sub_list[0], "SETFIRORBFREL") &&
+			strcasecmp(sub_list[0], "LAGK") &&
+			strcasecmp(sub_list[0], "LOOKUP3") &&
+			strcasecmp(sub_list[0], "MAXDECREASE") &&
+			strcasecmp(sub_list[0], "MAXINCREASE") &&
+			strcasecmp(sub_list[0], "MAXSTAGE") &&
+			strcasecmp(sub_list[0], "RAINEVAP") &&
+			strcasecmp(sub_list[0], "PASSFLOW") &&
+			strcasecmp(sub_list[0], "SETELEVATION") &&
+			strcasecmp(sub_list[0], "SETMAX") &&
+			strcasecmp(sub_list[0], "SETMIN") &&
+			strcasecmp(sub_list[0], "SETRELEASE") &&
+			strcasecmp(sub_list[0], "SETSUM") &&
+			strcasecmp(sub_list[0], "SETWITHDRAW") &&
+			strcasecmp(sub_list[0], "SPILLWAY"))
+		{
+
 			if ( sub_list) {
 				sub_list = FreeStringList( sub_list );
 			}
@@ -196,6 +199,13 @@ int ResJSys::parseRules( char** list, int nlist, char** param_list,
 			// We have a SetRbfRelease method...
 			method = new SetRbfRelease( (Reservoir*)comp );
 		}
+		else if (!strcmp(sub_list[0], "SETFIRORBFREL"))
+		{
+			// We have a SetFiroRbfRelease method...
+			method = new SetFiroRbfRelease((Reservoir *)comp);
+		}
+		
+
 		else if( !strcmp( sub_list[0], "LAGK" ) ) {
 			// We have a LagK method...
 			method = new LagK( (Reach*)comp );
@@ -493,7 +503,7 @@ int ResJSys::parseRules( char** list, int nlist, char** param_list,
 					break;
 				}
 			}
-
+			std::cerr << "RULE- " << rule << ": " << "Found method " << method->getID() << " in component " << method->getOwner()->_id << std::endl;
 			if( method == NULL ){
 				//totErrs++;
 				/* AVCP PrintError( routine, "RULE- %s: " */
