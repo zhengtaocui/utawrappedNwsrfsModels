@@ -21,9 +21,10 @@ int SetRbfRelease::initialize()
 {
 	char routine[] = "SetRbfRelease::initialize";
 	strcpy( _type, "SETRBFREL" );
-	_group_id = INFLOW_METHOD;
+	// _group_id = INFLOW_METHOD;
+	_group_id = RELEASE_METHOD;
 
-	_hasStates=1;
+		_hasStates = 1;
 
 	_isCopy = 0;
 
