@@ -91,7 +91,7 @@ public:
 
 	virtual void getMyValueAsOut( double *in, double *out );
 
-	virtual int solvePerformanceMetric( TSDate&, int, double** = NULL ) = 0;
+	virtual int solvePerformance_Max( TSDate&, int, double** = NULL ) = 0;
 
 	int _Active;		// Integer determining the state of a PerformanceMetric.
 				// If 0 = expression returned FALSE, the PerformanceMetric

@@ -67,6 +67,9 @@ extern void execute58( char* fname, float* CO, float* PO, float* D,
             int* st_hr, int* end_da, int* end_hr, int* ifillc, int* iusec);
                 /*AVCP int* ibug, int* ipr, int* iodebug, int* ierr ); */
 
+extern void helperWrapper( char* id, char* type, int timestep, int totalNumOfTimeSteps, 
+		float* DataArray, int offset, int isOutput );
+
 #if defined(__cplusplus) || defined(c_plusplus)
 }
 #endif /* C++ */

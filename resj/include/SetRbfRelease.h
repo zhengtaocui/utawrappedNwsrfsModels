@@ -76,7 +76,7 @@ public:
 	
 private:
 
-	double RBFRelease( double const& elev, int const& month ) const;
+	double RBFRelease( double const& elev, double const& month ) const;
 
         int buildTable( char**, int );
 

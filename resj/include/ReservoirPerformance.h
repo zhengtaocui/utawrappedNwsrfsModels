@@ -37,7 +37,7 @@ public:
 
 	Reservoir*      getOwner();     // returns _owner
 
-	virtual int solvePerformance( TSDate&, int, double** = NULL ) = 0;
+	virtual int solvePerformance_Max( TSDate&, int, double** = NULL ) = 0;
 
 	virtual int print( FILE* ) = 0;
 

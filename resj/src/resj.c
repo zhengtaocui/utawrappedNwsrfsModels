@@ -367,6 +367,17 @@ int main ( int argc, char **argv )
        }
     }
 
+    //test the regular timeseries helper
+    for ( i = 0; i < numTimeSeries; i++ )
+    {
+
+	 // tsInputPtr = getOneTimeSeries( currId, currType, timeStep[i],
+          //                               &desiredTimeStep[i] );
+        // RegularTSHelper helper = RegularTsHelper( 
+        helperWrapper( dataID[i], dataType[i], timeStep[i], desiredTimeStep[i], 
+			Darray, Dindex[i], tsInOut[i] );	
+    }
+
     /* Free memories for timeseries */
     if ( Darray != NULL )
        free(Darray); 

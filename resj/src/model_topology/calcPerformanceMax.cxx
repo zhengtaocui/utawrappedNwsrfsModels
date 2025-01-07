@@ -661,7 +661,7 @@ int calcPerformanceMax ::setCOstring(TSDate &cur_date)
 
 //------------------------------------------------------------------------------
 
-int calcPerformanceMax ::solvecalcPerformance_Max(TSDate &cur_date, int isPrimarySolution,
+int calcPerformanceMax ::solvePerformance_Max(TSDate &cur_date, int isPrimarySolution,
                                              double **group_val)
 {
     char routine[] = "(calcPerformanceMax::calcPerformance_Max) -";

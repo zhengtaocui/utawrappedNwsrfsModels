@@ -52,7 +52,7 @@ public:
 
 	int print( FILE* );		// Prints SetRbfRelease info.
 
-	int solvecalcPerformance_Max(TSDate &, int, double ** = NULL);
+	int solvePerformance_Max(TSDate &, int, double ** = NULL);
 	// Solver
 
 	void setInactiveState();	// Resets any variables which represent

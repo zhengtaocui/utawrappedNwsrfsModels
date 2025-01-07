@@ -1,0 +1,55 @@
+#ifndef RegularTSHelper_H
+#define RegularTSHelper_H
+
+/** File Name: RegularTSHelper.h
+  * Author   : Zhengtao Cui
+  * Created on : 12/31/24
+  * Description: Declearation of the  regular timeseries helper class
+  */
+
+#include <iostream>
+#include "AbstractRegularTSHelper.h"
+
+template< typename TSType > class RegularTSHelper;
+
+template< typename TSType >
+std::ostream& operator<< ( std::ostream &os, const RegularTSHelper < TSType >&  ts);
+
+
+template< typename TSType >
+class RegularTSHelper : public AbstractRegularTSHelper < TSType > {
+
+        friend std::ostream& operator<< <> ( std::ostream &os, const RegularTSHelper < TSType >&  ts);
+
+	public:
+                /** default constructor
+                 */
+                RegularTSHelper(void);
+
+                /** constructor
+                 */
+                RegularTSHelper(TSType* src );
+
+                /** constructor
+                 */
+                RegularTSHelper(char* id, char* type, int const& timestep, int count, 
+				                        float* DataArray, int offset, int isOutput );
+
+                /** destructor
+                 */
+                virtual ~RegularTSHelper(void) override; 
+
+                std::string getTSID() const;
+                std::string getTSType() const;
+                std::string getTSUnit() const;
+                std::string getTSDimension() const;
+		int getTimeStepInHours() const;
+
+		float min() const;
+
+        private:
+		int isOutput; //0 - output, 1 - input
+
+}; //RegularTSHelper
+
+#endif // RegularTSHelper_H
