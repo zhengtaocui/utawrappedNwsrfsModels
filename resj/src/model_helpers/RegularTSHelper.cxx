@@ -87,6 +87,72 @@ RegularTSHelper< TSType >::RegularTSHelper(char* id, char* type, int const& time
           this->setSource( src );
 }
 
+/** copy constructor
+*/
+template< typename TSType >
+RegularTSHelper< TSType >::RegularTSHelper( 
+		const RegularTSHelper< TSType >& other ){
+          this->isOutput = other.getIsOutput();
+	  TSType* src = NULL;
+	  if ( ! this->isOutput ) // 0 - output, 1 - input
+	  {
+             /* Allocate memory for each time series */
+             src = (TimeSeries *)(calloc(1, sizeof(TimeSeries)));
+             //src = new TimeSeries();
+
+	     strcpy(src->units,"N/A");
+	     strcpy(src->dimensions,"N/A");
+	     strcpy(src->id,other.getSource()->id);
+	     strcpy(src->type,other.getSource()->type);
+	     src->count = other.getSource()->count;
+	     src->timeStep = other.getSource()->timeStep;
+
+             /* Allocate memory for the values/dates in each time series */
+             src->value = (float*)(calloc( src->count, sizeof(float)));
+             //src->value = new float[ src->count ];
+ 
+             /* Allocate memory for the values/dates in each time series */
+             src->dateTime = (int*)(calloc((src->count), sizeof(int)));
+             //src->dateTime = new int[ src->count ];
+
+             int  julianHours = getJulianDayForStartOfRun() * 24 + 
+                      getJulianHourForStartOfRun() + src->timeStep; 
+   
+             if ( getFewsDebugFlag() > 0 )
+             {
+                  logMessageWithArgsAndExitOnError(DEBUG_LEVEL, 
+                  "total julianHours = %d, timeStep = %d, julianHourForStartOfRun = %d\n",
+                  julianHours, src->timeStep, getJulianHourForStartOfRun());
+             }
+   
+             char dateString[DATESTRINGLENGTH];
+             memset(dateString,'\0', DATESTRINGLENGTH);
+             convertFromJulianHourToMMDDYYYYHHZ(julianHours,dateString);
+
+	     struct tm tm_start_time;
+             strptime(dateString, "%Y%m%d%H", &tm_start_time);
+             time_t curr_time = mktime(&tm_start_time);
+
+             struct tm* timeinfo;
+             for (int index = 0; index < src->count; ++index)
+	     {
+	        src->value[ index ] = other.getSource()->value[ index ]; 
+
+                timeinfo = gmtime(&curr_time);
+                strftime(dateString, sizeof(dateString), "%Y%m%d%H", timeinfo);
+                src->dateTime[ index ] = atoi( dateString );
+		curr_time += src->timeStep * 3600;
+	     }
+	  }
+	  else
+	  {
+	     src = other.getSource();
+	  }
+          this->setSource( src );
+
+}
+
+
 /** destructor
 */
 template< typename TSType >
@@ -133,10 +199,22 @@ int RegularTSHelper< TSType >::getTimeStepInHours() const {
 }
 
 template< typename TSType >
+int RegularTSHelper< TSType >::getIsOutput() const {
+     return this->isOutput;
+}
+
+template< typename TSType >
 float RegularTSHelper< TSType >::min() const {
 	auto it = std::min_element(this->getSource()->value, 
 			this->getSource()->value + this->getSource()->count );
 	return *it;
+}
+
+template< typename TSType >
+RegularTSHelper< TSType >& RegularTSHelper< TSType >::operator=( 
+		                      RegularTSHelper< TSType > other ){
+     swap(*this, other);
+     return *this;
 }
 
 template< typename TSType >
@@ -156,5 +234,16 @@ std::ostream& operator<< (std::ostream & os, const RegularTSHelper< TSType >& ts
 }
 
 
+template< typename TSType >
+void swap (RegularTSHelper< TSType >& obj1, RegularTSHelper< TSType >& obj2){
+	std::swap( obj1.isOutput, obj2.isOutput );
+//	swap( Abstractobj1.source, obj2.source );
+        TSType* temp = obj2.getSource();
+        obj2.setSource( obj1.getSource() );
+        obj1.setSource( temp );
+}
+
+
 template class RegularTSHelper< TimeSeries >;
 template std::ostream& operator<< ( std::ostream &os, const RegularTSHelper < TimeSeries >&  ts);
+template void swap( RegularTSHelper< TimeSeries >& obj1, RegularTSHelper< TimeSeries >& obj2);

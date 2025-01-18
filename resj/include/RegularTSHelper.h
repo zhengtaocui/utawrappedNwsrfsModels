@@ -15,13 +15,19 @@ template< typename TSType > class RegularTSHelper;
 template< typename TSType >
 std::ostream& operator<< ( std::ostream &os, const RegularTSHelper < TSType >&  ts);
 
+template< typename TSType >
+void swap(RegularTSHelper< TSType >& obj1,
+			        RegularTSHelper< TSType >& obj2);
 
 template< typename TSType >
 class RegularTSHelper : public AbstractRegularTSHelper < TSType > {
 
-        friend std::ostream& operator<< <> ( std::ostream &os, const RegularTSHelper < TSType >&  ts);
-
 	public:
+                friend std::ostream& operator<< <> ( std::ostream &os, const RegularTSHelper < TSType >&  ts);
+
+                friend void swap <> (RegularTSHelper< TSType >& obj1,
+			        RegularTSHelper< TSType >& obj2);
+
                 /** default constructor
                  */
                 RegularTSHelper(void);
@@ -35,6 +41,10 @@ class RegularTSHelper : public AbstractRegularTSHelper < TSType > {
                 RegularTSHelper(char* id, char* type, int const& timestep, int count, 
 				                        float* DataArray, int offset, int isOutput );
 
+                /** copy constructor
+                 */
+                RegularTSHelper( const RegularTSHelper< TSType >& other );
+
                 /** destructor
                  */
                 virtual ~RegularTSHelper(void) override; 
@@ -44,6 +54,10 @@ class RegularTSHelper : public AbstractRegularTSHelper < TSType > {
                 std::string getTSUnit() const;
                 std::string getTSDimension() const;
 		int getTimeStepInHours() const;
+		int getIsOutput() const;
+
+		RegularTSHelper& operator=( 
+				RegularTSHelper< TSType > other );
 
 		float min() const;
 

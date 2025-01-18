@@ -7,10 +7,20 @@
   * Description: Declearation of the abstract regular timeseries helper class
   */
 
+template< typename TSType > class AbstractRegularTSHelper;
+
+template< typename TSType >
+void swap(AbstractRegularTSHelper< TSType >& obj1,
+			        AbstractRegularTSHelper< TSType >& obj2);
+
 template< typename TSType >
 class AbstractRegularTSHelper {
 
 	public:
+
+                friend void swap <> (AbstractRegularTSHelper< TSType >& obj1,
+			        AbstractRegularTSHelper< TSType >& obj2);
+
                 /** default constructor
                  */
                 AbstractRegularTSHelper(void);
@@ -18,6 +28,11 @@ class AbstractRegularTSHelper {
                 /** constructor
                  */
                 AbstractRegularTSHelper(TSType* src );
+
+                /** copy constructor
+                 */
+                AbstractRegularTSHelper(
+			const AbstractRegularTSHelper< TSType >& other );
 
                 /** destructor
                  */
@@ -31,6 +46,7 @@ class AbstractRegularTSHelper {
                  */
                 TSType* getSource() const;
 
+		AbstractRegularTSHelper& operator=( AbstractRegularTSHelper< TSType > const& other );
         private:
 		TSType* source;
 
