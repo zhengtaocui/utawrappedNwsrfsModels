@@ -7,6 +7,7 @@
   * Description: Declearation of the  regular timeseries helper class
   */
 
+#include <chrono>
 #include <iostream>
 #include "AbstractRegularTSHelper.h"
 
@@ -56,6 +57,10 @@ class RegularTSHelper : public AbstractRegularTSHelper < TSType > {
 		int getTimeStepInHours() const;
 		int getIsOutput() const;
 
+                std::chrono::system_clock::time_point getFirstValueTime() const;
+
+	        std::chrono::system_clock::time_point getLastValueTime() const;
+
 		RegularTSHelper& operator=( 
 				RegularTSHelper< TSType > other );
 
@@ -63,6 +68,7 @@ class RegularTSHelper : public AbstractRegularTSHelper < TSType > {
 
         private:
 		int isOutput; //0 - output, 1 - input
+
 
 }; //RegularTSHelper
 

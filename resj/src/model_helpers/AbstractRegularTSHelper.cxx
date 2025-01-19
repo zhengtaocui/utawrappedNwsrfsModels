@@ -4,10 +4,37 @@
   * Description: Implementation of the regular timeseries helper abstract class
   */
 
-#include <algorithm>
+#include <chrono>
+#include <ctime>
+#include <iomanip>
+#include <iostream>
+#include <sstream>
+#include <string>
 #include "resj_main.h"
 
 #include "AbstractRegularTSHelper.h"
+
+template< typename TSType >
+std::chrono::system_clock::time_point
+ AbstractRegularTSHelper< TSType >::int_to_time_point( int const& t ){
+  std::string start_time = std::to_string( t );
+  std::tm tm = {};
+  std::istringstream iss(start_time);
+  iss >> std::get_time(&tm, "%Y%m%d%H");
+  std::chrono::system_clock::time_point tp;
+  if (iss.fail()) {
+      std::cerr << "Failed to parse time string\n";
+  } else {
+        // Convert the tm struct to a time_t
+      std::time_t tt = std::mktime(&tm);
+
+      // Convert the time_t to a system_clock::time_point
+      tp = std::chrono::system_clock::from_time_t(tt);
+
+      std::cout << "Parsed time_point: " << tp.time_since_epoch().count() << " seconds since epoch\n";
+    }
+  return tp;
+}
 
 /* default constructor
  */

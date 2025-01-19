@@ -204,6 +204,22 @@ int RegularTSHelper< TSType >::getIsOutput() const {
 }
 
 template< typename TSType >
+std::chrono::system_clock::time_point
+          RegularTSHelper< TSType >::getFirstValueTime() const {
+
+     return AbstractRegularTSHelper< TSType >::int_to_time_point( 
+		                          this->getSource()->dateTime[0] );
+}
+
+template< typename TSType >
+std::chrono::system_clock::time_point
+          RegularTSHelper< TSType >::getLastValueTime() const {
+
+     return AbstractRegularTSHelper< TSType >::int_to_time_point( 
+                   this->getSource()->dateTime[ this->getSource()->count ] );
+}
+
+template< typename TSType >
 float RegularTSHelper< TSType >::min() const {
 	auto it = std::min_element(this->getSource()->value, 
 			this->getSource()->value + this->getSource()->count );

@@ -7,6 +7,8 @@
   * Description: Declearation of the abstract regular timeseries helper class
   */
 
+#include <chrono>
+
 template< typename TSType > class AbstractRegularTSHelper;
 
 template< typename TSType >
@@ -20,6 +22,9 @@ class AbstractRegularTSHelper {
 
                 friend void swap <> (AbstractRegularTSHelper< TSType >& obj1,
 			        AbstractRegularTSHelper< TSType >& obj2);
+
+		static std::chrono::system_clock::time_point
+			int_to_time_point( int const& t );
 
                 /** default constructor
                  */
