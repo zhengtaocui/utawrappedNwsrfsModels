@@ -9,6 +9,7 @@
 
 #include <chrono>
 #include <iostream>
+#include <vector>
 #include "AbstractRegularTSHelper.h"
 
 template< typename TSType > class RegularTSHelper;
@@ -19,6 +20,11 @@ std::ostream& operator<< ( std::ostream &os, const RegularTSHelper < TSType >&  
 template< typename TSType >
 void swap(RegularTSHelper< TSType >& obj1,
 			        RegularTSHelper< TSType >& obj2);
+
+template< typename TSType >
+RegularTSHelper< TSType > makeRegularTSHelper( char* id, char* type, 
+		int timestep, int totalNumOfTimeSteps, 
+		float* DataArray, int offset, int isOutput );
 
 template< typename TSType >
 class RegularTSHelper : public AbstractRegularTSHelper < TSType > {
@@ -56,6 +62,8 @@ class RegularTSHelper : public AbstractRegularTSHelper < TSType > {
                 std::string getTSDimension() const;
 		int getTimeStepInHours() const;
 		int getIsOutput() const;
+		float* getValuePtr() const;
+		std::vector<float> getValueCopy() const;
 
                 std::chrono::system_clock::time_point getFirstValueTime() const;
 
@@ -71,5 +79,6 @@ class RegularTSHelper : public AbstractRegularTSHelper < TSType > {
 
 
 }; //RegularTSHelper
+
 
 #endif // RegularTSHelper_H

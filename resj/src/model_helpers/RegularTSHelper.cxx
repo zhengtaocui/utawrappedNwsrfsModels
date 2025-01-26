@@ -61,11 +61,21 @@ RegularTSHelper< TSType >::RegularTSHelper(char* id, char* type, int const& time
              }
    
              char dateString[DATESTRINGLENGTH];
+             char currtimestring[DATESTRINGLENGTH+4+1];
              memset(dateString,'\0', DATESTRINGLENGTH);
              convertFromJulianHourToMMDDYYYYHHZ(julianHours,dateString);
 
+	     strncpy( currtimestring,  dateString, DATESTRINGLENGTH );
+	     strncpy( currtimestring + 10, "0000", 4 );
+	     currtimestring[14]='\0';
+
+	     setenv("TZ", "UTC", 1);
+             tzset();
+
 	     struct tm tm_start_time;
-             strptime(dateString, "%Y%m%d%H", &tm_start_time);
+             //strptime(dateString, "%Y%m%d%H", &tm_start_time);
+             strptime(currtimestring, "%Y%m%d%H%M%S", &tm_start_time);
+             //time_t curr_time = mktime(&tm_start_time) - timezone;
              time_t curr_time = mktime(&tm_start_time);
 
              struct tm* timeinfo;
@@ -74,8 +84,9 @@ RegularTSHelper< TSType >::RegularTSHelper(char* id, char* type, int const& time
 	        src->value[ index ] = DataArray[ offset + index ]; 
 
                 timeinfo = gmtime(&curr_time);
-                strftime(dateString, sizeof(dateString), "%Y%m%d%H", timeinfo);
-                src->dateTime[ index ] = atoi( dateString );
+                strftime(currtimestring, sizeof(currtimestring), 
+				            "%Y%m%d%H", timeinfo);
+                src->dateTime[ index ] = atoi( currtimestring );
                 //julianHours += timestep;
 		curr_time += timestep * 3600;
 	     }
@@ -126,11 +137,20 @@ RegularTSHelper< TSType >::RegularTSHelper(
              }
    
              char dateString[DATESTRINGLENGTH];
+             char currtimestring[DATESTRINGLENGTH+4+1];
              memset(dateString,'\0', DATESTRINGLENGTH);
              convertFromJulianHourToMMDDYYYYHHZ(julianHours,dateString);
 
+	     strncpy( currtimestring,  dateString, DATESTRINGLENGTH );
+	     strncpy( currtimestring + 10, "0000", 4 );
+	     currtimestring[14]='\0';
+
+	     setenv("TZ", "UTC", 1);
+             tzset();
+
 	     struct tm tm_start_time;
-             strptime(dateString, "%Y%m%d%H", &tm_start_time);
+             //strptime(dateString, "%Y%m%d%H", &tm_start_time);
+             strptime(currtimestring, "%Y%m%d%H%M%S", &tm_start_time);
              time_t curr_time = mktime(&tm_start_time);
 
              struct tm* timeinfo;
@@ -139,8 +159,9 @@ RegularTSHelper< TSType >::RegularTSHelper(
 	        src->value[ index ] = other.getSource()->value[ index ]; 
 
                 timeinfo = gmtime(&curr_time);
-                strftime(dateString, sizeof(dateString), "%Y%m%d%H", timeinfo);
-                src->dateTime[ index ] = atoi( dateString );
+                strftime(currtimestring, sizeof(currtimestring),
+			                       	"%Y%m%d%H", timeinfo);
+                src->dateTime[ index ] = atoi( currtimestring );
 		curr_time += src->timeStep * 3600;
 	     }
 	  }
@@ -204,6 +225,19 @@ int RegularTSHelper< TSType >::getIsOutput() const {
 }
 
 template< typename TSType >
+float* RegularTSHelper< TSType >::getValuePtr() const {
+     return this->getSource()->value;
+}
+
+template< typename TSType >
+std::vector<float> RegularTSHelper< TSType >::getValueCopy() const {
+     std::vector<float> values( this->getSource()->count );
+     std::copy( this->getSource()->value, 
+		this->getSource()->value + this->getSource()->count, 
+		values.begin() );
+     return values;
+}
+template< typename TSType >
 std::chrono::system_clock::time_point
           RegularTSHelper< TSType >::getFirstValueTime() const {
 
@@ -259,7 +293,23 @@ void swap (RegularTSHelper< TSType >& obj1, RegularTSHelper< TSType >& obj2){
         obj1.setSource( temp );
 }
 
+template< typename TSType >
+RegularTSHelper< TSType > makeRegularTSHelper( char* id, char* type, 
+		int timestep, int totalNumOfTimeSteps, 
+		float* DataArray, int offset, int isOutput ) {
+
+        RegularTSHelper< TSType > helper = RegularTSHelper< TSType > 
+		(id, type, timestep, totalNumOfTimeSteps,
+                                           DataArray, offset, isOutput );
+	return helper;
+}
+
 
 template class RegularTSHelper< TimeSeries >;
 template std::ostream& operator<< ( std::ostream &os, const RegularTSHelper < TimeSeries >&  ts);
 template void swap( RegularTSHelper< TimeSeries >& obj1, RegularTSHelper< TimeSeries >& obj2);
+
+template  RegularTSHelper< TimeSeries > makeRegularTSHelper< TimeSeries >(
+                       char* id, char* type, 
+		int timestep, int totalNumOfTimeSteps, 
+		float* DataArray, int offset, int isOutput );

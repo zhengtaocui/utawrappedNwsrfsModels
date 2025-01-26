@@ -70,6 +70,11 @@ extern void execute58( char* fname, float* CO, float* PO, float* D,
 extern void helperWrapper( char* id, char* type, int timestep, int totalNumOfTimeSteps, 
 		float* DataArray, int offset, int isOutput );
 
+extern void  performanceWrapper( char* obs_id, char* sim_id, 
+		char* type, int timestep, int totalNumOfTimeSteps,
+	       	float* DataArray, int obs_offset, int sim_offset,
+		int obs_isOutput, int sim_isOutput );
+
 #if defined(__cplusplus) || defined(c_plusplus)
 }
 #endif /* C++ */

@@ -378,6 +378,13 @@ int main ( int argc, char **argv )
 			Darray, Dindex[i], tsInOut[i] );	
     }
 
+    //index 2 is observed release MMRN6SIX RQOT
+    //index 7 is the simulated release  MMDN6GRL SQIN 
+    performanceWrapper( dataID[2], dataID[7], 
+		dataType[2], timeStep[2], desiredTimeStep[2],
+	       	Darray, Dindex[2], Dindex[7],
+		tsInOut[2], tsInOut[7] );
+
     /* Free memories for timeseries */
     if ( Darray != NULL )
        free(Darray); 
