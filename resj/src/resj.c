@@ -385,6 +385,10 @@ int main ( int argc, char **argv )
 	       	Darray, Dindex[2], Dindex[7],
 		tsInOut[2], tsInOut[7] );
 
+    evaluationWrapper( numTimeSeries, dataID, dataType,
+		      timeStep, desiredTimeStep,
+	              Darray, Dindex, tsInOut );
+
     /* Free memories for timeseries */
     if ( Darray != NULL )
        free(Darray); 

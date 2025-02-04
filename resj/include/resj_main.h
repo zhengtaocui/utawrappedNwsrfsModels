@@ -75,6 +75,9 @@ extern void  performanceWrapper( char* obs_id, char* sim_id,
 	       	float* DataArray, int obs_offset, int sim_offset,
 		int obs_isOutput, int sim_isOutput );
 
+extern void evaluationWrapper( int numTimeSeries, char** dataID, char** dataType,
+		        int* timeStep, int* desiredTimeStep,
+			float* Darray, int* Dindex, int* tsInOut );
 #if defined(__cplusplus) || defined(c_plusplus)
 }
 #endif /* C++ */
