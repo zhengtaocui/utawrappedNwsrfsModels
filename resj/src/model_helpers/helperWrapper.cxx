@@ -110,4 +110,15 @@ void evaluationWrapper( int numTimeSeries, char** dataID, char** dataType,
        {
           fprintf(stderr, "Error: Unable to find time series indices for performance metric\n");
        }
+
+       char *performanceMetricFileName = (char *)calloc( FILE_NAME_LENGTH, 
+	                                         sizeof(char) );
+       strncpy( performanceMetricFileName, getPerformanceMetricFileName(),
+	     strlen(getPerformanceMetricFileName()) );
+       std::cerr << "performanceMetricFileName = " << std::string( performanceMetricFileName ) << std::endl;
+
+       if ( performanceMetricFileName != NULL )
+       {
+          free( performanceMetricFileName );
+       }
 }

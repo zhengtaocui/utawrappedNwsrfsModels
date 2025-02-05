@@ -22,6 +22,7 @@
 #define STATE_FILE_NAME "stateFileName"
 #define OUTPUT_TS_FILE_NAME "outputTsFileName"
 #define OUTPUT_STATE_FILE_NAME "outputStateFileName"
+#define PERFORMANCE_METRIC_FILE_NAME "performanceMetricFileName"
 #define OUTPUT_HTML_FILE_NAME "outputHTMLFileName"
 #define HTML_CSS_FILE_NAME "HTMLCSSFileName"
 #define DIAG_FILE_NAME "diagFileName"
@@ -69,6 +70,7 @@ typedef struct ModelArgs
    char inputStatesFile[FILE_NAME_LENGTH];
    char outputTsFile[FILE_NAME_LENGTH];
    char outputStatesFile[FILE_NAME_LENGTH];
+   char performanceMetricFile[FILE_NAME_LENGTH];
    char outputHTMLFile[FILE_NAME_LENGTH];
    char HTMLCSSFile[FILE_NAME_LENGTH];
    char diagFile[FILE_NAME_LENGTH];
@@ -164,6 +166,8 @@ char* getPrevParamsInfo();
 char *getOutputTsFileName();
 
 char *getOutputStateFileName();
+
+char *getPerformanceMetricFileName();
 
 char *getOutputHTMLFileName();
 
