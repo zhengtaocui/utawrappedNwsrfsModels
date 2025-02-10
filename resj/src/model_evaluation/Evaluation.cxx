@@ -17,6 +17,8 @@
 #include "Evaluation.h"
 #include "resj_main.h"
 
+Evaluation :: Evaluation(){}
+
 std::vector<PerformanceMetricParameters> Evaluation::_performanceMetricParms
                 = std::vector<PerformanceMetricParameters>();
 

@@ -27,20 +27,26 @@ class Component;
 class Evaluation
 {
 public:
-	virtual Evaluation* copy() = 0; // Function to recursively copy
+	Evaluation(void);
+//	virtual Evaluation* copy() = 0; // Function to recursively copy
 					// an evaluation object .
-	virtual ~Evaluation();		// This forces chaining of the 
+	virtual ~Evaluation() = 0;		// This forces chaining of the 
 
-	virtual std::string toString() = 0;	// Routine used to print out the 
+	virtual std::string toString() const = 0;	// Routine used to print out the 
 					// evaluations.
+        virtual float calculate( std::vector<float> const& ts ) const = 0;
+        virtual float calculate( std::vector<float> const& ts1,
+                                 std::vector<float> const& ts2 ) const = 0;
+
         static int addPerformanceMetricParameters(
                    PerformanceMetricParameters const& pmp );			
         static std::vector< PerformanceMetricParameters> 
 		           getPerformanceMetricParameters( );			
         static void setPerformanceMetricParameters(
 		       std::vector< PerformanceMetricParameters> const&	);			
+
 private:
-	virtual void initialize() = 0;
+//	virtual void initialize() = 0;
 
 	static std::vector< PerformanceMetricParameters> _performanceMetricParms;
 };

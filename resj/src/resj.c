@@ -388,6 +388,7 @@ int main ( int argc, char **argv )
     evaluationWrapper( numTimeSeries, dataID, dataType,
 		      timeStep, desiredTimeStep,
 	              Darray, Dindex, tsInOut );
+    evalfactoryWrapper();
 
     /* Free memories for timeseries */
     if ( Darray != NULL )
