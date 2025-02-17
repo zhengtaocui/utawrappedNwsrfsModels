@@ -367,28 +367,9 @@ int main ( int argc, char **argv )
        }
     }
 
-    //test the regular timeseries helper
-    for ( i = 0; i < numTimeSeries; i++ )
-    {
-
-	 // tsInputPtr = getOneTimeSeries( currId, currType, timeStep[i],
-          //                               &desiredTimeStep[i] );
-        // RegularTSHelper helper = RegularTsHelper( 
-        helperWrapper( dataID[i], dataType[i], timeStep[i], desiredTimeStep[i], 
-			Darray, Dindex[i], tsInOut[i] );	
-    }
-
-    //index 2 is observed release MMRN6SIX RQOT
-    //index 7 is the simulated release  MMDN6GRL SQIN 
-    performanceWrapper( dataID[2], dataID[7], 
-		dataType[2], timeStep[2], desiredTimeStep[2],
-	       	Darray, Dindex[2], Dindex[7],
-		tsInOut[2], tsInOut[7] );
-
-    evaluationWrapper( numTimeSeries, dataID, dataType,
+    executeEvaluation( numTimeSeries, dataID, dataType,
 		      timeStep, desiredTimeStep,
 	              Darray, Dindex, tsInOut );
-    evalfactoryWrapper();
 
     /* Free memories for timeseries */
     if ( Darray != NULL )

@@ -67,19 +67,9 @@ extern void execute58( char* fname, float* CO, float* PO, float* D,
             int* st_hr, int* end_da, int* end_hr, int* ifillc, int* iusec);
                 /*AVCP int* ibug, int* ipr, int* iodebug, int* ierr ); */
 
-extern void helperWrapper( char* id, char* type, int timestep, int totalNumOfTimeSteps, 
-		float* DataArray, int offset, int isOutput );
-
-extern void  performanceWrapper( char* obs_id, char* sim_id, 
-		char* type, int timestep, int totalNumOfTimeSteps,
-	       	float* DataArray, int obs_offset, int sim_offset,
-		int obs_isOutput, int sim_isOutput );
-
-extern void evaluationWrapper( int numTimeSeries, char** dataID, char** dataType,
+extern void executeEvaluation( int numTimeSeries, char** dataID, char** dataType,
 		        int* timeStep, int* desiredTimeStep,
 			float* Darray, int* Dindex, int* tsInOut );
-
-extern void evalfactoryWrapper();
 
 #if defined(__cplusplus) || defined(c_plusplus)
 }
