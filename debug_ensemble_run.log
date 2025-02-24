@@ -1,0 +1,651 @@
+2025-02-20 11:44:30 [DEBUG] Starting ensemble_run for ensemble forecasts
+2025-02-20 11:44:30 [INFO] Creating ensemble folder: ./archive_ensemble/ensemble_0
+2025-02-20 11:44:30 [DEBUG] Copied resj executable to ./archive_ensemble/ensemble_0/resj
+2025-02-20 11:44:30 [DEBUG] Starting external process resj in ./archive_ensemble/ensemble_0 ...
+2025-02-20 11:44:30 [ERROR] Ensemble run iteration 0 failed: 
+2025-02-20 11:44:30 [INFO] Creating ensemble folder: ./archive_ensemble/ensemble_1
+2025-02-20 11:44:30 [DEBUG] Copied resj executable to ./archive_ensemble/ensemble_1/resj
+2025-02-20 11:44:30 [DEBUG] Starting external process resj in ./archive_ensemble/ensemble_1 ...
+2025-02-20 11:44:30 [ERROR] Ensemble run iteration 1 failed: 
+2025-02-20 11:44:30 [INFO] Creating ensemble folder: ./archive_ensemble/ensemble_2
+2025-02-20 11:44:30 [DEBUG] Copied resj executable to ./archive_ensemble/ensemble_2/resj
+2025-02-20 11:44:30 [DEBUG] Starting external process resj in ./archive_ensemble/ensemble_2 ...
+2025-02-20 11:44:30 [ERROR] Ensemble run iteration 2 failed: 
+2025-02-20 11:44:30 [INFO] Creating ensemble folder: ./archive_ensemble/ensemble_3
+2025-02-20 11:44:30 [DEBUG] Copied resj executable to ./archive_ensemble/ensemble_3/resj
+2025-02-20 11:44:30 [DEBUG] Starting external process resj in ./archive_ensemble/ensemble_3 ...
+2025-02-20 11:44:30 [ERROR] Ensemble run iteration 3 failed: 
+2025-02-20 11:44:30 [INFO] Creating ensemble folder: ./archive_ensemble/ensemble_4
+2025-02-20 11:44:30 [DEBUG] Copied resj executable to ./archive_ensemble/ensemble_4/resj
+2025-02-20 11:44:30 [DEBUG] Starting external process resj in ./archive_ensemble/ensemble_4 ...
+2025-02-20 11:44:30 [ERROR] Ensemble run iteration 4 failed: 
+2025-02-20 11:44:30 [INFO] Creating ensemble folder: ./archive_ensemble/ensemble_5
+2025-02-20 11:44:30 [DEBUG] Copied resj executable to ./archive_ensemble/ensemble_5/resj
+2025-02-20 11:44:30 [DEBUG] Starting external process resj in ./archive_ensemble/ensemble_5 ...
+2025-02-20 11:44:30 [ERROR] Ensemble run iteration 5 failed: 
+2025-02-20 11:44:30 [INFO] Creating ensemble folder: ./archive_ensemble/ensemble_6
+2025-02-20 11:44:30 [DEBUG] Copied resj executable to ./archive_ensemble/ensemble_6/resj
+2025-02-20 11:44:30 [DEBUG] Starting external process resj in ./archive_ensemble/ensemble_6 ...
+2025-02-20 11:44:30 [ERROR] Ensemble run iteration 6 failed: 
+2025-02-20 11:44:30 [INFO] Creating ensemble folder: ./archive_ensemble/ensemble_7
+2025-02-20 11:44:30 [DEBUG] Copied resj executable to ./archive_ensemble/ensemble_7/resj
+2025-02-20 11:44:30 [DEBUG] Starting external process resj in ./archive_ensemble/ensemble_7 ...
+2025-02-20 11:44:30 [ERROR] Ensemble run iteration 7 failed: 
+2025-02-20 11:44:30 [INFO] Creating ensemble folder: ./archive_ensemble/ensemble_8
+2025-02-20 11:44:30 [DEBUG] Copied resj executable to ./archive_ensemble/ensemble_8/resj
+2025-02-20 11:44:30 [DEBUG] Starting external process resj in ./archive_ensemble/ensemble_8 ...
+2025-02-20 11:44:30 [ERROR] Ensemble run iteration 8 failed: 
+2025-02-20 11:44:30 [INFO] Creating ensemble folder: ./archive_ensemble/ensemble_9
+2025-02-20 11:44:30 [DEBUG] Copied resj executable to ./archive_ensemble/ensemble_9/resj
+2025-02-20 11:44:30 [DEBUG] Starting external process resj in ./archive_ensemble/ensemble_9 ...
+2025-02-20 11:44:30 [ERROR] Ensemble run iteration 9 failed: 
+2025-02-20 11:44:30 [INFO] Creating ensemble folder: ./archive_ensemble/ensemble_10
+2025-02-20 11:44:30 [DEBUG] Copied resj executable to ./archive_ensemble/ensemble_10/resj
+2025-02-20 11:44:30 [DEBUG] Starting external process resj in ./archive_ensemble/ensemble_10 ...
+2025-02-20 11:44:30 [ERROR] Ensemble run iteration 10 failed: 
+2025-02-20 11:44:30 [INFO] Creating ensemble folder: ./archive_ensemble/ensemble_11
+2025-02-20 11:44:30 [DEBUG] Copied resj executable to ./archive_ensemble/ensemble_11/resj
+2025-02-20 11:44:30 [DEBUG] Starting external process resj in ./archive_ensemble/ensemble_11 ...
+2025-02-20 11:44:30 [ERROR] Ensemble run iteration 11 failed: 
+2025-02-20 11:44:30 [INFO] Creating ensemble folder: ./archive_ensemble/ensemble_12
+2025-02-20 11:44:30 [DEBUG] Copied resj executable to ./archive_ensemble/ensemble_12/resj
+2025-02-20 11:44:30 [DEBUG] Starting external process resj in ./archive_ensemble/ensemble_12 ...
+2025-02-20 11:44:30 [ERROR] Ensemble run iteration 12 failed: 
+2025-02-20 11:44:30 [INFO] Creating ensemble folder: ./archive_ensemble/ensemble_13
+2025-02-20 11:44:30 [DEBUG] Copied resj executable to ./archive_ensemble/ensemble_13/resj
+2025-02-20 11:44:30 [DEBUG] Starting external process resj in ./archive_ensemble/ensemble_13 ...
+2025-02-20 11:44:30 [ERROR] Ensemble run iteration 13 failed: 
+2025-02-20 11:44:30 [INFO] Creating ensemble folder: ./archive_ensemble/ensemble_14
+2025-02-20 11:44:30 [DEBUG] Copied resj executable to ./archive_ensemble/ensemble_14/resj
+2025-02-20 11:44:30 [DEBUG] Starting external process resj in ./archive_ensemble/ensemble_14 ...
+2025-02-20 11:44:30 [ERROR] Ensemble run iteration 14 failed: 
+2025-02-20 11:44:30 [INFO] Creating ensemble folder: ./archive_ensemble/ensemble_15
+2025-02-20 11:44:30 [DEBUG] Copied resj executable to ./archive_ensemble/ensemble_15/resj
+2025-02-20 11:44:30 [DEBUG] Starting external process resj in ./archive_ensemble/ensemble_15 ...
+2025-02-20 11:44:30 [ERROR] Ensemble run iteration 15 failed: 
+2025-02-20 11:44:30 [INFO] Creating ensemble folder: ./archive_ensemble/ensemble_16
+2025-02-20 11:44:30 [DEBUG] Copied resj executable to ./archive_ensemble/ensemble_16/resj
+2025-02-20 11:44:30 [DEBUG] Starting external process resj in ./archive_ensemble/ensemble_16 ...
+2025-02-20 11:44:30 [ERROR] Ensemble run iteration 16 failed: 
+2025-02-20 11:44:30 [INFO] Creating ensemble folder: ./archive_ensemble/ensemble_17
+2025-02-20 11:44:30 [DEBUG] Copied resj executable to ./archive_ensemble/ensemble_17/resj
+2025-02-20 11:44:30 [DEBUG] Starting external process resj in ./archive_ensemble/ensemble_17 ...
+2025-02-20 11:44:30 [ERROR] Ensemble run iteration 17 failed: 
+2025-02-20 11:44:30 [INFO] Creating ensemble folder: ./archive_ensemble/ensemble_18
+2025-02-20 11:44:30 [DEBUG] Copied resj executable to ./archive_ensemble/ensemble_18/resj
+2025-02-20 11:44:30 [DEBUG] Starting external process resj in ./archive_ensemble/ensemble_18 ...
+2025-02-20 11:44:30 [ERROR] Ensemble run iteration 18 failed: 
+2025-02-20 11:44:30 [INFO] Creating ensemble folder: ./archive_ensemble/ensemble_19
+2025-02-20 11:44:31 [DEBUG] Copied resj executable to ./archive_ensemble/ensemble_19/resj
+2025-02-20 11:44:31 [DEBUG] Starting external process resj in ./archive_ensemble/ensemble_19 ...
+2025-02-20 11:44:31 [ERROR] Ensemble run iteration 19 failed: 
+2025-02-20 11:44:31 [INFO] Creating ensemble folder: ./archive_ensemble/ensemble_20
+2025-02-20 11:44:31 [DEBUG] Copied resj executable to ./archive_ensemble/ensemble_20/resj
+2025-02-20 11:44:31 [DEBUG] Starting external process resj in ./archive_ensemble/ensemble_20 ...
+2025-02-20 11:44:31 [ERROR] Ensemble run iteration 20 failed: 
+2025-02-20 11:44:31 [INFO] Creating ensemble folder: ./archive_ensemble/ensemble_21
+2025-02-20 11:44:31 [DEBUG] Copied resj executable to ./archive_ensemble/ensemble_21/resj
+2025-02-20 11:44:31 [DEBUG] Starting external process resj in ./archive_ensemble/ensemble_21 ...
+2025-02-20 11:44:31 [ERROR] Ensemble run iteration 21 failed: 
+2025-02-20 11:44:31 [INFO] Creating ensemble folder: ./archive_ensemble/ensemble_22
+2025-02-20 11:44:31 [DEBUG] Copied resj executable to ./archive_ensemble/ensemble_22/resj
+2025-02-20 11:44:31 [DEBUG] Starting external process resj in ./archive_ensemble/ensemble_22 ...
+2025-02-20 11:44:31 [ERROR] Ensemble run iteration 22 failed: 
+2025-02-20 11:44:31 [INFO] Creating ensemble folder: ./archive_ensemble/ensemble_23
+2025-02-20 11:44:31 [DEBUG] Copied resj executable to ./archive_ensemble/ensemble_23/resj
+2025-02-20 11:44:31 [DEBUG] Starting external process resj in ./archive_ensemble/ensemble_23 ...
+2025-02-20 11:44:31 [ERROR] Ensemble run iteration 23 failed: 
+2025-02-20 11:44:31 [INFO] Creating ensemble folder: ./archive_ensemble/ensemble_24
+2025-02-20 11:44:31 [DEBUG] Copied resj executable to ./archive_ensemble/ensemble_24/resj
+2025-02-20 11:44:31 [DEBUG] Starting external process resj in ./archive_ensemble/ensemble_24 ...
+2025-02-20 11:44:31 [ERROR] Ensemble run iteration 24 failed: 
+2025-02-20 11:44:31 [INFO] Creating ensemble folder: ./archive_ensemble/ensemble_25
+2025-02-20 11:44:31 [DEBUG] Copied resj executable to ./archive_ensemble/ensemble_25/resj
+2025-02-20 11:44:31 [DEBUG] Starting external process resj in ./archive_ensemble/ensemble_25 ...
+2025-02-20 11:44:31 [ERROR] Ensemble run iteration 25 failed: 
+2025-02-20 11:44:31 [INFO] Creating ensemble folder: ./archive_ensemble/ensemble_26
+2025-02-20 11:44:31 [DEBUG] Copied resj executable to ./archive_ensemble/ensemble_26/resj
+2025-02-20 11:44:31 [DEBUG] Starting external process resj in ./archive_ensemble/ensemble_26 ...
+2025-02-20 11:44:31 [ERROR] Ensemble run iteration 26 failed: 
+2025-02-20 11:44:31 [INFO] Creating ensemble folder: ./archive_ensemble/ensemble_27
+2025-02-20 11:44:31 [DEBUG] Copied resj executable to ./archive_ensemble/ensemble_27/resj
+2025-02-20 11:44:31 [DEBUG] Starting external process resj in ./archive_ensemble/ensemble_27 ...
+2025-02-20 11:44:31 [ERROR] Ensemble run iteration 27 failed: 
+2025-02-20 11:44:31 [INFO] Creating ensemble folder: ./archive_ensemble/ensemble_28
+2025-02-20 11:44:31 [DEBUG] Copied resj executable to ./archive_ensemble/ensemble_28/resj
+2025-02-20 11:44:31 [DEBUG] Starting external process resj in ./archive_ensemble/ensemble_28 ...
+2025-02-20 11:44:31 [ERROR] Ensemble run iteration 28 failed: 
+2025-02-20 11:44:31 [INFO] Creating ensemble folder: ./archive_ensemble/ensemble_29
+2025-02-20 11:44:31 [DEBUG] Copied resj executable to ./archive_ensemble/ensemble_29/resj
+2025-02-20 11:44:31 [DEBUG] Starting external process resj in ./archive_ensemble/ensemble_29 ...
+2025-02-20 11:44:31 [ERROR] Ensemble run iteration 29 failed: 
+2025-02-20 11:44:31 [INFO] Creating ensemble folder: ./archive_ensemble/ensemble_30
+2025-02-20 11:44:31 [DEBUG] Copied resj executable to ./archive_ensemble/ensemble_30/resj
+2025-02-20 11:44:31 [DEBUG] Starting external process resj in ./archive_ensemble/ensemble_30 ...
+2025-02-20 11:44:31 [ERROR] Ensemble run iteration 30 failed: 
+2025-02-20 11:44:31 [INFO] Creating ensemble folder: ./archive_ensemble/ensemble_31
+2025-02-20 11:44:31 [DEBUG] Copied resj executable to ./archive_ensemble/ensemble_31/resj
+2025-02-20 11:44:31 [DEBUG] Starting external process resj in ./archive_ensemble/ensemble_31 ...
+2025-02-20 11:44:31 [ERROR] Ensemble run iteration 31 failed: 
+2025-02-20 11:44:31 [INFO] Creating ensemble folder: ./archive_ensemble/ensemble_32
+2025-02-20 11:44:31 [DEBUG] Copied resj executable to ./archive_ensemble/ensemble_32/resj
+2025-02-20 11:44:31 [DEBUG] Starting external process resj in ./archive_ensemble/ensemble_32 ...
+2025-02-20 11:44:31 [ERROR] Ensemble run iteration 32 failed: 
+2025-02-20 11:44:31 [INFO] Creating ensemble folder: ./archive_ensemble/ensemble_33
+2025-02-20 11:44:31 [DEBUG] Copied resj executable to ./archive_ensemble/ensemble_33/resj
+2025-02-20 11:44:31 [DEBUG] Starting external process resj in ./archive_ensemble/ensemble_33 ...
+2025-02-20 11:44:31 [ERROR] Ensemble run iteration 33 failed: 
+2025-02-20 11:44:31 [INFO] Creating ensemble folder: ./archive_ensemble/ensemble_34
+2025-02-20 11:44:31 [DEBUG] Copied resj executable to ./archive_ensemble/ensemble_34/resj
+2025-02-20 11:44:31 [DEBUG] Starting external process resj in ./archive_ensemble/ensemble_34 ...
+2025-02-20 11:44:31 [ERROR] Ensemble run iteration 34 failed: 
+2025-02-20 11:44:31 [INFO] Creating ensemble folder: ./archive_ensemble/ensemble_35
+2025-02-20 11:44:31 [DEBUG] Copied resj executable to ./archive_ensemble/ensemble_35/resj
+2025-02-20 11:44:31 [DEBUG] Starting external process resj in ./archive_ensemble/ensemble_35 ...
+2025-02-20 11:44:31 [ERROR] Ensemble run iteration 35 failed: 
+2025-02-20 11:44:31 [INFO] Creating ensemble folder: ./archive_ensemble/ensemble_36
+2025-02-20 11:44:31 [DEBUG] Copied resj executable to ./archive_ensemble/ensemble_36/resj
+2025-02-20 11:44:31 [DEBUG] Starting external process resj in ./archive_ensemble/ensemble_36 ...
+2025-02-20 11:44:31 [ERROR] Ensemble run iteration 36 failed: 
+2025-02-20 11:44:31 [INFO] Creating ensemble folder: ./archive_ensemble/ensemble_37
+2025-02-20 11:44:31 [DEBUG] Copied resj executable to ./archive_ensemble/ensemble_37/resj
+2025-02-20 11:44:31 [DEBUG] Starting external process resj in ./archive_ensemble/ensemble_37 ...
+2025-02-20 11:44:31 [ERROR] Ensemble run iteration 37 failed: 
+2025-02-20 11:44:31 [INFO] Creating ensemble folder: ./archive_ensemble/ensemble_38
+2025-02-20 11:44:31 [DEBUG] Copied resj executable to ./archive_ensemble/ensemble_38/resj
+2025-02-20 11:44:31 [DEBUG] Starting external process resj in ./archive_ensemble/ensemble_38 ...
+2025-02-20 11:44:31 [ERROR] Ensemble run iteration 38 failed: 
+2025-02-20 11:44:31 [INFO] Creating ensemble folder: ./archive_ensemble/ensemble_39
+2025-02-20 11:44:31 [DEBUG] Copied resj executable to ./archive_ensemble/ensemble_39/resj
+2025-02-20 11:44:31 [DEBUG] Starting external process resj in ./archive_ensemble/ensemble_39 ...
+2025-02-20 11:44:31 [ERROR] Ensemble run iteration 39 failed: 
+2025-02-20 11:52:44 [DEBUG] Starting ensemble_run for ensemble forecasts
+2025-02-20 11:52:44 [INFO] Creating ensemble folder: ./archive_ensemble/ensemble_0
+2025-02-20 11:52:44 [DEBUG] Copied resj executable to ./archive_ensemble/ensemble_0/resj
+2025-02-20 11:54:34 [DEBUG] Starting ensemble_run for ensemble forecasts
+2025-02-20 11:54:34 [INFO] Creating ensemble folder: ./archive_ensemble/ensemble_0
+2025-02-20 11:54:34 [DEBUG] Copied resj executable to ./archive_ensemble/ensemble_0/resj
+2025-02-20 11:54:34 [DEBUG] Arguments file './archive_ensemble/ensemble_0/arguments.txt' updated: replaced '$' with './archive_ensemble/ensemble_0'.
+2025-02-20 11:55:17 [DEBUG] Starting ensemble_run for ensemble forecasts
+2025-02-20 11:55:17 [INFO] Creating ensemble folder: ./archive_ensemble/ensemble_0
+2025-02-20 11:55:17 [ERROR] Error copying base folder to ./archive_ensemble/ensemble_0: [Errno 17] File exists: './archive_ensemble/ensemble_0'
+2025-02-20 11:55:17 [INFO] Creating ensemble folder: ./archive_ensemble/ensemble_1
+2025-02-20 11:55:17 [DEBUG] Copied resj executable to ./archive_ensemble/ensemble_1/resj
+2025-02-20 11:55:17 [DEBUG] Arguments file './archive_ensemble/ensemble_1/arguments.txt' updated: replaced '$' with './archive_ensemble/ensemble_1'.
+2025-02-20 11:55:45 [DEBUG] Starting ensemble_run for ensemble forecasts
+2025-02-20 11:55:45 [INFO] Creating ensemble folder: ./archive_ensemble/ensemble_0
+2025-02-20 11:55:45 [ERROR] Error copying base folder to ./archive_ensemble/ensemble_0: [Errno 17] File exists: './archive_ensemble/ensemble_0'
+2025-02-20 11:55:45 [INFO] Creating ensemble folder: ./archive_ensemble/ensemble_1
+2025-02-20 11:55:45 [ERROR] Error copying base folder to ./archive_ensemble/ensemble_1: [Errno 17] File exists: './archive_ensemble/ensemble_1'
+2025-02-20 11:55:45 [INFO] Creating ensemble folder: ./archive_ensemble/ensemble_2
+2025-02-20 11:55:45 [DEBUG] Copied resj executable to ./archive_ensemble/ensemble_2/resj
+2025-02-20 11:56:58 [DEBUG] Starting ensemble_run for ensemble forecasts
+2025-02-20 11:56:58 [INFO] Creating ensemble folder: ./archive_ensemble/ensemble_0
+2025-02-20 11:56:58 [ERROR] Error copying base folder to ./archive_ensemble/ensemble_0: [Errno 17] File exists: './archive_ensemble/ensemble_0'
+2025-02-20 11:56:58 [INFO] Creating ensemble folder: ./archive_ensemble/ensemble_1
+2025-02-20 11:56:58 [ERROR] Error copying base folder to ./archive_ensemble/ensemble_1: [Errno 17] File exists: './archive_ensemble/ensemble_1'
+2025-02-20 11:56:58 [INFO] Creating ensemble folder: ./archive_ensemble/ensemble_2
+2025-02-20 11:56:58 [ERROR] Error copying base folder to ./archive_ensemble/ensemble_2: [Errno 17] File exists: './archive_ensemble/ensemble_2'
+2025-02-20 11:56:58 [INFO] Creating ensemble folder: ./archive_ensemble/ensemble_3
+2025-02-20 11:56:58 [DEBUG] Copied resj executable to ./archive_ensemble/ensemble_3/resj
+2025-02-20 11:57:10 [DEBUG] Arguments file './archive_ensemble/ensemble_3/arguments.txt' updated: replaced '$' with './archive_ensemble/ensemble_3'.
+2025-02-20 11:57:20 [DEBUG] Starting external process resj in ./archive_ensemble/ensemble_3 ...
+2025-02-20 11:57:20 [INFO] Ensemble run iteration 3 completed successfully.
+2025-02-20 11:57:20 [DEBUG] Process stdout: 
+2025-02-20 11:57:20 [INFO] Creating ensemble folder: ./archive_ensemble/ensemble_4
+2025-02-20 11:57:20 [DEBUG] Copied resj executable to ./archive_ensemble/ensemble_4/resj
+2025-02-20 11:57:20 [DEBUG] Arguments file './archive_ensemble/ensemble_4/arguments.txt' updated: replaced '$' with './archive_ensemble/ensemble_4'.
+2025-02-20 11:57:20 [DEBUG] Starting external process resj in ./archive_ensemble/ensemble_4 ...
+2025-02-20 11:57:20 [INFO] Ensemble run iteration 4 completed successfully.
+2025-02-20 11:57:20 [DEBUG] Process stdout: 
+2025-02-20 11:57:20 [INFO] Creating ensemble folder: ./archive_ensemble/ensemble_5
+2025-02-20 11:57:20 [DEBUG] Copied resj executable to ./archive_ensemble/ensemble_5/resj
+2025-02-20 11:57:20 [DEBUG] Arguments file './archive_ensemble/ensemble_5/arguments.txt' updated: replaced '$' with './archive_ensemble/ensemble_5'.
+2025-02-20 11:57:20 [DEBUG] Starting external process resj in ./archive_ensemble/ensemble_5 ...
+2025-02-20 11:57:20 [INFO] Ensemble run iteration 5 completed successfully.
+2025-02-20 11:57:20 [DEBUG] Process stdout: 
+2025-02-20 11:57:20 [INFO] Creating ensemble folder: ./archive_ensemble/ensemble_6
+2025-02-20 11:57:20 [DEBUG] Copied resj executable to ./archive_ensemble/ensemble_6/resj
+2025-02-20 11:57:20 [DEBUG] Arguments file './archive_ensemble/ensemble_6/arguments.txt' updated: replaced '$' with './archive_ensemble/ensemble_6'.
+2025-02-20 11:57:20 [DEBUG] Starting external process resj in ./archive_ensemble/ensemble_6 ...
+2025-02-20 11:57:20 [INFO] Ensemble run iteration 6 completed successfully.
+2025-02-20 11:57:20 [DEBUG] Process stdout: 
+2025-02-20 11:57:20 [INFO] Creating ensemble folder: ./archive_ensemble/ensemble_7
+2025-02-20 11:57:20 [DEBUG] Copied resj executable to ./archive_ensemble/ensemble_7/resj
+2025-02-20 11:57:20 [DEBUG] Arguments file './archive_ensemble/ensemble_7/arguments.txt' updated: replaced '$' with './archive_ensemble/ensemble_7'.
+2025-02-20 11:57:20 [DEBUG] Starting external process resj in ./archive_ensemble/ensemble_7 ...
+2025-02-20 11:57:20 [INFO] Ensemble run iteration 7 completed successfully.
+2025-02-20 11:57:20 [DEBUG] Process stdout: 
+2025-02-20 11:57:20 [INFO] Creating ensemble folder: ./archive_ensemble/ensemble_8
+2025-02-20 11:57:20 [DEBUG] Copied resj executable to ./archive_ensemble/ensemble_8/resj
+2025-02-20 11:57:20 [DEBUG] Arguments file './archive_ensemble/ensemble_8/arguments.txt' updated: replaced '$' with './archive_ensemble/ensemble_8'.
+2025-02-20 11:57:20 [DEBUG] Starting external process resj in ./archive_ensemble/ensemble_8 ...
+2025-02-20 11:57:20 [INFO] Ensemble run iteration 8 completed successfully.
+2025-02-20 11:57:20 [DEBUG] Process stdout: 
+2025-02-20 11:57:20 [INFO] Creating ensemble folder: ./archive_ensemble/ensemble_9
+2025-02-20 11:57:20 [DEBUG] Copied resj executable to ./archive_ensemble/ensemble_9/resj
+2025-02-20 11:57:20 [DEBUG] Arguments file './archive_ensemble/ensemble_9/arguments.txt' updated: replaced '$' with './archive_ensemble/ensemble_9'.
+2025-02-20 11:57:20 [DEBUG] Starting external process resj in ./archive_ensemble/ensemble_9 ...
+2025-02-20 11:57:20 [INFO] Ensemble run iteration 9 completed successfully.
+2025-02-20 11:57:20 [DEBUG] Process stdout: 
+2025-02-20 11:57:20 [INFO] Creating ensemble folder: ./archive_ensemble/ensemble_10
+2025-02-20 11:57:20 [DEBUG] Copied resj executable to ./archive_ensemble/ensemble_10/resj
+2025-02-20 11:57:20 [DEBUG] Arguments file './archive_ensemble/ensemble_10/arguments.txt' updated: replaced '$' with './archive_ensemble/ensemble_10'.
+2025-02-20 11:57:20 [DEBUG] Starting external process resj in ./archive_ensemble/ensemble_10 ...
+2025-02-20 11:57:20 [INFO] Ensemble run iteration 10 completed successfully.
+2025-02-20 11:57:20 [DEBUG] Process stdout: 
+2025-02-20 11:57:20 [INFO] Creating ensemble folder: ./archive_ensemble/ensemble_11
+2025-02-20 11:57:20 [DEBUG] Copied resj executable to ./archive_ensemble/ensemble_11/resj
+2025-02-20 11:57:20 [DEBUG] Arguments file './archive_ensemble/ensemble_11/arguments.txt' updated: replaced '$' with './archive_ensemble/ensemble_11'.
+2025-02-20 11:57:20 [DEBUG] Starting external process resj in ./archive_ensemble/ensemble_11 ...
+2025-02-20 11:57:20 [INFO] Ensemble run iteration 11 completed successfully.
+2025-02-20 11:57:20 [DEBUG] Process stdout: 
+2025-02-20 11:57:20 [INFO] Creating ensemble folder: ./archive_ensemble/ensemble_12
+2025-02-20 11:57:20 [DEBUG] Copied resj executable to ./archive_ensemble/ensemble_12/resj
+2025-02-20 11:57:20 [DEBUG] Arguments file './archive_ensemble/ensemble_12/arguments.txt' updated: replaced '$' with './archive_ensemble/ensemble_12'.
+2025-02-20 11:57:20 [DEBUG] Starting external process resj in ./archive_ensemble/ensemble_12 ...
+2025-02-20 11:57:20 [INFO] Ensemble run iteration 12 completed successfully.
+2025-02-20 11:57:20 [DEBUG] Process stdout: 
+2025-02-20 11:57:20 [INFO] Creating ensemble folder: ./archive_ensemble/ensemble_13
+2025-02-20 11:57:20 [DEBUG] Copied resj executable to ./archive_ensemble/ensemble_13/resj
+2025-02-20 11:57:20 [DEBUG] Arguments file './archive_ensemble/ensemble_13/arguments.txt' updated: replaced '$' with './archive_ensemble/ensemble_13'.
+2025-02-20 11:57:20 [DEBUG] Starting external process resj in ./archive_ensemble/ensemble_13 ...
+2025-02-20 11:57:20 [INFO] Ensemble run iteration 13 completed successfully.
+2025-02-20 11:57:20 [DEBUG] Process stdout: 
+2025-02-20 11:57:20 [INFO] Creating ensemble folder: ./archive_ensemble/ensemble_14
+2025-02-20 11:57:20 [DEBUG] Copied resj executable to ./archive_ensemble/ensemble_14/resj
+2025-02-20 11:57:20 [DEBUG] Arguments file './archive_ensemble/ensemble_14/arguments.txt' updated: replaced '$' with './archive_ensemble/ensemble_14'.
+2025-02-20 11:57:20 [DEBUG] Starting external process resj in ./archive_ensemble/ensemble_14 ...
+2025-02-20 11:57:20 [INFO] Ensemble run iteration 14 completed successfully.
+2025-02-20 11:57:20 [DEBUG] Process stdout: 
+2025-02-20 11:57:20 [INFO] Creating ensemble folder: ./archive_ensemble/ensemble_15
+2025-02-20 11:57:21 [DEBUG] Copied resj executable to ./archive_ensemble/ensemble_15/resj
+2025-02-20 11:57:21 [DEBUG] Arguments file './archive_ensemble/ensemble_15/arguments.txt' updated: replaced '$' with './archive_ensemble/ensemble_15'.
+2025-02-20 11:57:21 [DEBUG] Starting external process resj in ./archive_ensemble/ensemble_15 ...
+2025-02-20 11:57:21 [INFO] Ensemble run iteration 15 completed successfully.
+2025-02-20 11:57:21 [DEBUG] Process stdout: 
+2025-02-20 11:57:21 [INFO] Creating ensemble folder: ./archive_ensemble/ensemble_16
+2025-02-20 11:57:21 [DEBUG] Copied resj executable to ./archive_ensemble/ensemble_16/resj
+2025-02-20 11:57:21 [DEBUG] Arguments file './archive_ensemble/ensemble_16/arguments.txt' updated: replaced '$' with './archive_ensemble/ensemble_16'.
+2025-02-20 11:57:21 [DEBUG] Starting external process resj in ./archive_ensemble/ensemble_16 ...
+2025-02-20 11:57:21 [INFO] Ensemble run iteration 16 completed successfully.
+2025-02-20 11:57:21 [DEBUG] Process stdout: 
+2025-02-20 11:57:21 [INFO] Creating ensemble folder: ./archive_ensemble/ensemble_17
+2025-02-20 11:57:21 [DEBUG] Copied resj executable to ./archive_ensemble/ensemble_17/resj
+2025-02-20 11:57:21 [DEBUG] Arguments file './archive_ensemble/ensemble_17/arguments.txt' updated: replaced '$' with './archive_ensemble/ensemble_17'.
+2025-02-20 11:57:21 [DEBUG] Starting external process resj in ./archive_ensemble/ensemble_17 ...
+2025-02-20 11:57:21 [INFO] Ensemble run iteration 17 completed successfully.
+2025-02-20 11:57:21 [DEBUG] Process stdout: 
+2025-02-20 11:57:21 [INFO] Creating ensemble folder: ./archive_ensemble/ensemble_18
+2025-02-20 11:57:21 [DEBUG] Copied resj executable to ./archive_ensemble/ensemble_18/resj
+2025-02-20 11:57:21 [DEBUG] Arguments file './archive_ensemble/ensemble_18/arguments.txt' updated: replaced '$' with './archive_ensemble/ensemble_18'.
+2025-02-20 11:57:21 [DEBUG] Starting external process resj in ./archive_ensemble/ensemble_18 ...
+2025-02-20 11:57:21 [INFO] Ensemble run iteration 18 completed successfully.
+2025-02-20 11:57:21 [DEBUG] Process stdout: 
+2025-02-20 11:57:21 [INFO] Creating ensemble folder: ./archive_ensemble/ensemble_19
+2025-02-20 11:57:21 [DEBUG] Copied resj executable to ./archive_ensemble/ensemble_19/resj
+2025-02-20 11:57:21 [DEBUG] Arguments file './archive_ensemble/ensemble_19/arguments.txt' updated: replaced '$' with './archive_ensemble/ensemble_19'.
+2025-02-20 11:57:21 [DEBUG] Starting external process resj in ./archive_ensemble/ensemble_19 ...
+2025-02-20 11:57:21 [INFO] Ensemble run iteration 19 completed successfully.
+2025-02-20 11:57:21 [DEBUG] Process stdout: 
+2025-02-20 11:57:21 [INFO] Creating ensemble folder: ./archive_ensemble/ensemble_20
+2025-02-20 11:57:21 [DEBUG] Copied resj executable to ./archive_ensemble/ensemble_20/resj
+2025-02-20 11:57:21 [DEBUG] Arguments file './archive_ensemble/ensemble_20/arguments.txt' updated: replaced '$' with './archive_ensemble/ensemble_20'.
+2025-02-20 11:57:21 [DEBUG] Starting external process resj in ./archive_ensemble/ensemble_20 ...
+2025-02-20 11:57:21 [INFO] Ensemble run iteration 20 completed successfully.
+2025-02-20 11:57:21 [DEBUG] Process stdout: 
+2025-02-20 11:57:21 [INFO] Creating ensemble folder: ./archive_ensemble/ensemble_21
+2025-02-20 11:57:21 [DEBUG] Copied resj executable to ./archive_ensemble/ensemble_21/resj
+2025-02-20 11:57:21 [DEBUG] Arguments file './archive_ensemble/ensemble_21/arguments.txt' updated: replaced '$' with './archive_ensemble/ensemble_21'.
+2025-02-20 11:57:21 [DEBUG] Starting external process resj in ./archive_ensemble/ensemble_21 ...
+2025-02-20 11:57:21 [INFO] Ensemble run iteration 21 completed successfully.
+2025-02-20 11:57:21 [DEBUG] Process stdout: 
+2025-02-20 11:57:21 [INFO] Creating ensemble folder: ./archive_ensemble/ensemble_22
+2025-02-20 11:57:21 [DEBUG] Copied resj executable to ./archive_ensemble/ensemble_22/resj
+2025-02-20 11:57:21 [DEBUG] Arguments file './archive_ensemble/ensemble_22/arguments.txt' updated: replaced '$' with './archive_ensemble/ensemble_22'.
+2025-02-20 11:57:21 [DEBUG] Starting external process resj in ./archive_ensemble/ensemble_22 ...
+2025-02-20 11:57:21 [INFO] Ensemble run iteration 22 completed successfully.
+2025-02-20 11:57:21 [DEBUG] Process stdout: 
+2025-02-20 11:57:21 [INFO] Creating ensemble folder: ./archive_ensemble/ensemble_23
+2025-02-20 11:57:21 [DEBUG] Copied resj executable to ./archive_ensemble/ensemble_23/resj
+2025-02-20 11:57:21 [DEBUG] Arguments file './archive_ensemble/ensemble_23/arguments.txt' updated: replaced '$' with './archive_ensemble/ensemble_23'.
+2025-02-20 11:57:21 [DEBUG] Starting external process resj in ./archive_ensemble/ensemble_23 ...
+2025-02-20 11:57:21 [INFO] Ensemble run iteration 23 completed successfully.
+2025-02-20 11:57:21 [DEBUG] Process stdout: 
+2025-02-20 11:57:21 [INFO] Creating ensemble folder: ./archive_ensemble/ensemble_24
+2025-02-20 11:57:21 [DEBUG] Copied resj executable to ./archive_ensemble/ensemble_24/resj
+2025-02-20 11:57:21 [DEBUG] Arguments file './archive_ensemble/ensemble_24/arguments.txt' updated: replaced '$' with './archive_ensemble/ensemble_24'.
+2025-02-20 11:57:21 [DEBUG] Starting external process resj in ./archive_ensemble/ensemble_24 ...
+2025-02-20 11:57:21 [INFO] Ensemble run iteration 24 completed successfully.
+2025-02-20 11:57:21 [DEBUG] Process stdout: 
+2025-02-20 11:57:21 [INFO] Creating ensemble folder: ./archive_ensemble/ensemble_25
+2025-02-20 11:57:21 [DEBUG] Copied resj executable to ./archive_ensemble/ensemble_25/resj
+2025-02-20 11:57:21 [DEBUG] Arguments file './archive_ensemble/ensemble_25/arguments.txt' updated: replaced '$' with './archive_ensemble/ensemble_25'.
+2025-02-20 11:57:21 [DEBUG] Starting external process resj in ./archive_ensemble/ensemble_25 ...
+2025-02-20 11:57:21 [INFO] Ensemble run iteration 25 completed successfully.
+2025-02-20 11:57:21 [DEBUG] Process stdout: 
+2025-02-20 11:57:21 [INFO] Creating ensemble folder: ./archive_ensemble/ensemble_26
+2025-02-20 11:57:21 [DEBUG] Copied resj executable to ./archive_ensemble/ensemble_26/resj
+2025-02-20 11:57:21 [DEBUG] Arguments file './archive_ensemble/ensemble_26/arguments.txt' updated: replaced '$' with './archive_ensemble/ensemble_26'.
+2025-02-20 11:57:21 [DEBUG] Starting external process resj in ./archive_ensemble/ensemble_26 ...
+2025-02-20 11:57:21 [INFO] Ensemble run iteration 26 completed successfully.
+2025-02-20 11:57:21 [DEBUG] Process stdout: 
+2025-02-20 11:57:21 [INFO] Creating ensemble folder: ./archive_ensemble/ensemble_27
+2025-02-20 11:57:21 [DEBUG] Copied resj executable to ./archive_ensemble/ensemble_27/resj
+2025-02-20 11:57:21 [DEBUG] Arguments file './archive_ensemble/ensemble_27/arguments.txt' updated: replaced '$' with './archive_ensemble/ensemble_27'.
+2025-02-20 11:57:21 [DEBUG] Starting external process resj in ./archive_ensemble/ensemble_27 ...
+2025-02-20 11:57:21 [INFO] Ensemble run iteration 27 completed successfully.
+2025-02-20 11:57:21 [DEBUG] Process stdout: 
+2025-02-20 11:57:21 [INFO] Creating ensemble folder: ./archive_ensemble/ensemble_28
+2025-02-20 11:57:21 [DEBUG] Copied resj executable to ./archive_ensemble/ensemble_28/resj
+2025-02-20 11:57:21 [DEBUG] Arguments file './archive_ensemble/ensemble_28/arguments.txt' updated: replaced '$' with './archive_ensemble/ensemble_28'.
+2025-02-20 11:57:21 [DEBUG] Starting external process resj in ./archive_ensemble/ensemble_28 ...
+2025-02-20 11:57:21 [INFO] Ensemble run iteration 28 completed successfully.
+2025-02-20 11:57:21 [DEBUG] Process stdout: 
+2025-02-20 11:57:21 [INFO] Creating ensemble folder: ./archive_ensemble/ensemble_29
+2025-02-20 11:57:21 [DEBUG] Copied resj executable to ./archive_ensemble/ensemble_29/resj
+2025-02-20 11:57:21 [DEBUG] Arguments file './archive_ensemble/ensemble_29/arguments.txt' updated: replaced '$' with './archive_ensemble/ensemble_29'.
+2025-02-20 11:57:21 [DEBUG] Starting external process resj in ./archive_ensemble/ensemble_29 ...
+2025-02-20 11:57:21 [INFO] Ensemble run iteration 29 completed successfully.
+2025-02-20 11:57:21 [DEBUG] Process stdout: 
+2025-02-20 11:57:21 [INFO] Creating ensemble folder: ./archive_ensemble/ensemble_30
+2025-02-20 11:57:21 [DEBUG] Copied resj executable to ./archive_ensemble/ensemble_30/resj
+2025-02-20 11:57:21 [DEBUG] Arguments file './archive_ensemble/ensemble_30/arguments.txt' updated: replaced '$' with './archive_ensemble/ensemble_30'.
+2025-02-20 11:57:22 [DEBUG] Starting external process resj in ./archive_ensemble/ensemble_30 ...
+2025-02-20 11:57:22 [INFO] Ensemble run iteration 30 completed successfully.
+2025-02-20 11:57:22 [DEBUG] Process stdout: 
+2025-02-20 11:57:22 [INFO] Creating ensemble folder: ./archive_ensemble/ensemble_31
+2025-02-20 11:57:22 [DEBUG] Copied resj executable to ./archive_ensemble/ensemble_31/resj
+2025-02-20 11:57:22 [DEBUG] Arguments file './archive_ensemble/ensemble_31/arguments.txt' updated: replaced '$' with './archive_ensemble/ensemble_31'.
+2025-02-20 11:57:22 [DEBUG] Starting external process resj in ./archive_ensemble/ensemble_31 ...
+2025-02-20 11:57:22 [INFO] Ensemble run iteration 31 completed successfully.
+2025-02-20 11:57:22 [DEBUG] Process stdout: 
+2025-02-20 11:57:22 [INFO] Creating ensemble folder: ./archive_ensemble/ensemble_32
+2025-02-20 11:57:22 [DEBUG] Copied resj executable to ./archive_ensemble/ensemble_32/resj
+2025-02-20 11:57:22 [DEBUG] Arguments file './archive_ensemble/ensemble_32/arguments.txt' updated: replaced '$' with './archive_ensemble/ensemble_32'.
+2025-02-20 11:57:22 [DEBUG] Starting external process resj in ./archive_ensemble/ensemble_32 ...
+2025-02-20 11:57:22 [INFO] Ensemble run iteration 32 completed successfully.
+2025-02-20 11:57:22 [DEBUG] Process stdout: 
+2025-02-20 11:57:22 [INFO] Creating ensemble folder: ./archive_ensemble/ensemble_33
+2025-02-20 11:57:22 [DEBUG] Copied resj executable to ./archive_ensemble/ensemble_33/resj
+2025-02-20 11:57:22 [DEBUG] Arguments file './archive_ensemble/ensemble_33/arguments.txt' updated: replaced '$' with './archive_ensemble/ensemble_33'.
+2025-02-20 11:57:22 [DEBUG] Starting external process resj in ./archive_ensemble/ensemble_33 ...
+2025-02-20 11:57:22 [INFO] Ensemble run iteration 33 completed successfully.
+2025-02-20 11:57:22 [DEBUG] Process stdout: 
+2025-02-20 11:57:22 [INFO] Creating ensemble folder: ./archive_ensemble/ensemble_34
+2025-02-20 11:57:22 [DEBUG] Copied resj executable to ./archive_ensemble/ensemble_34/resj
+2025-02-20 11:57:22 [DEBUG] Arguments file './archive_ensemble/ensemble_34/arguments.txt' updated: replaced '$' with './archive_ensemble/ensemble_34'.
+2025-02-20 11:57:22 [DEBUG] Starting external process resj in ./archive_ensemble/ensemble_34 ...
+2025-02-20 11:57:22 [INFO] Ensemble run iteration 34 completed successfully.
+2025-02-20 11:57:22 [DEBUG] Process stdout: 
+2025-02-20 11:57:22 [INFO] Creating ensemble folder: ./archive_ensemble/ensemble_35
+2025-02-20 11:57:22 [DEBUG] Copied resj executable to ./archive_ensemble/ensemble_35/resj
+2025-02-20 11:57:22 [DEBUG] Arguments file './archive_ensemble/ensemble_35/arguments.txt' updated: replaced '$' with './archive_ensemble/ensemble_35'.
+2025-02-20 11:57:22 [DEBUG] Starting external process resj in ./archive_ensemble/ensemble_35 ...
+2025-02-20 11:57:22 [INFO] Ensemble run iteration 35 completed successfully.
+2025-02-20 11:57:22 [DEBUG] Process stdout: 
+2025-02-20 11:57:22 [INFO] Creating ensemble folder: ./archive_ensemble/ensemble_36
+2025-02-20 11:57:22 [DEBUG] Copied resj executable to ./archive_ensemble/ensemble_36/resj
+2025-02-20 11:57:22 [DEBUG] Arguments file './archive_ensemble/ensemble_36/arguments.txt' updated: replaced '$' with './archive_ensemble/ensemble_36'.
+2025-02-20 11:57:22 [DEBUG] Starting external process resj in ./archive_ensemble/ensemble_36 ...
+2025-02-20 11:57:22 [INFO] Ensemble run iteration 36 completed successfully.
+2025-02-20 11:57:22 [DEBUG] Process stdout: 
+2025-02-20 11:57:22 [INFO] Creating ensemble folder: ./archive_ensemble/ensemble_37
+2025-02-20 11:57:22 [DEBUG] Copied resj executable to ./archive_ensemble/ensemble_37/resj
+2025-02-20 11:57:22 [DEBUG] Arguments file './archive_ensemble/ensemble_37/arguments.txt' updated: replaced '$' with './archive_ensemble/ensemble_37'.
+2025-02-20 11:57:22 [DEBUG] Starting external process resj in ./archive_ensemble/ensemble_37 ...
+2025-02-20 11:57:22 [INFO] Ensemble run iteration 37 completed successfully.
+2025-02-20 11:57:22 [DEBUG] Process stdout: 
+2025-02-20 11:57:22 [INFO] Creating ensemble folder: ./archive_ensemble/ensemble_38
+2025-02-20 11:57:22 [DEBUG] Copied resj executable to ./archive_ensemble/ensemble_38/resj
+2025-02-20 11:57:22 [DEBUG] Arguments file './archive_ensemble/ensemble_38/arguments.txt' updated: replaced '$' with './archive_ensemble/ensemble_38'.
+2025-02-20 11:57:22 [DEBUG] Starting external process resj in ./archive_ensemble/ensemble_38 ...
+2025-02-20 11:57:22 [INFO] Ensemble run iteration 38 completed successfully.
+2025-02-20 11:57:22 [DEBUG] Process stdout: 
+2025-02-20 11:57:22 [INFO] Creating ensemble folder: ./archive_ensemble/ensemble_39
+2025-02-20 11:57:22 [DEBUG] Copied resj executable to ./archive_ensemble/ensemble_39/resj
+2025-02-20 11:57:22 [DEBUG] Arguments file './archive_ensemble/ensemble_39/arguments.txt' updated: replaced '$' with './archive_ensemble/ensemble_39'.
+2025-02-20 11:57:22 [DEBUG] Starting external process resj in ./archive_ensemble/ensemble_39 ...
+2025-02-20 11:57:22 [INFO] Ensemble run iteration 39 completed successfully.
+2025-02-20 11:57:22 [DEBUG] Process stdout: 
+2025-02-20 11:58:14 [DEBUG] Starting ensemble_run for ensemble forecasts
+2025-02-20 11:58:14 [INFO] Creating ensemble folder: ./archive_ensemble/ensemble_0
+2025-02-20 11:58:14 [DEBUG] Copied resj executable to ./archive_ensemble/ensemble_0/resj
+2025-02-20 11:58:14 [DEBUG] Arguments file './archive_ensemble/ensemble_0/arguments.txt' updated: replaced '$' with './archive_ensemble/ensemble_0'.
+2025-02-20 11:58:14 [DEBUG] Starting external process resj in ./archive_ensemble/ensemble_0 ...
+2025-02-20 11:58:14 [INFO] Ensemble run iteration 0 completed successfully.
+2025-02-20 11:58:14 [DEBUG] Process stdout: 
+2025-02-20 11:58:14 [INFO] Creating ensemble folder: ./archive_ensemble/ensemble_1
+2025-02-20 11:58:14 [DEBUG] Copied resj executable to ./archive_ensemble/ensemble_1/resj
+2025-02-20 11:58:14 [DEBUG] Arguments file './archive_ensemble/ensemble_1/arguments.txt' updated: replaced '$' with './archive_ensemble/ensemble_1'.
+2025-02-20 11:58:14 [DEBUG] Starting external process resj in ./archive_ensemble/ensemble_1 ...
+2025-02-20 11:58:14 [INFO] Ensemble run iteration 1 completed successfully.
+2025-02-20 11:58:14 [DEBUG] Process stdout: 
+2025-02-20 11:58:14 [INFO] Creating ensemble folder: ./archive_ensemble/ensemble_2
+2025-02-20 11:58:14 [DEBUG] Copied resj executable to ./archive_ensemble/ensemble_2/resj
+2025-02-20 11:58:14 [DEBUG] Arguments file './archive_ensemble/ensemble_2/arguments.txt' updated: replaced '$' with './archive_ensemble/ensemble_2'.
+2025-02-20 11:58:14 [DEBUG] Starting external process resj in ./archive_ensemble/ensemble_2 ...
+2025-02-20 11:58:14 [INFO] Ensemble run iteration 2 completed successfully.
+2025-02-20 11:58:14 [DEBUG] Process stdout: 
+2025-02-20 11:58:14 [INFO] Creating ensemble folder: ./archive_ensemble/ensemble_3
+2025-02-20 11:58:14 [DEBUG] Copied resj executable to ./archive_ensemble/ensemble_3/resj
+2025-02-20 11:58:14 [DEBUG] Arguments file './archive_ensemble/ensemble_3/arguments.txt' updated: replaced '$' with './archive_ensemble/ensemble_3'.
+2025-02-20 11:58:14 [DEBUG] Starting external process resj in ./archive_ensemble/ensemble_3 ...
+2025-02-20 11:58:14 [INFO] Ensemble run iteration 3 completed successfully.
+2025-02-20 11:58:14 [DEBUG] Process stdout: 
+2025-02-20 11:58:14 [INFO] Creating ensemble folder: ./archive_ensemble/ensemble_4
+2025-02-20 11:58:14 [DEBUG] Copied resj executable to ./archive_ensemble/ensemble_4/resj
+2025-02-20 11:58:14 [DEBUG] Arguments file './archive_ensemble/ensemble_4/arguments.txt' updated: replaced '$' with './archive_ensemble/ensemble_4'.
+2025-02-20 11:58:14 [DEBUG] Starting external process resj in ./archive_ensemble/ensemble_4 ...
+2025-02-20 11:58:14 [INFO] Ensemble run iteration 4 completed successfully.
+2025-02-20 11:58:14 [DEBUG] Process stdout: 
+2025-02-20 11:58:14 [INFO] Creating ensemble folder: ./archive_ensemble/ensemble_5
+2025-02-20 11:58:14 [DEBUG] Copied resj executable to ./archive_ensemble/ensemble_5/resj
+2025-02-20 11:58:14 [DEBUG] Arguments file './archive_ensemble/ensemble_5/arguments.txt' updated: replaced '$' with './archive_ensemble/ensemble_5'.
+2025-02-20 11:58:14 [DEBUG] Starting external process resj in ./archive_ensemble/ensemble_5 ...
+2025-02-20 11:58:14 [INFO] Ensemble run iteration 5 completed successfully.
+2025-02-20 11:58:14 [DEBUG] Process stdout: 
+2025-02-20 11:58:14 [INFO] Creating ensemble folder: ./archive_ensemble/ensemble_6
+2025-02-20 11:58:14 [DEBUG] Copied resj executable to ./archive_ensemble/ensemble_6/resj
+2025-02-20 11:58:14 [DEBUG] Arguments file './archive_ensemble/ensemble_6/arguments.txt' updated: replaced '$' with './archive_ensemble/ensemble_6'.
+2025-02-20 11:58:14 [DEBUG] Starting external process resj in ./archive_ensemble/ensemble_6 ...
+2025-02-20 11:58:14 [INFO] Ensemble run iteration 6 completed successfully.
+2025-02-20 11:58:14 [DEBUG] Process stdout: 
+2025-02-20 11:58:14 [INFO] Creating ensemble folder: ./archive_ensemble/ensemble_7
+2025-02-20 11:58:14 [DEBUG] Copied resj executable to ./archive_ensemble/ensemble_7/resj
+2025-02-20 11:58:14 [DEBUG] Arguments file './archive_ensemble/ensemble_7/arguments.txt' updated: replaced '$' with './archive_ensemble/ensemble_7'.
+2025-02-20 11:58:14 [DEBUG] Starting external process resj in ./archive_ensemble/ensemble_7 ...
+2025-02-20 11:58:14 [INFO] Ensemble run iteration 7 completed successfully.
+2025-02-20 11:58:14 [DEBUG] Process stdout: 
+2025-02-20 11:58:14 [INFO] Creating ensemble folder: ./archive_ensemble/ensemble_8
+2025-02-20 11:58:14 [DEBUG] Copied resj executable to ./archive_ensemble/ensemble_8/resj
+2025-02-20 11:58:14 [DEBUG] Arguments file './archive_ensemble/ensemble_8/arguments.txt' updated: replaced '$' with './archive_ensemble/ensemble_8'.
+2025-02-20 11:58:14 [DEBUG] Starting external process resj in ./archive_ensemble/ensemble_8 ...
+2025-02-20 11:58:14 [INFO] Ensemble run iteration 8 completed successfully.
+2025-02-20 11:58:14 [DEBUG] Process stdout: 
+2025-02-20 11:58:14 [INFO] Creating ensemble folder: ./archive_ensemble/ensemble_9
+2025-02-20 11:58:14 [DEBUG] Copied resj executable to ./archive_ensemble/ensemble_9/resj
+2025-02-20 11:58:14 [DEBUG] Arguments file './archive_ensemble/ensemble_9/arguments.txt' updated: replaced '$' with './archive_ensemble/ensemble_9'.
+2025-02-20 11:58:14 [DEBUG] Starting external process resj in ./archive_ensemble/ensemble_9 ...
+2025-02-20 11:58:14 [INFO] Ensemble run iteration 9 completed successfully.
+2025-02-20 11:58:14 [DEBUG] Process stdout: 
+2025-02-20 11:58:14 [INFO] Creating ensemble folder: ./archive_ensemble/ensemble_10
+2025-02-20 11:58:14 [DEBUG] Copied resj executable to ./archive_ensemble/ensemble_10/resj
+2025-02-20 11:58:14 [DEBUG] Arguments file './archive_ensemble/ensemble_10/arguments.txt' updated: replaced '$' with './archive_ensemble/ensemble_10'.
+2025-02-20 11:58:14 [DEBUG] Starting external process resj in ./archive_ensemble/ensemble_10 ...
+2025-02-20 11:58:14 [INFO] Ensemble run iteration 10 completed successfully.
+2025-02-20 11:58:14 [DEBUG] Process stdout: 
+2025-02-20 11:58:14 [INFO] Creating ensemble folder: ./archive_ensemble/ensemble_11
+2025-02-20 11:58:14 [DEBUG] Copied resj executable to ./archive_ensemble/ensemble_11/resj
+2025-02-20 11:58:14 [DEBUG] Arguments file './archive_ensemble/ensemble_11/arguments.txt' updated: replaced '$' with './archive_ensemble/ensemble_11'.
+2025-02-20 11:58:15 [DEBUG] Starting external process resj in ./archive_ensemble/ensemble_11 ...
+2025-02-20 11:58:15 [INFO] Ensemble run iteration 11 completed successfully.
+2025-02-20 11:58:15 [DEBUG] Process stdout: 
+2025-02-20 11:58:15 [INFO] Creating ensemble folder: ./archive_ensemble/ensemble_12
+2025-02-20 11:58:15 [DEBUG] Copied resj executable to ./archive_ensemble/ensemble_12/resj
+2025-02-20 11:58:15 [DEBUG] Arguments file './archive_ensemble/ensemble_12/arguments.txt' updated: replaced '$' with './archive_ensemble/ensemble_12'.
+2025-02-20 11:58:15 [DEBUG] Starting external process resj in ./archive_ensemble/ensemble_12 ...
+2025-02-20 11:58:15 [INFO] Ensemble run iteration 12 completed successfully.
+2025-02-20 11:58:15 [DEBUG] Process stdout: 
+2025-02-20 11:58:15 [INFO] Creating ensemble folder: ./archive_ensemble/ensemble_13
+2025-02-20 11:58:15 [DEBUG] Copied resj executable to ./archive_ensemble/ensemble_13/resj
+2025-02-20 11:58:15 [DEBUG] Arguments file './archive_ensemble/ensemble_13/arguments.txt' updated: replaced '$' with './archive_ensemble/ensemble_13'.
+2025-02-20 11:58:15 [DEBUG] Starting external process resj in ./archive_ensemble/ensemble_13 ...
+2025-02-20 11:58:15 [INFO] Ensemble run iteration 13 completed successfully.
+2025-02-20 11:58:15 [DEBUG] Process stdout: 
+2025-02-20 11:58:15 [INFO] Creating ensemble folder: ./archive_ensemble/ensemble_14
+2025-02-20 11:58:15 [DEBUG] Copied resj executable to ./archive_ensemble/ensemble_14/resj
+2025-02-20 11:58:15 [DEBUG] Arguments file './archive_ensemble/ensemble_14/arguments.txt' updated: replaced '$' with './archive_ensemble/ensemble_14'.
+2025-02-20 11:58:15 [DEBUG] Starting external process resj in ./archive_ensemble/ensemble_14 ...
+2025-02-20 11:58:15 [INFO] Ensemble run iteration 14 completed successfully.
+2025-02-20 11:58:15 [DEBUG] Process stdout: 
+2025-02-20 11:58:15 [INFO] Creating ensemble folder: ./archive_ensemble/ensemble_15
+2025-02-20 11:58:15 [DEBUG] Copied resj executable to ./archive_ensemble/ensemble_15/resj
+2025-02-20 11:58:15 [DEBUG] Arguments file './archive_ensemble/ensemble_15/arguments.txt' updated: replaced '$' with './archive_ensemble/ensemble_15'.
+2025-02-20 11:58:15 [DEBUG] Starting external process resj in ./archive_ensemble/ensemble_15 ...
+2025-02-20 11:58:15 [INFO] Ensemble run iteration 15 completed successfully.
+2025-02-20 11:58:15 [DEBUG] Process stdout: 
+2025-02-20 11:58:15 [INFO] Creating ensemble folder: ./archive_ensemble/ensemble_16
+2025-02-20 11:58:15 [DEBUG] Copied resj executable to ./archive_ensemble/ensemble_16/resj
+2025-02-20 11:58:15 [DEBUG] Arguments file './archive_ensemble/ensemble_16/arguments.txt' updated: replaced '$' with './archive_ensemble/ensemble_16'.
+2025-02-20 11:58:15 [DEBUG] Starting external process resj in ./archive_ensemble/ensemble_16 ...
+2025-02-20 11:58:15 [INFO] Ensemble run iteration 16 completed successfully.
+2025-02-20 11:58:15 [DEBUG] Process stdout: 
+2025-02-20 11:58:15 [INFO] Creating ensemble folder: ./archive_ensemble/ensemble_17
+2025-02-20 11:58:15 [DEBUG] Copied resj executable to ./archive_ensemble/ensemble_17/resj
+2025-02-20 11:58:15 [DEBUG] Arguments file './archive_ensemble/ensemble_17/arguments.txt' updated: replaced '$' with './archive_ensemble/ensemble_17'.
+2025-02-20 11:58:15 [DEBUG] Starting external process resj in ./archive_ensemble/ensemble_17 ...
+2025-02-20 11:58:15 [INFO] Ensemble run iteration 17 completed successfully.
+2025-02-20 11:58:15 [DEBUG] Process stdout: 
+2025-02-20 11:58:15 [INFO] Creating ensemble folder: ./archive_ensemble/ensemble_18
+2025-02-20 11:58:15 [DEBUG] Copied resj executable to ./archive_ensemble/ensemble_18/resj
+2025-02-20 11:58:15 [DEBUG] Arguments file './archive_ensemble/ensemble_18/arguments.txt' updated: replaced '$' with './archive_ensemble/ensemble_18'.
+2025-02-20 11:58:15 [DEBUG] Starting external process resj in ./archive_ensemble/ensemble_18 ...
+2025-02-20 11:58:15 [INFO] Ensemble run iteration 18 completed successfully.
+2025-02-20 11:58:15 [DEBUG] Process stdout: 
+2025-02-20 11:58:15 [INFO] Creating ensemble folder: ./archive_ensemble/ensemble_19
+2025-02-20 11:58:15 [DEBUG] Copied resj executable to ./archive_ensemble/ensemble_19/resj
+2025-02-20 11:58:15 [DEBUG] Arguments file './archive_ensemble/ensemble_19/arguments.txt' updated: replaced '$' with './archive_ensemble/ensemble_19'.
+2025-02-20 11:58:15 [DEBUG] Starting external process resj in ./archive_ensemble/ensemble_19 ...
+2025-02-20 11:58:15 [INFO] Ensemble run iteration 19 completed successfully.
+2025-02-20 11:58:15 [DEBUG] Process stdout: 
+2025-02-20 11:58:15 [INFO] Creating ensemble folder: ./archive_ensemble/ensemble_20
+2025-02-20 11:58:15 [DEBUG] Copied resj executable to ./archive_ensemble/ensemble_20/resj
+2025-02-20 11:58:15 [DEBUG] Arguments file './archive_ensemble/ensemble_20/arguments.txt' updated: replaced '$' with './archive_ensemble/ensemble_20'.
+2025-02-20 11:58:15 [DEBUG] Starting external process resj in ./archive_ensemble/ensemble_20 ...
+2025-02-20 11:58:15 [INFO] Ensemble run iteration 20 completed successfully.
+2025-02-20 11:58:15 [DEBUG] Process stdout: 
+2025-02-20 11:58:15 [INFO] Creating ensemble folder: ./archive_ensemble/ensemble_21
+2025-02-20 11:58:15 [DEBUG] Copied resj executable to ./archive_ensemble/ensemble_21/resj
+2025-02-20 11:58:15 [DEBUG] Arguments file './archive_ensemble/ensemble_21/arguments.txt' updated: replaced '$' with './archive_ensemble/ensemble_21'.
+2025-02-20 11:58:15 [DEBUG] Starting external process resj in ./archive_ensemble/ensemble_21 ...
+2025-02-20 11:58:15 [INFO] Ensemble run iteration 21 completed successfully.
+2025-02-20 11:58:15 [DEBUG] Process stdout: 
+2025-02-20 11:58:15 [INFO] Creating ensemble folder: ./archive_ensemble/ensemble_22
+2025-02-20 11:58:15 [DEBUG] Copied resj executable to ./archive_ensemble/ensemble_22/resj
+2025-02-20 11:58:15 [DEBUG] Arguments file './archive_ensemble/ensemble_22/arguments.txt' updated: replaced '$' with './archive_ensemble/ensemble_22'.
+2025-02-20 11:58:15 [DEBUG] Starting external process resj in ./archive_ensemble/ensemble_22 ...
+2025-02-20 11:58:15 [INFO] Ensemble run iteration 22 completed successfully.
+2025-02-20 11:58:15 [DEBUG] Process stdout: 
+2025-02-20 11:58:15 [INFO] Creating ensemble folder: ./archive_ensemble/ensemble_23
+2025-02-20 11:58:15 [DEBUG] Copied resj executable to ./archive_ensemble/ensemble_23/resj
+2025-02-20 11:58:15 [DEBUG] Arguments file './archive_ensemble/ensemble_23/arguments.txt' updated: replaced '$' with './archive_ensemble/ensemble_23'.
+2025-02-20 11:58:15 [DEBUG] Starting external process resj in ./archive_ensemble/ensemble_23 ...
+2025-02-20 11:58:15 [INFO] Ensemble run iteration 23 completed successfully.
+2025-02-20 11:58:15 [DEBUG] Process stdout: 
+2025-02-20 11:58:15 [INFO] Creating ensemble folder: ./archive_ensemble/ensemble_24
+2025-02-20 11:58:15 [DEBUG] Copied resj executable to ./archive_ensemble/ensemble_24/resj
+2025-02-20 11:58:15 [DEBUG] Arguments file './archive_ensemble/ensemble_24/arguments.txt' updated: replaced '$' with './archive_ensemble/ensemble_24'.
+2025-02-20 11:58:15 [DEBUG] Starting external process resj in ./archive_ensemble/ensemble_24 ...
+2025-02-20 11:58:15 [INFO] Ensemble run iteration 24 completed successfully.
+2025-02-20 11:58:15 [DEBUG] Process stdout: 
+2025-02-20 11:58:15 [INFO] Creating ensemble folder: ./archive_ensemble/ensemble_25
+2025-02-20 11:58:15 [DEBUG] Copied resj executable to ./archive_ensemble/ensemble_25/resj
+2025-02-20 11:58:15 [DEBUG] Arguments file './archive_ensemble/ensemble_25/arguments.txt' updated: replaced '$' with './archive_ensemble/ensemble_25'.
+2025-02-20 11:58:15 [DEBUG] Starting external process resj in ./archive_ensemble/ensemble_25 ...
+2025-02-20 11:58:15 [INFO] Ensemble run iteration 25 completed successfully.
+2025-02-20 11:58:15 [DEBUG] Process stdout: 
+2025-02-20 11:58:15 [INFO] Creating ensemble folder: ./archive_ensemble/ensemble_26
+2025-02-20 11:58:15 [DEBUG] Copied resj executable to ./archive_ensemble/ensemble_26/resj
+2025-02-20 11:58:15 [DEBUG] Arguments file './archive_ensemble/ensemble_26/arguments.txt' updated: replaced '$' with './archive_ensemble/ensemble_26'.
+2025-02-20 11:58:15 [DEBUG] Starting external process resj in ./archive_ensemble/ensemble_26 ...
+2025-02-20 11:58:16 [INFO] Ensemble run iteration 26 completed successfully.
+2025-02-20 11:58:16 [DEBUG] Process stdout: 
+2025-02-20 11:58:16 [INFO] Creating ensemble folder: ./archive_ensemble/ensemble_27
+2025-02-20 11:58:16 [DEBUG] Copied resj executable to ./archive_ensemble/ensemble_27/resj
+2025-02-20 11:58:16 [DEBUG] Arguments file './archive_ensemble/ensemble_27/arguments.txt' updated: replaced '$' with './archive_ensemble/ensemble_27'.
+2025-02-20 11:58:16 [DEBUG] Starting external process resj in ./archive_ensemble/ensemble_27 ...
+2025-02-20 11:58:16 [INFO] Ensemble run iteration 27 completed successfully.
+2025-02-20 11:58:16 [DEBUG] Process stdout: 
+2025-02-20 11:58:16 [INFO] Creating ensemble folder: ./archive_ensemble/ensemble_28
+2025-02-20 11:58:16 [DEBUG] Copied resj executable to ./archive_ensemble/ensemble_28/resj
+2025-02-20 11:58:16 [DEBUG] Arguments file './archive_ensemble/ensemble_28/arguments.txt' updated: replaced '$' with './archive_ensemble/ensemble_28'.
+2025-02-20 11:58:16 [DEBUG] Starting external process resj in ./archive_ensemble/ensemble_28 ...
+2025-02-20 11:58:16 [INFO] Ensemble run iteration 28 completed successfully.
+2025-02-20 11:58:16 [DEBUG] Process stdout: 
+2025-02-20 11:58:16 [INFO] Creating ensemble folder: ./archive_ensemble/ensemble_29
+2025-02-20 11:58:16 [DEBUG] Copied resj executable to ./archive_ensemble/ensemble_29/resj
+2025-02-20 11:58:16 [DEBUG] Arguments file './archive_ensemble/ensemble_29/arguments.txt' updated: replaced '$' with './archive_ensemble/ensemble_29'.
+2025-02-20 11:58:16 [DEBUG] Starting external process resj in ./archive_ensemble/ensemble_29 ...
+2025-02-20 11:58:16 [INFO] Ensemble run iteration 29 completed successfully.
+2025-02-20 11:58:16 [DEBUG] Process stdout: 
+2025-02-20 11:58:16 [INFO] Creating ensemble folder: ./archive_ensemble/ensemble_30
+2025-02-20 11:58:16 [DEBUG] Copied resj executable to ./archive_ensemble/ensemble_30/resj
+2025-02-20 11:58:16 [DEBUG] Arguments file './archive_ensemble/ensemble_30/arguments.txt' updated: replaced '$' with './archive_ensemble/ensemble_30'.
+2025-02-20 11:58:16 [DEBUG] Starting external process resj in ./archive_ensemble/ensemble_30 ...
+2025-02-20 11:58:16 [INFO] Ensemble run iteration 30 completed successfully.
+2025-02-20 11:58:16 [DEBUG] Process stdout: 
+2025-02-20 11:58:16 [INFO] Creating ensemble folder: ./archive_ensemble/ensemble_31
+2025-02-20 11:58:16 [DEBUG] Copied resj executable to ./archive_ensemble/ensemble_31/resj
+2025-02-20 11:58:16 [DEBUG] Arguments file './archive_ensemble/ensemble_31/arguments.txt' updated: replaced '$' with './archive_ensemble/ensemble_31'.
+2025-02-20 11:58:16 [DEBUG] Starting external process resj in ./archive_ensemble/ensemble_31 ...
+2025-02-20 11:58:16 [INFO] Ensemble run iteration 31 completed successfully.
+2025-02-20 11:58:16 [DEBUG] Process stdout: 
+2025-02-20 11:58:16 [INFO] Creating ensemble folder: ./archive_ensemble/ensemble_32
+2025-02-20 11:58:16 [DEBUG] Copied resj executable to ./archive_ensemble/ensemble_32/resj
+2025-02-20 11:58:16 [DEBUG] Arguments file './archive_ensemble/ensemble_32/arguments.txt' updated: replaced '$' with './archive_ensemble/ensemble_32'.
+2025-02-20 11:58:16 [DEBUG] Starting external process resj in ./archive_ensemble/ensemble_32 ...
+2025-02-20 11:58:16 [INFO] Ensemble run iteration 32 completed successfully.
+2025-02-20 11:58:16 [DEBUG] Process stdout: 
+2025-02-20 11:58:16 [INFO] Creating ensemble folder: ./archive_ensemble/ensemble_33
+2025-02-20 11:58:16 [DEBUG] Copied resj executable to ./archive_ensemble/ensemble_33/resj
+2025-02-20 11:58:16 [DEBUG] Arguments file './archive_ensemble/ensemble_33/arguments.txt' updated: replaced '$' with './archive_ensemble/ensemble_33'.
+2025-02-20 11:58:16 [DEBUG] Starting external process resj in ./archive_ensemble/ensemble_33 ...
+2025-02-20 11:58:16 [INFO] Ensemble run iteration 33 completed successfully.
+2025-02-20 11:58:16 [DEBUG] Process stdout: 
+2025-02-20 11:58:16 [INFO] Creating ensemble folder: ./archive_ensemble/ensemble_34
+2025-02-20 11:58:16 [DEBUG] Copied resj executable to ./archive_ensemble/ensemble_34/resj
+2025-02-20 11:58:16 [DEBUG] Arguments file './archive_ensemble/ensemble_34/arguments.txt' updated: replaced '$' with './archive_ensemble/ensemble_34'.
+2025-02-20 11:58:16 [DEBUG] Starting external process resj in ./archive_ensemble/ensemble_34 ...
+2025-02-20 11:58:16 [INFO] Ensemble run iteration 34 completed successfully.
+2025-02-20 11:58:16 [DEBUG] Process stdout: 
+2025-02-20 11:58:16 [INFO] Creating ensemble folder: ./archive_ensemble/ensemble_35
+2025-02-20 11:58:16 [DEBUG] Copied resj executable to ./archive_ensemble/ensemble_35/resj
+2025-02-20 11:58:16 [DEBUG] Arguments file './archive_ensemble/ensemble_35/arguments.txt' updated: replaced '$' with './archive_ensemble/ensemble_35'.
+2025-02-20 11:58:16 [DEBUG] Starting external process resj in ./archive_ensemble/ensemble_35 ...
+2025-02-20 11:58:16 [INFO] Ensemble run iteration 35 completed successfully.
+2025-02-20 11:58:16 [DEBUG] Process stdout: 
+2025-02-20 11:58:16 [INFO] Creating ensemble folder: ./archive_ensemble/ensemble_36
+2025-02-20 11:58:16 [DEBUG] Copied resj executable to ./archive_ensemble/ensemble_36/resj
+2025-02-20 11:58:16 [DEBUG] Arguments file './archive_ensemble/ensemble_36/arguments.txt' updated: replaced '$' with './archive_ensemble/ensemble_36'.
+2025-02-20 11:58:16 [DEBUG] Starting external process resj in ./archive_ensemble/ensemble_36 ...
+2025-02-20 11:58:16 [INFO] Ensemble run iteration 36 completed successfully.
+2025-02-20 11:58:16 [DEBUG] Process stdout: 
+2025-02-20 11:58:16 [INFO] Creating ensemble folder: ./archive_ensemble/ensemble_37
+2025-02-20 11:58:16 [DEBUG] Copied resj executable to ./archive_ensemble/ensemble_37/resj
+2025-02-20 11:58:16 [DEBUG] Arguments file './archive_ensemble/ensemble_37/arguments.txt' updated: replaced '$' with './archive_ensemble/ensemble_37'.
+2025-02-20 11:58:16 [DEBUG] Starting external process resj in ./archive_ensemble/ensemble_37 ...
+2025-02-20 11:58:16 [INFO] Ensemble run iteration 37 completed successfully.
+2025-02-20 11:58:16 [DEBUG] Process stdout: 
+2025-02-20 11:58:16 [INFO] Creating ensemble folder: ./archive_ensemble/ensemble_38
+2025-02-20 11:58:16 [DEBUG] Copied resj executable to ./archive_ensemble/ensemble_38/resj
+2025-02-20 11:58:16 [DEBUG] Arguments file './archive_ensemble/ensemble_38/arguments.txt' updated: replaced '$' with './archive_ensemble/ensemble_38'.
+2025-02-20 11:58:16 [DEBUG] Starting external process resj in ./archive_ensemble/ensemble_38 ...
+2025-02-20 11:58:16 [INFO] Ensemble run iteration 38 completed successfully.
+2025-02-20 11:58:16 [DEBUG] Process stdout: 
+2025-02-20 11:58:16 [INFO] Creating ensemble folder: ./archive_ensemble/ensemble_39
+2025-02-20 11:58:16 [DEBUG] Copied resj executable to ./archive_ensemble/ensemble_39/resj
+2025-02-20 11:58:16 [DEBUG] Arguments file './archive_ensemble/ensemble_39/arguments.txt' updated: replaced '$' with './archive_ensemble/ensemble_39'.
+2025-02-20 11:58:16 [DEBUG] Starting external process resj in ./archive_ensemble/ensemble_39 ...
+2025-02-20 11:58:16 [INFO] Ensemble run iteration 39 completed successfully.
+2025-02-20 11:58:16 [DEBUG] Process stdout: 

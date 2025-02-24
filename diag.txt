@@ -1,0 +1,56 @@
+4|Using OHD Model Version: OHD-CORE-20.1.1 (Jul 13, 2021)
+
+4|standard arguments are:
+TSFILENAME = ./ts.txt
+PARAMFILENAME = ./params.txt
+STATEFILENAME = ./statesI.txt
+OUTPUTTSFILENAME = ./output.txt
+OUTPUTSTATEFILENAME = ./statesO.txt
+DIAGFILENAME = ./diag.txt
+PERFORMANCEMETRICFILENAME = ./PerformanceMetricsO.txt
+DEBUGFLAG = 3
+JULIANDAYFORSTARTOFRUN = 39541
+JULIANHOURFORSTARTOFRUN = 24
+JULIANDAYFORSTARTOFDRIVERTSDATA = 39542
+JULIANHOURFORSTARTOFDRIVERTSDATA = 6
+JULIANDAYFORENDOFRUN = 39550
+JULIANHOURFORENDOFRUN = 24
+JULIANDAYFORLASTOBSDATE = 39550
+JULIANHOURFORLASTOBSDATE = 24
+PARAMS_SAVED_INFO = PARAMS_UNCHANGED
+LOCAL_HOUR_OFFSET = -5
+START_OF_DAY = 12
+DATA_TYPE_FILENAME = 4|TimeZoneNumber(NLSTZ) =  -5
+4|Local standard time at start of Hydrologic day (LOCAL) =   7
+4|Start julian day =    39542 Start julian hour =   6
+4|End julian day =    39550 End julian hour=  24
+4|End obs julian day =    39550 End obs julian hour=  24
+0|Could not open units and dimensions file [./nwsrfs_datatype_mapping_file.txt]
+4|Using OHD Model Version: OHD-CORE-20.1.1 (Jul 13, 2021)
+
+4|standard arguments are:
+TSFILENAME = ./ts.txt
+PARAMFILENAME = ./params.txt
+STATEFILENAME = ./statesI.txt
+OUTPUTTSFILENAME = ./output.txt
+OUTPUTSTATEFILENAME = ./statesO.txt
+DIAGFILENAME = ./diag.txt
+PERFORMANCEMETRICFILENAME = ./PerformanceMetricsO.txt
+DEBUGFLAG = 3
+JULIANDAYFORSTARTOFRUN = 39541
+JULIANHOURFORSTARTOFRUN = 24
+JULIANDAYFORSTARTOFDRIVERTSDATA = 39542
+JULIANHOURFORSTARTOFDRIVERTSDATA = 6
+JULIANDAYFORENDOFRUN = 39550
+JULIANHOURFORENDOFRUN = 24
+JULIANDAYFORLASTOBSDATE = 39550
+JULIANHOURFORLASTOBSDATE = 24
+PARAMS_SAVED_INFO = PARAMS_UNCHANGED
+LOCAL_HOUR_OFFSET = -5
+START_OF_DAY = 12
+DATA_TYPE_FILENAME = 4|TimeZoneNumber(NLSTZ) =  -5
+4|Local standard time at start of Hydrologic day (LOCAL) =   7
+4|Start julian day =    39542 Start julian hour =   6
+4|End julian day =    39550 End julian hour=  24
+4|End obs julian day =    39550 End obs julian hour=  24
+0|Could not open units and dimensions file [./nwsrfs_datatype_mapping_file.txt]

@@ -1,0 +1,763 @@
+4|Using OHD Model Version: OHD-CORE-20.1.1 (Jul 13, 2021)
+
+4|standard arguments are:
+TSFILENAME = ./ts.txt
+PARAMFILENAME = ./params.txt
+STATEFILENAME = ./statesI.txt
+OUTPUTTSFILENAME = ./output.txt
+OUTPUTSTATEFILENAME = ./statesO.txt
+DIAGFILENAME = ./diag.txt
+PERFORMANCEMETRICFILENAME = ./PerformanceMetricsO.txt
+DEBUGFLAG = 3
+JULIANDAYFORSTARTOFRUN = 39547
+JULIANHOURFORSTARTOFRUN = 18
+JULIANDAYFORSTARTOFDRIVERTSDATA = 39542
+JULIANHOURFORSTARTOFDRIVERTSDATA = 6
+JULIANDAYFORENDOFRUN = 39550
+JULIANHOURFORENDOFRUN = 18
+JULIANDAYFORLASTOBSDATE = 39550
+JULIANHOURFORLASTOBSDATE = 24
+PARAMS_SAVED_INFO = PARAMS_UNCHANGED
+LOCAL_HOUR_OFFSET = -5
+START_OF_DAY = 12
+DATA_TYPE_FILENAME = 4|TimeZoneNumber(NLSTZ) =  -5
+4|Local standard time at start of Hydrologic day (LOCAL) =   7
+4|Start julian day =    39542 Start julian hour =   6
+4|End julian day =    39550 End julian hour=  18
+4|End obs julian day =    39550 End obs julian hour=  24
+4|READ basinid = INFLOW_NERQIN, tsType=RQIN timeStep = 6
+
+4|READ basinid = INFLOW, tsType=SQIN timeStep = 6
+
+4|READ basinid = MMDN6SIX, tsType=PELV timeStep = 6
+
+4|READ basinid = MMRN6SIX, tsType=RQOT timeStep = 6
+
+4|READ basinid = LIMIT5, tsType=SQIN timeStep = 6
+
+4|READ basinid = LIMIT6, tsType=SQIN timeStep = 6
+
+4|READ basinid = LIMIT7, tsType=SQIN timeStep = 6
+
+4|READ basinid = RBFTS, tsType=PELV timeStep = 6
+
+4|Allocating initial memory for dataID
+4|Allocating initial memory for dataType
+4|Allocating initial memory 
+4|Allocating initial memory 
+4|(input_parameters58) - Using "./params.txt" for input to ResJSys
+4|(ResJSys::run) - Using "./params.txt" for RESJ operation information.
+4|0**WARNING** (ResJSys :: parseParameters) - PERFORMANCE_METRIC MMD RMSE was not initialized in parseRules section...skipping.
+4|0**WARNING** (ResJSys :: parseParameters) - PERFORMANCE_METRIC MMD AGG_MAX was not initialized in parseRules section...skipping.
+4|0**WARNING** (ResJSys :: parseParameters) - PERFORMANCE_METRIC MMD MIN was not initialized in parseRules section...skipping.
+4|(ResJSys::run) - Checked syntax of "./params.txt".
+4|Resj: COcurrent After input_param58 = RESERVOIR   MMD            174110.2472199.69580.000000218.9985119.5814199.55250.000000209.7362*FUTURE**FUTURE**FUTURE**FUTURE**FUTURE**FUTURE**FUTURE**FUTURE**FUTURE**FUTURE*METHOD      UNCTRLD        316SPILLWAY    MMD         0.000000*FUTURE**FUTURE**FUTURE**FUTURE**FUTURE**FUTURE**FUTURE**FUTURE**FUTURE**FUTURE*METHOD      DEFAULT        394SETRELEASE  MMD            1   1*FUTURE**FUTURE*METHOD      CHECK_MB       472SETELEVATIONMMD            1   1*FUTURE**FUTURE*METHOD      NEG_INFLOWS -99999SETWITHDRAW MMD            1   10.259667*FUTURE* 
+
+4|Token [UNIT] Value [METRIC]
+4|Token [RESERVOIR_MMD_INITIALRELEASE] Value [123.810557]
+4|Token [RESERVOIR_MMD_INITIALPOOL] Value [213.448669]
+4|Token [RESERVOIR_MMD_INITIALWITHDRAW] Value [5.119487]
+4|Token [RESERVOIR_MMD_INITIALINFLOW] Value [211.105560]
+4|Token [RESERVOIR_MMD_PREVIOUSRELEASE] Value [130.500320]
+4|Token [RESERVOIR_MMD_PREVIOUSPOOL] Value [212.830180]
+4|Token [RESERVOIR_MMD_PREVIOUSWITHDRAW] Value [5.205593]
+4|Token [RESERVOIR_MMD_PREVIOUSINFLOW] Value [201.356945]
+4|Token [SETRELEASE_CHECK_MB_MMD_BLENDTS] Value [1]
+4|Token [SETRELEASE_CHECK_MB_MMD_BLENDTBL] Value [1]
+4|Token [SETELEVATION_CHECK_MB_MMD_BLENDTS] Value [1]
+4|Token [SETELEVATION_CHECK_MB_MMD_BLENDTBL] Value [1]
+4|Token [SETRELEASE_DEFAULT_MMD_BLENDTS] Value [1]
+4|Token [SETRELEASE_DEFAULT_MMD_BLENDTBL] Value [1]
+4|Token [SETRELEASE_MAXDOWN5_MMD_BLENDTS] Value [1]
+4|Token [SETRELEASE_MAXDOWN5_MMD_BLENDTBL] Value [1]
+4|Token [SETRELEASE_MAXDOWN6_MMD_BLENDTS] Value [1]
+4|Token [SETRELEASE_MAXDOWN6_MMD_BLENDTBL] Value [1]
+4|Token [SETRELEASE_MAXDOWN7_MMD_BLENDTS] Value [1]
+4|Token [SETRELEASE_MAXDOWN7_MMD_BLENDTBL] Value [1]
+4|Token [SETELEVATION_UPPER_MMD_BLENDTS] Value [1]
+4|Token [SETELEVATION_UPPER_MMD_BLENDTBL] Value [1]
+4|Token [SPILLWAY_UNCTRLD_MMD_INITIALSPILL] Value [5.469685]
+4|Token [SETRELEASE_TOO-LOW_MMD_BLENDTS] Value [1]
+4|Token [SETRELEASE_TOO-LOW_MMD_BLENDTBL] Value [1]
+4|Token [ADJUST_FIXIT_MMD_BLENDTS] Value [1]
+4|Token [SETWITHDRAW_NEG_INFLOWS_MMD_BLENDTS] Value [1]
+4|Token [SETWITHDRAW_NEG_INFLOWS_MMD_BLENDTBL] Value [1]
+4|Token [SETWITHDRAW_NEG_INFLOWS_MMD_INITIALTRANSFER] Value [4.847621]
+4|
+ STATE PROPERTY [RESERVOIR_MMD_INITIALRELEASE] value [123.810557]
+4|
+ STATE PROPERTY [RESERVOIR_MMD_INITIALPOOL] value [213.448669]
+4|
+ STATE PROPERTY [RESERVOIR_MMD_INITIALWITHDRAW] value [5.119487]
+4|
+ STATE PROPERTY [RESERVOIR_MMD_INITIALINFLOW] value [211.105560]
+4|
+ STATE PROPERTY [RESERVOIR_MMD_PREVIOUSRELEASE] value [130.500320]
+4|
+ STATE PROPERTY [RESERVOIR_MMD_PREVIOUSPOOL] value [212.830180]
+4|
+ STATE PROPERTY [RESERVOIR_MMD_PREVIOUSWITHDRAW] value [5.205593]
+4|
+ STATE PROPERTY [RESERVOIR_MMD_PREVIOUSINFLOW] value [201.356945]
+4|
+ STATE PROPERTY [SETRELEASE_CHECK_MB_MMD_BLENDTS] value [1.000000]
+4|
+ STATE PROPERTY [SETRELEASE_CHECK_MB_MMD_BLENDTBL] value [1.000000]
+4|
+ STATE PROPERTY [SETELEVATION_CHECK_MB_MMD_BLENDTS] value [1.000000]
+4|
+ STATE PROPERTY [SETELEVATION_CHECK_MB_MMD_BLENDTBL] value [1.000000]
+4|
+ STATE PROPERTY [SETRELEASE_DEFAULT_MMD_BLENDTS] value [1.000000]
+4|
+ STATE PROPERTY [SETRELEASE_DEFAULT_MMD_BLENDTBL] value [1.000000]
+4|
+ STATE PROPERTY [SETRELEASE_MAXDOWN5_MMD_BLENDTS] value [1.000000]
+4|
+ STATE PROPERTY [SETRELEASE_MAXDOWN5_MMD_BLENDTBL] value [1.000000]
+4|
+ STATE PROPERTY [SETRELEASE_MAXDOWN6_MMD_BLENDTS] value [1.000000]
+4|
+ STATE PROPERTY [SETRELEASE_MAXDOWN6_MMD_BLENDTBL] value [1.000000]
+4|
+ STATE PROPERTY [SETRELEASE_MAXDOWN7_MMD_BLENDTS] value [1.000000]
+4|
+ STATE PROPERTY [SETRELEASE_MAXDOWN7_MMD_BLENDTBL] value [1.000000]
+4|
+ STATE PROPERTY [SETELEVATION_UPPER_MMD_BLENDTS] value [1.000000]
+4|
+ STATE PROPERTY [SETELEVATION_UPPER_MMD_BLENDTBL] value [1.000000]
+4|
+ STATE PROPERTY [SPILLWAY_UNCTRLD_MMD_INITIALSPILL] value [5.469685]
+4|
+ STATE PROPERTY [SETRELEASE_TOO-LOW_MMD_BLENDTS] value [1.000000]
+4|
+ STATE PROPERTY [SETRELEASE_TOO-LOW_MMD_BLENDTBL] value [1.000000]
+4|
+ STATE PROPERTY [ADJUST_FIXIT_MMD_BLENDTS] value [1.000000]
+4|
+ STATE PROPERTY [SETWITHDRAW_NEG_INFLOWS_MMD_BLENDTS] value [1.000000]
+4|
+ STATE PROPERTY [SETWITHDRAW_NEG_INFLOWS_MMD_BLENDTBL] value [1.000000]
+4|
+ STATE PROPERTY [SETWITHDRAW_NEG_INFLOWS_MMD_INITIALTRANSFER] value [4.847621]
+4|numStates= 29
+
+4|key=UNIT, value = METRIC
+
+4|==> stringval:
+RESERVOIR   MMD            174110.2472199.69580.000000218.9985119.5814199.55250.000000209.7362*FUTURE**FUTURE**FUTURE**FUTURE**FUTURE**FUTURE**FUTURE**FUTURE**FUTURE**FUTURE*METHOD      UNCTRLD        316SPILLWAY    MMD         0.000000*FUTURE**FUTURE**FUTURE**FUTURE**FUTURE**FUTURE**FUTURE**FUTURE**FUTURE**FUTURE*METHOD      DEFAULT        394SETRELEASE  MMD            1   1*FUTURE**FUTURE*METHOD      CHECK_MB       472SETELEVATIONMMD            1   1*FUTURE**FUTURE*METHOD      NEG_INFLOWS -99999SETWITHDRAW MMD            1   10.259667*FUTUR
+
+
+4|----- START NEW ------
+INDEX(0): RESERVOIR   MMD            174110.2472199.69580.000000218.9985119.5814199.55250.000000209.7362*FUTURE**FUTURE**FUTURE**FUTURE**FUTURE**FUTURE**FUTURE**FUTURE**FUTURE**FUTURE*METHOD      UNCTRLD        316SPILLWAY    MMD         0.000000*FUTURE**FUTURE**FUTURE**FUTURE**FUTURE**FUTURE**FUTURE**FUTURE**FUTURE**FUTURE*METHOD      DEFAULT        394SETRELEASE  MMD            1   1*FUTURE**FUTURE*METHOD      CHECK_MB       472SETELEVATIONMMD            1   1*FUTURE**FUTURE*METHOD      NEG_INFLOWS -99999SETWITHDRAW MMD            1   10.259667*FUTUR
+
+
+4|key=RESERVOIR_MMD_INITIALRELEASE, value = 123.810557
+
+4|key=RESERVOIR_MMD_INITIALPOOL, value = 213.448669
+
+4|key=RESERVOIR_MMD_INITIALWITHDRAW, value = 5.119487
+
+4|key=RESERVOIR_MMD_INITIALINFLOW, value = 211.105560
+
+4|key=RESERVOIR_MMD_PREVIOUSRELEASE, value = 130.500320
+
+4|key=RESERVOIR_MMD_PREVIOUSPOOL, value = 212.830180
+
+4|key=RESERVOIR_MMD_PREVIOUSWITHDRAW, value = 5.205593
+
+4|key=RESERVOIR_MMD_PREVIOUSINFLOW, value = 201.356945
+
+4|
+strVal: 123.8105213.44865.119487211.1055130.5003212.83015.205593201.3569
+
+4|----- START NEW ------
+INDEX(174): METHOD      UNCTRLD        316SPILLWAY    MMD         0.000000*FUTURE**FUTURE**FUTURE**FUTURE**FUTURE**FUTURE**FUTURE**FUTURE**FUTURE**FUTURE*METHOD      DEFAULT        394SETRELEASE  MMD            1   1*FUTURE**FUTURE*METHOD      CHECK_MB       472SETELEVATIONMMD            1   1*FUTURE**FUTURE*METHOD      NEG_INFLOWS -99999SETWITHDRAW MMD            1   10.259667*FUTUR
+
+
+4|key=SPILLWAY_UNCTRLD_MMD_INITIALSPILL, value = 5.469685
+
+4|strVal: 5.469685
+4|----- START NEW ------
+INDEX(316): METHOD      DEFAULT        394SETRELEASE  MMD            1   1*FUTURE**FUTURE*METHOD      CHECK_MB       472SETELEVATIONMMD            1   1*FUTURE**FUTURE*METHOD      NEG_INFLOWS -99999SETWITHDRAW MMD            1   10.259667*FUTUR
+
+
+4|curkey: SETRELEASE_DEFAULT_MMD_BLENDTS
+
+4|key=SETRELEASE_DEFAULT_MMD_BLENDTS, value = 1
+
+4|curkey: SETRELEASE_DEFAULT_MMD_BLENDTBL
+
+4|key=SETRELEASE_DEFAULT_MMD_BLENDTBL, value = 1
+
+4|strVal:    1   1
+
+4|----- START NEW ------
+INDEX(394): METHOD      CHECK_MB       472SETELEVATIONMMD            1   1*FUTURE**FUTURE*METHOD      NEG_INFLOWS -99999SETWITHDRAW MMD            1   10.259667*FUTUR
+
+
+4|curkey: SETELEVATION_CHECK_MB_MMD_BLENDTS
+
+4|key=SETELEVATION_CHECK_MB_MMD_BLENDTS, value = 1
+
+4|curkey: SETELEVATION_CHECK_MB_MMD_BLENDTBL
+
+4|key=SETELEVATION_CHECK_MB_MMD_BLENDTBL, value = 1
+
+4|strVal:    1   1
+
+4|----- START NEW ------
+INDEX(472): METHOD      NEG_INFLOWS -99999SETWITHDRAW MMD            1   10.259667*FUTUR
+
+
+4|key=SETWITHDRAW_NEG_INFLOWS_MMD_BLENDTS, value = 1
+
+4|key=SETWITHDRAW_NEG_INFLOWS_MMD_BLENDTBL, value = 1
+
+4|key=SETWITHDRAW_NEG_INFLOWS_MMD_INITIALTRANSFER, value = 4.847621
+
+4|strVal:    1   14.847621
+
+4|Input COarray = RESERVOIR   MMD            174123.8105213.44865.119487211.1055130.5003212.83015.205593201.3569*FUTURE**FUTURE**FUTURE**FUTURE**FUTURE**FUTURE**FUTURE**FUTURE**FUTURE**FUTURE*METHOD      UNCTRLD        316SPILLWAY    MMD         5.469685*FUTURE**FUTURE**FUTURE**FUTURE**FUTURE**FUTURE**FUTURE**FUTURE**FUTURE**FUTURE*METHOD      DEFAULT        394SETRELEASE  MMD            1   1*FUTURE**FUTURE*METHOD      CHECK_MB       472SETELEVATIONMMD            1   1*FUTURE**FUTURE*METHOD      NEG_INFLOWS -99999SETWITHDRAW MMD            1   14.847621*FUTUR
+
+
+4|Exit resj_readStates.c file
+
+4|No. of time series: 10	 Time Step: 6	CO array element: 137
+
+4|resj_main - julianHourForStartOfDriverTSData: 6
+              julianDayForStartOfDriverTSData: 39542
+              julianDayForEndOfRun: 39550
+              julianHourForEndOfRun: 18
+
+4|endJulianDayOfRun = 39550, endDayOfRun= 2008041412
+
+4|julianDayForStartOfDriverTSData = 39542, DayForStartOfDriverTSData(YYYYMMDDHH)= 2008040524
+
+4|count = 96
+
+4|totalJulianHours =  72, endJulianHourOfRun = 18
+
+4|totalJulianHours =  66
+
+4|count of data points = 12
+
+4|endJulianDayOfRun = 39550, endDayOfRun= 2008041412
+
+4|julianDayForStartOfDriverTSData = 39542, DayForStartOfDriverTSData(YYYYMMDDHH)= 2008040524
+
+4|count = 96
+
+4|totalJulianHours =  72, endJulianHourOfRun = 18
+
+4|totalJulianHours =  66
+
+4|count of data points = 12
+
+4|endJulianDayOfRun = 39550, endDayOfRun= 2008041412
+
+4|julianDayForStartOfDriverTSData = 39542, DayForStartOfDriverTSData(YYYYMMDDHH)= 2008040524
+
+4|count = 96
+
+4|totalJulianHours =  72, endJulianHourOfRun = 18
+
+4|totalJulianHours =  66
+
+4|count of data points = 12
+
+4|endJulianDayOfRun = 39550, endDayOfRun= 2008041412
+
+4|julianDayForStartOfDriverTSData = 39542, DayForStartOfDriverTSData(YYYYMMDDHH)= 2008040524
+
+4|count = 96
+
+4|totalJulianHours =  72, endJulianHourOfRun = 18
+
+4|totalJulianHours =  66
+
+4|count of data points = 12
+
+4|endJulianDayOfRun = 39550, endDayOfRun= 2008041412
+
+4|julianDayForStartOfDriverTSData = 39542, DayForStartOfDriverTSData(YYYYMMDDHH)= 2008040524
+
+4|count = 96
+
+4|totalJulianHours =  72, endJulianHourOfRun = 18
+
+4|totalJulianHours =  66
+
+4|count of data points = 12
+
+4|endJulianDayOfRun = 39550, endDayOfRun= 2008041412
+
+4|julianDayForStartOfDriverTSData = 39542, DayForStartOfDriverTSData(YYYYMMDDHH)= 2008040524
+
+4|count = 96
+
+4|totalJulianHours =  72, endJulianHourOfRun = 18
+
+4|totalJulianHours =  66
+
+4|count of data points = 12
+
+4|endJulianDayOfRun = 39550, endDayOfRun= 2008041412
+
+4|julianDayForStartOfDriverTSData = 39542, DayForStartOfDriverTSData(YYYYMMDDHH)= 2008040524
+
+4|count = 96
+
+4|totalJulianHours =  72, endJulianHourOfRun = 18
+
+4|totalJulianHours =  66
+
+4|count of data points = 12
+
+4|endJulianDayOfRun = 39550, endDayOfRun= 2008041412
+
+4|julianDayForStartOfDriverTSData = 39542, DayForStartOfDriverTSData(YYYYMMDDHH)= 2008040524
+
+4|count = 96
+
+4|totalJulianHours =  72, endJulianHourOfRun = 18
+
+4|totalJulianHours =  66
+
+4|count of data points = 12
+
+4|endJulianDayOfRun = 39550, endDayOfRun= 2008041412
+
+4|julianDayForStartOfDriverTSData = 39542, DayForStartOfDriverTSData(YYYYMMDDHH)= 2008040524
+
+4|count = 96
+
+4|totalJulianHours =  72, endJulianHourOfRun = 18
+
+4|totalJulianHours =  66
+
+4|count of data points = 12
+
+4|endJulianDayOfRun = 39550, endDayOfRun= 2008041412
+
+4|julianDayForStartOfDriverTSData = 39542, DayForStartOfDriverTSData(YYYYMMDDHH)= 2008040524
+
+4|count = 96
+
+4|totalJulianHours =  72, endJulianHourOfRun = 18
+
+4|totalJulianHours =  66
+
+4|count of data points = 12
+
+4|dataId (INFLOW  ), dataType (SQIN), timeStep (6)
+4|desiredTimeStep[0] = 12	tsInOut[i] = 1
+
+4|Before getOne . dataId (INFLOW  ), dataType (SQIN), timeStep (6)
+4|BEFORE getOne: dataId (INFLOW  ), dataType (SQIN), timeStep (6), tsIO (1)
+4|getOneTimeSeries: INFLOW   SQIN 6 12
+
+4|Dindex = 0
+
+4|basinid = INFLOW  , globalTsListPtr[i].id = INFLOW_NERQIN, tsType=SQIN, globalTsListPtr[i].type = RQIN, timeStep = 6, globalTsListPtr[i].timeStep = 6
+
+4|basinid = INFLOW, globalTsListPtr[i].id = INFLOW, tsType=SQIN, globalTsListPtr[i].type = SQIN, timeStep = 6, globalTsListPtr[i].timeStep = 6
+
+4|calculated count = 12, number of elements in input time series  = 12
+4|dataId (MMDN6SIX), dataType (PELV), timeStep (6)
+4|desiredTimeStep[1] = 12	tsInOut[i] = 1
+
+4|Before getOne . dataId (MMDN6SIX), dataType (PELV), timeStep (6)
+4|BEFORE getOne: dataId (MMDN6SIX), dataType (PELV), timeStep (6), tsIO (1)
+4|getOneTimeSeries: MMDN6SIX PELV 6 12
+
+4|Dindex = 12
+
+4|basinid = MMDN6SIX, globalTsListPtr[i].id = INFLOW_NERQIN, tsType=PELV, globalTsListPtr[i].type = RQIN, timeStep = 6, globalTsListPtr[i].timeStep = 6
+
+4|basinid = MMDN6SIX, globalTsListPtr[i].id = INFLOW, tsType=PELV, globalTsListPtr[i].type = SQIN, timeStep = 6, globalTsListPtr[i].timeStep = 6
+
+4|basinid = MMDN6SIX, globalTsListPtr[i].id = MMDN6SIX, tsType=PELV, globalTsListPtr[i].type = PELV, timeStep = 6, globalTsListPtr[i].timeStep = 6
+
+4|calculated count = 12, number of elements in input time series  = 12
+4|dataId (MMRN6SIX), dataType (RQOT), timeStep (6)
+4|desiredTimeStep[2] = 12	tsInOut[i] = 1
+
+4|Before getOne . dataId (MMRN6SIX), dataType (RQOT), timeStep (6)
+4|BEFORE getOne: dataId (MMRN6SIX), dataType (RQOT), timeStep (6), tsIO (1)
+4|getOneTimeSeries: MMRN6SIX RQOT 6 12
+
+4|Dindex = 24
+
+4|basinid = MMRN6SIX, globalTsListPtr[i].id = INFLOW_NERQIN, tsType=RQOT, globalTsListPtr[i].type = RQIN, timeStep = 6, globalTsListPtr[i].timeStep = 6
+
+4|basinid = MMRN6SIX, globalTsListPtr[i].id = INFLOW, tsType=RQOT, globalTsListPtr[i].type = SQIN, timeStep = 6, globalTsListPtr[i].timeStep = 6
+
+4|basinid = MMRN6SIX, globalTsListPtr[i].id = MMDN6SIX, tsType=RQOT, globalTsListPtr[i].type = PELV, timeStep = 6, globalTsListPtr[i].timeStep = 6
+
+4|basinid = MMRN6SIX, globalTsListPtr[i].id = MMRN6SIX, tsType=RQOT, globalTsListPtr[i].type = RQOT, timeStep = 6, globalTsListPtr[i].timeStep = 6
+
+4|calculated count = 12, number of elements in input time series  = 12
+4|dataId (LIMIT5  ), dataType (SQIN), timeStep (6)
+4|desiredTimeStep[3] = 12	tsInOut[i] = 1
+
+4|Before getOne . dataId (LIMIT5  ), dataType (SQIN), timeStep (6)
+4|BEFORE getOne: dataId (LIMIT5  ), dataType (SQIN), timeStep (6), tsIO (1)
+4|getOneTimeSeries: LIMIT5   SQIN 6 12
+
+4|Dindex = 36
+
+4|basinid = LIMIT5  , globalTsListPtr[i].id = INFLOW_NERQIN, tsType=SQIN, globalTsListPtr[i].type = RQIN, timeStep = 6, globalTsListPtr[i].timeStep = 6
+
+4|basinid = LIMIT5, globalTsListPtr[i].id = INFLOW, tsType=SQIN, globalTsListPtr[i].type = SQIN, timeStep = 6, globalTsListPtr[i].timeStep = 6
+
+4|basinid = LIMIT5, globalTsListPtr[i].id = MMDN6SIX, tsType=SQIN, globalTsListPtr[i].type = PELV, timeStep = 6, globalTsListPtr[i].timeStep = 6
+
+4|basinid = LIMIT5, globalTsListPtr[i].id = MMRN6SIX, tsType=SQIN, globalTsListPtr[i].type = RQOT, timeStep = 6, globalTsListPtr[i].timeStep = 6
+
+4|basinid = LIMIT5, globalTsListPtr[i].id = LIMIT5, tsType=SQIN, globalTsListPtr[i].type = SQIN, timeStep = 6, globalTsListPtr[i].timeStep = 6
+
+4|calculated count = 12, number of elements in input time series  = 12
+4|dataId (LIMIT6  ), dataType (SQIN), timeStep (6)
+4|desiredTimeStep[4] = 12	tsInOut[i] = 1
+
+4|Before getOne . dataId (LIMIT6  ), dataType (SQIN), timeStep (6)
+4|BEFORE getOne: dataId (LIMIT6  ), dataType (SQIN), timeStep (6), tsIO (1)
+4|getOneTimeSeries: LIMIT6   SQIN 6 12
+
+4|Dindex = 48
+
+4|basinid = LIMIT6  , globalTsListPtr[i].id = INFLOW_NERQIN, tsType=SQIN, globalTsListPtr[i].type = RQIN, timeStep = 6, globalTsListPtr[i].timeStep = 6
+
+4|basinid = LIMIT6, globalTsListPtr[i].id = INFLOW, tsType=SQIN, globalTsListPtr[i].type = SQIN, timeStep = 6, globalTsListPtr[i].timeStep = 6
+
+4|basinid = LIMIT6, globalTsListPtr[i].id = MMDN6SIX, tsType=SQIN, globalTsListPtr[i].type = PELV, timeStep = 6, globalTsListPtr[i].timeStep = 6
+
+4|basinid = LIMIT6, globalTsListPtr[i].id = MMRN6SIX, tsType=SQIN, globalTsListPtr[i].type = RQOT, timeStep = 6, globalTsListPtr[i].timeStep = 6
+
+4|basinid = LIMIT6, globalTsListPtr[i].id = LIMIT5, tsType=SQIN, globalTsListPtr[i].type = SQIN, timeStep = 6, globalTsListPtr[i].timeStep = 6
+
+4|basinid = LIMIT6, globalTsListPtr[i].id = LIMIT6, tsType=SQIN, globalTsListPtr[i].type = SQIN, timeStep = 6, globalTsListPtr[i].timeStep = 6
+
+4|calculated count = 12, number of elements in input time series  = 12
+4|dataId (LIMIT7  ), dataType (SQIN), timeStep (6)
+4|desiredTimeStep[5] = 12	tsInOut[i] = 1
+
+4|Before getOne . dataId (LIMIT7  ), dataType (SQIN), timeStep (6)
+4|BEFORE getOne: dataId (LIMIT7  ), dataType (SQIN), timeStep (6), tsIO (1)
+4|getOneTimeSeries: LIMIT7   SQIN 6 12
+
+4|Dindex = 60
+
+4|basinid = LIMIT7  , globalTsListPtr[i].id = INFLOW_NERQIN, tsType=SQIN, globalTsListPtr[i].type = RQIN, timeStep = 6, globalTsListPtr[i].timeStep = 6
+
+4|basinid = LIMIT7, globalTsListPtr[i].id = INFLOW, tsType=SQIN, globalTsListPtr[i].type = SQIN, timeStep = 6, globalTsListPtr[i].timeStep = 6
+
+4|basinid = LIMIT7, globalTsListPtr[i].id = MMDN6SIX, tsType=SQIN, globalTsListPtr[i].type = PELV, timeStep = 6, globalTsListPtr[i].timeStep = 6
+
+4|basinid = LIMIT7, globalTsListPtr[i].id = MMRN6SIX, tsType=SQIN, globalTsListPtr[i].type = RQOT, timeStep = 6, globalTsListPtr[i].timeStep = 6
+
+4|basinid = LIMIT7, globalTsListPtr[i].id = LIMIT5, tsType=SQIN, globalTsListPtr[i].type = SQIN, timeStep = 6, globalTsListPtr[i].timeStep = 6
+
+4|basinid = LIMIT7, globalTsListPtr[i].id = LIMIT6, tsType=SQIN, globalTsListPtr[i].type = SQIN, timeStep = 6, globalTsListPtr[i].timeStep = 6
+
+4|basinid = LIMIT7, globalTsListPtr[i].id = LIMIT7, tsType=SQIN, globalTsListPtr[i].type = SQIN, timeStep = 6, globalTsListPtr[i].timeStep = 6
+
+4|calculated count = 12, number of elements in input time series  = 12
+4|dataId (MMDN6GRL), dataType (SQIN), timeStep (6)
+4|desiredTimeStep[6] = 12	tsInOut[i] = 0
+
+4|Before getOne . dataId (MMDN6GRL), dataType (SQIN), timeStep (6)
+4|BEFORE getOne: dataId (MMDN6GRL), dataType (SQIN), timeStep (6), tsIO (0)
+4|dataId (MMDN6GRL), dataType (SSTG), timeStep (6)
+4|desiredTimeStep[7] = 12	tsInOut[i] = 0
+
+4|Before getOne . dataId (MMDN6GRL), dataType (SSTG), timeStep (6)
+4|BEFORE getOne: dataId (MMDN6GRL), dataType (SSTG), timeStep (6), tsIO (0)
+4|dataId (MMDN6ST ), dataType (SRSO), timeStep (6)
+4|desiredTimeStep[8] = 12	tsInOut[i] = 0
+
+4|Before getOne . dataId (MMDN6ST ), dataType (SRSO), timeStep (6)
+4|BEFORE getOne: dataId (MMDN6ST ), dataType (SRSO), timeStep (6), tsIO (0)
+4|dataId (MMDN6WD ), dataType (SQIN), timeStep (6)
+4|desiredTimeStep[9] = 12	tsInOut[i] = 0
+
+4|Before getOne . dataId (MMDN6WD ), dataType (SQIN), timeStep (6)
+4|BEFORE getOne: dataId (MMDN6WD ), dataType (SQIN), timeStep (6), tsIO (0)
+4|input parameter file = ./params.txt 
+4|Begin CO:
+RESERVOIR   MMD            174123.8105213.44865.119487211.1055130.5003212.83015.205593201.3569*FUTURE**FUTURE**FUTURE**FUTURE**FUTURE**FUTURE**FUTURE**FUTURE**FUTURE**FUTURE*METHOD      UNCTRLD        316SPILLWAY    MMD         5.469685*FUTURE**FUTURE**FUTURE**FUTURE**FUTURE**FUTURE**FUTURE**FUTURE**FUTURE**FUTURE*METHOD      DEFAULT        394SETRELEASE  MMD            1   1*FUTURE**FUTURE*METHOD      CHECK_MB       472SETELEVATIONMMD            1   1*FUTURE**FUTURE*METHOD      NEG_INFLOWS -99999SETWITHDRAW MMD            1   14.847621*FUTUR
+
+
+4|(ResJSys::run) - Using "/tmp/resj_tmp_file.2339987.-502654975.2025.03.29.34" for RESJ operation information.
+4|0**WARNING** (ResJSys :: parseParameters) - PERFORMANCE_METRIC MMD RMSE was not initialized in parseRules section...skipping.
+4|0**WARNING** (ResJSys :: parseParameters) - PERFORMANCE_METRIC MMD AGG_MAX was not initialized in parseRules section...skipping.
+4|0**WARNING** (ResJSys :: parseParameters) - PERFORMANCE_METRIC MMD MIN was not initialized in parseRules section...skipping.
+4|(ResJSys::run) - Checked syntax of "/tmp/resj_tmp_file.2339987.-502654975.2025.03.29.34".
+4|(ResJSys::run) - Running simulation from 4/5/2008 05:00:00.00 - 4/13/2008 17:00:00.00.
+4|(Reservoir::finalizeSolution) - TIME "4/5/2008 05:00:00.00":
+4|(Reservoir::finalizeSolution) - Reservoir "MMD":
+4|(Reservoir::finalizeSolution) - Inflow:  78.519363
+4|(Reservoir::finalizeSolution) - Storage:  177962037.633519
+4|(Reservoir::finalizeSolution) - Withdrawal:  0.503140
+4|(Reservoir::finalizeSolution) - Loss:  0.000000
+4|(Reservoir::finalizeSolution) - Release:  2.102326
+4|(Reservoir::finalizeSolution) - Mean Release:  62.956413
+4|(Reservoir::finalizeSolution) - Pool:  213.628433
+4|(Reservoir::finalizeSolution) - TIME "4/5/2008 11:00:00.00":
+4|(Reservoir::finalizeSolution) - Reservoir "MMD":
+4|(Reservoir::finalizeSolution) - Inflow:  95.360519
+4|(Reservoir::finalizeSolution) - Storage:  179783551.287001
+4|(Reservoir::finalizeSolution) - Withdrawal:  0.504217
+4|(Reservoir::finalizeSolution) - Loss:  0.000000
+4|(Reservoir::finalizeSolution) - Release:  2.111528
+4|(Reservoir::finalizeSolution) - Mean Release:  2.106927
+4|(Reservoir::finalizeSolution) - Pool:  213.820282
+4|(Reservoir::finalizeSolution) - TIME "4/5/2008 17:00:00.00":
+4|(Reservoir::finalizeSolution) - Reservoir "MMD":
+4|(Reservoir::finalizeSolution) - Inflow:  119.406715
+4|(Reservoir::finalizeSolution) - Storage:  182046421.700462
+4|(Reservoir::finalizeSolution) - Withdrawal:  0.505367
+4|(Reservoir::finalizeSolution) - Loss:  0.000000
+4|(Reservoir::finalizeSolution) - Release:  2.121084
+4|(Reservoir::finalizeSolution) - Mean Release:  2.116306
+4|(Reservoir::finalizeSolution) - Pool:  214.058624
+4|(Reservoir::finalizeSolution) - TIME "4/5/2008 23:00:00.00":
+4|(Reservoir::finalizeSolution) - Reservoir "MMD":
+4|(Reservoir::finalizeSolution) - Inflow:  124.543602
+4|(Reservoir::finalizeSolution) - Storage:  184624226.377249
+4|(Reservoir::finalizeSolution) - Withdrawal:  0.506796
+4|(Reservoir::finalizeSolution) - Loss:  0.000000
+4|(Reservoir::finalizeSolution) - Release:  2.131452
+4|(Reservoir::finalizeSolution) - Mean Release:  2.126268
+4|(Reservoir::finalizeSolution) - Pool:  214.330139
+4|(Reservoir::finalizeSolution) - TIME "4/6/2008 05:00:00.00":
+4|(Reservoir::finalizeSolution) - Reservoir "MMD":
+4|(Reservoir::finalizeSolution) - Inflow:  129.282822
+4|(Reservoir::finalizeSolution) - Storage:  187308428.307506
+4|(Reservoir::finalizeSolution) - Withdrawal:  0.508423
+4|(Reservoir::finalizeSolution) - Loss:  0.000000
+4|(Reservoir::finalizeSolution) - Release:  2.142537
+4|(Reservoir::finalizeSolution) - Mean Release:  2.136994
+4|(Reservoir::finalizeSolution) - Pool:  214.612350
+4|(Reservoir::finalizeSolution) - TIME "4/6/2008 11:00:00.00":
+4|(Reservoir::finalizeSolution) - Reservoir "MMD":
+4|(Reservoir::finalizeSolution) - Inflow:  134.159760
+4|(Reservoir::finalizeSolution) - Storage:  190096204.462054
+4|(Reservoir::finalizeSolution) - Withdrawal:  0.510115
+4|(Reservoir::finalizeSolution) - Loss:  0.000000
+4|(Reservoir::finalizeSolution) - Release:  2.154085
+4|(Reservoir::finalizeSolution) - Mean Release:  2.148311
+4|(Reservoir::finalizeSolution) - Pool:  214.901550
+4|(Reservoir::finalizeSolution) - TIME "4/6/2008 17:00:00.00":
+4|(Reservoir::finalizeSolution) - Reservoir "MMD":
+4|(Reservoir::finalizeSolution) - Inflow:  133.724792
+4|(Reservoir::finalizeSolution) - Storage:  192931662.847806
+4|(Reservoir::finalizeSolution) - Withdrawal:  0.511848
+4|(Reservoir::finalizeSolution) - Loss:  0.000000
+4|(Reservoir::finalizeSolution) - Release:  2.166061
+4|(Reservoir::finalizeSolution) - Mean Release:  2.160073
+4|(Reservoir::finalizeSolution) - Pool:  215.195694
+4|(Reservoir::finalizeSolution) - TIME "4/6/2008 23:00:00.00":
+4|(Reservoir::finalizeSolution) - Reservoir "MMD":
+4|(Reservoir::finalizeSolution) - Inflow:  117.974121
+4|(Reservoir::finalizeSolution) - Storage:  195592015.456629
+4|(Reservoir::finalizeSolution) - Withdrawal:  0.513611
+4|(Reservoir::finalizeSolution) - Loss:  0.000000
+4|(Reservoir::finalizeSolution) - Release:  2.178448
+4|(Reservoir::finalizeSolution) - Mean Release:  2.172254
+4|(Reservoir::finalizeSolution) - Pool:  215.471680
+4|(Reservoir::finalizeSolution) - TIME "4/7/2008 05:00:00.00":
+4|(Reservoir::finalizeSolution) - Reservoir "MMD":
+4|(Reservoir::finalizeSolution) - Inflow:  105.276817
+4|(Reservoir::finalizeSolution) - Storage:  197944824.844994
+4|(Reservoir::finalizeSolution) - Withdrawal:  0.515265
+4|(Reservoir::finalizeSolution) - Loss:  0.000000
+4|(Reservoir::finalizeSolution) - Release:  2.190893
+4|(Reservoir::finalizeSolution) - Mean Release:  2.184670
+4|(Reservoir::finalizeSolution) - Pool:  215.715759
+4|(Reservoir::finalizeSolution) - TIME "4/7/2008 11:00:00.00":
+4|(Reservoir::finalizeSolution) - Reservoir "MMD":
+4|(Reservoir::finalizeSolution) - Inflow:  98.511688
+4|(Reservoir::finalizeSolution) - Storage:  200087139.584398
+4|(Reservoir::finalizeSolution) - Withdrawal:  0.516728
+4|(Reservoir::finalizeSolution) - Loss:  0.000000
+4|(Reservoir::finalizeSolution) - Release:  2.203143
+4|(Reservoir::finalizeSolution) - Mean Release:  2.197018
+4|(Reservoir::finalizeSolution) - Pool:  215.935852
+4|(Reservoir::finalizeSolution) - TIME "4/7/2008 17:00:00.00":
+4|(Reservoir::finalizeSolution) - Reservoir "MMD":
+4|(Reservoir::finalizeSolution) - Inflow:  98.673820
+4|(Reservoir::finalizeSolution) - Storage:  202157848.585942
+4|(Reservoir::finalizeSolution) - Withdrawal:  0.518048
+4|(Reservoir::finalizeSolution) - Loss:  0.000000
+4|(Reservoir::finalizeSolution) - Release:  2.215275
+4|(Reservoir::finalizeSolution) - Mean Release:  2.209209
+4|(Reservoir::finalizeSolution) - Pool:  216.147385
+4|(Reservoir::finalizeSolution) - TIME "4/7/2008 23:00:00.00":
+4|(Reservoir::finalizeSolution) - Reservoir "MMD":
+4|(Reservoir::finalizeSolution) - Inflow:  98.788696
+4|(Reservoir::finalizeSolution) - Storage:  204231258.126249
+4|(Reservoir::finalizeSolution) - Withdrawal:  0.519315
+4|(Reservoir::finalizeSolution) - Loss:  0.000000
+4|(Reservoir::finalizeSolution) - Release:  2.227514
+4|(Reservoir::finalizeSolution) - Mean Release:  2.221394
+4|(Reservoir::finalizeSolution) - Pool:  216.359177
+4|(Reservoir::finalizeSolution) - TIME "4/8/2008 05:00:00.00":
+4|(Reservoir::finalizeSolution) - Reservoir "MMD":
+4|(Reservoir::finalizeSolution) - Inflow:  196.248520
+4|(Reservoir::finalizeSolution) - Storage:  207358179.947026
+4|(Reservoir::finalizeSolution) - Withdrawal:  0.520585
+4|(Reservoir::finalizeSolution) - Loss:  0.000000
+4|(Reservoir::finalizeSolution) - Release:  2.240004
+4|(Reservoir::finalizeSolution) - Mean Release:  2.233759
+4|(Reservoir::finalizeSolution) - Pool:  216.678589
+4|(Reservoir::finalizeSolution) - TIME "4/8/2008 11:00:00.00":
+4|(Reservoir::finalizeSolution) - Reservoir "MMD":
+4|(Reservoir::finalizeSolution) - Inflow:  195.965057
+4|(Reservoir::finalizeSolution) - Storage:  211534278.167807
+4|(Reservoir::finalizeSolution) - Withdrawal:  0.522499
+4|(Reservoir::finalizeSolution) - Loss:  0.000000
+4|(Reservoir::finalizeSolution) - Release:  2.254728
+4|(Reservoir::finalizeSolution) - Mean Release:  2.247366
+4|(Reservoir::finalizeSolution) - Pool:  217.103806
+4|(Reservoir::finalizeSolution) - TIME "4/8/2008 17:00:00.00":
+4|(Reservoir::finalizeSolution) - Reservoir "MMD":
+4|(Reservoir::finalizeSolution) - Inflow:  195.748642
+4|(Reservoir::finalizeSolution) - Storage:  215704585.660531
+4|(Reservoir::finalizeSolution) - Withdrawal:  0.525048
+4|(Reservoir::finalizeSolution) - Loss:  0.000000
+4|(Reservoir::finalizeSolution) - Release:  2.271841
+4|(Reservoir::finalizeSolution) - Mean Release:  2.263285
+4|(Reservoir::finalizeSolution) - Pool:  217.523132
+4|(Reservoir::finalizeSolution) - TIME "4/8/2008 23:00:00.00":
+4|(Reservoir::finalizeSolution) - Reservoir "MMD":
+4|(Reservoir::finalizeSolution) - Inflow:  195.513962
+4|(Reservoir::finalizeSolution) - Storage:  219869592.932568
+4|(Reservoir::finalizeSolution) - Withdrawal:  0.527561
+4|(Reservoir::finalizeSolution) - Loss:  0.000000
+4|(Reservoir::finalizeSolution) - Release:  2.289332
+4|(Reservoir::finalizeSolution) - Mean Release:  2.280586
+4|(Reservoir::finalizeSolution) - Pool:  217.941925
+4|(Reservoir::finalizeSolution) - TIME "4/9/2008 05:00:00.00":
+4|(Reservoir::finalizeSolution) - Reservoir "MMD":
+4|(Reservoir::finalizeSolution) - Inflow:  195.407272
+4|(Reservoir::finalizeSolution) - Storage:  224030476.214025
+4|(Reservoir::finalizeSolution) - Withdrawal:  0.530072
+4|(Reservoir::finalizeSolution) - Loss:  0.000000
+4|(Reservoir::finalizeSolution) - Release:  2.307299
+4|(Reservoir::finalizeSolution) - Mean Release:  2.298315
+4|(Reservoir::finalizeSolution) - Pool:  218.358307
+4|(Reservoir::finalizeSolution) - TIME "4/9/2008 11:00:00.00":
+4|(Reservoir::finalizeSolution) - Reservoir "MMD":
+4|(Reservoir::finalizeSolution) - Inflow:  195.358505
+4|(Reservoir::finalizeSolution) - Storage:  228189233.703697
+4|(Reservoir::finalizeSolution) - Withdrawal:  0.532567
+4|(Reservoir::finalizeSolution) - Loss:  0.000000
+4|(Reservoir::finalizeSolution) - Release:  2.325702
+4|(Reservoir::finalizeSolution) - Mean Release:  2.316500
+4|(Reservoir::finalizeSolution) - Pool:  218.769684
+4|(Reservoir::finalizeSolution) - TIME "4/9/2008 17:00:00.00":
+4|(Reservoir::finalizeSolution) - Reservoir "MMD":
+4|(Reservoir::finalizeSolution) - Inflow:  195.318893
+4|(Reservoir::finalizeSolution) - Storage:  232346581.541638
+4|(Reservoir::finalizeSolution) - Withdrawal:  0.535033
+4|(Reservoir::finalizeSolution) - Loss:  0.000000
+4|(Reservoir::finalizeSolution) - Release:  2.344482
+4|(Reservoir::finalizeSolution) - Mean Release:  2.335092
+4|(Reservoir::finalizeSolution) - Pool:  219.180923
+4|(Reservoir::finalizeSolution) - TIME "4/9/2008 23:00:00.00":
+4|(Reservoir::finalizeSolution) - Reservoir "MMD":
+4|(Reservoir::finalizeSolution) - Inflow:  195.230499
+4|(Reservoir::finalizeSolution) - Storage:  236502082.896719
+4|(Reservoir::finalizeSolution) - Withdrawal:  0.537498
+4|(Reservoir::finalizeSolution) - Loss:  0.000000
+4|(Reservoir::finalizeSolution) - Release:  2.363736
+4|(Reservoir::finalizeSolution) - Mean Release:  2.354109
+4|(Reservoir::finalizeSolution) - Pool:  219.589630
+4|(Reservoir::finalizeSolution) - TIME "4/10/2008 05:00:00.00":
+4|(Reservoir::finalizeSolution) - Reservoir "MMD":
+4|(Reservoir::finalizeSolution) - Inflow:  195.053711
+4|(Reservoir::finalizeSolution) - Storage:  240654246.767721
+4|(Reservoir::finalizeSolution) - Withdrawal:  0.539947
+4|(Reservoir::finalizeSolution) - Loss:  0.000000
+4|(Reservoir::finalizeSolution) - Release:  2.383411
+4|(Reservoir::finalizeSolution) - Mean Release:  2.373574
+4|(Reservoir::finalizeSolution) - Pool:  219.993256
+4|(Reservoir::finalizeSolution) - TIME "4/10/2008 11:00:00.00":
+4|(Reservoir::finalizeSolution) - Reservoir "MMD":
+4|(Reservoir::finalizeSolution) - Inflow:  194.849503
+4|(Reservoir::finalizeSolution) - Storage:  244801814.454927
+4|(Reservoir::finalizeSolution) - Withdrawal:  0.542367
+4|(Reservoir::finalizeSolution) - Loss:  0.000000
+4|(Reservoir::finalizeSolution) - Release:  2.403443
+4|(Reservoir::finalizeSolution) - Mean Release:  2.393427
+4|(Reservoir::finalizeSolution) - Pool:  220.396439
+4|(Reservoir::finalizeSolution) - TIME "4/10/2008 17:00:00.00":
+4|(Reservoir::finalizeSolution) - Reservoir "MMD":
+4|(Reservoir::finalizeSolution) - Inflow:  194.651367
+4|(Reservoir::finalizeSolution) - Storage:  248944546.963608
+4|(Reservoir::finalizeSolution) - Withdrawal:  0.544783
+4|(Reservoir::finalizeSolution) - Loss:  0.000000
+4|(Reservoir::finalizeSolution) - Release:  2.423933
+4|(Reservoir::finalizeSolution) - Mean Release:  2.413688
+4|(Reservoir::finalizeSolution) - Pool:  220.796768
+4|(Reservoir::finalizeSolution) - TIME "4/10/2008 23:00:00.00":
+4|(Reservoir::finalizeSolution) - Reservoir "MMD":
+4|(Reservoir::finalizeSolution) - Inflow:  194.441055
+4|(Reservoir::finalizeSolution) - Storage:  253082369.331786
+4|(Reservoir::finalizeSolution) - Withdrawal:  0.547183
+4|(Reservoir::finalizeSolution) - Loss:  0.000000
+4|(Reservoir::finalizeSolution) - Release:  2.444822
+4|(Reservoir::finalizeSolution) - Mean Release:  2.434378
+4|(Reservoir::finalizeSolution) - Pool:  221.191269
+4|0**WARNING** (Reservoir::finalizeSolution) - Reservoir MMD is solving using an inflow value of 0 for time step 4/11/2008 05:00:00.00.  At least one of its input inflow time series has MISSING values.
+4|(Reservoir::finalizeSolution) - TIME "4/11/2008 05:00:00.00":
+4|(Reservoir::finalizeSolution) - Reservoir "MMD":
+4|(Reservoir::finalizeSolution) - Inflow:  0.000000
+4|(Reservoir::finalizeSolution) - Storage:  255117858.842169
+4|(Reservoir::finalizeSolution) - Withdrawal:  0.545678
+4|(Reservoir::finalizeSolution) - Loss:  0.000000
+4|(Reservoir::finalizeSolution) - Release:  2.432121
+4|(Reservoir::finalizeSolution) - Mean Release:  2.438472
+4|(Reservoir::finalizeSolution) - Pool:  221.385330
+4|0**WARNING** (Reservoir::finalizeSolution) - Reservoir MMD is solving using an inflow value of 0 for time step 4/11/2008 11:00:00.00.  At least one of its input inflow time series has MISSING values.
+4|(Reservoir::finalizeSolution) - TIME "4/11/2008 11:00:00.00":
+4|(Reservoir::finalizeSolution) - Reservoir "MMD":
+4|(Reservoir::finalizeSolution) - Inflow:  0.000000
+4|(Reservoir::finalizeSolution) - Storage:  255053844.630818
+4|(Reservoir::finalizeSolution) - Withdrawal:  0.542172
+4|(Reservoir::finalizeSolution) - Loss:  0.000000
+4|(Reservoir::finalizeSolution) - Release:  2.407271
+4|(Reservoir::finalizeSolution) - Mean Release:  2.419696
+4|(Reservoir::finalizeSolution) - Pool:  221.379227
+4|0**WARNING** (Reservoir::finalizeSolution) - Reservoir MMD is solving using an inflow value of 0 for time step 4/11/2008 17:00:00.00.  At least one of its input inflow time series has MISSING values.
+4|(Reservoir::finalizeSolution) - TIME "4/11/2008 17:00:00.00":
+4|(Reservoir::finalizeSolution) - Reservoir "MMD":
+4|(Reservoir::finalizeSolution) - Inflow:  0.000000
+4|(Reservoir::finalizeSolution) - Storage:  254990505.643037
+4|(Reservoir::finalizeSolution) - Withdrawal:  0.537479
+4|(Reservoir::finalizeSolution) - Loss:  0.000000
+4|(Reservoir::finalizeSolution) - Release:  2.377799
+4|(Reservoir::finalizeSolution) - Mean Release:  2.392535
+4|(Reservoir::finalizeSolution) - Pool:  221.373184
+4|(Reservoir::finalizeSolution) - TIME "4/11/2008 23:00:00.00":
+4|(Reservoir::finalizeSolution) - Reservoir "MMD":
+4|(Reservoir::finalizeSolution) - Inflow:  152.909103
+4|(Reservoir::finalizeSolution) - Storage:  256579322.702793
+4|(Reservoir::finalizeSolution) - Withdrawal:  0.532788
+4|(Reservoir::finalizeSolution) - Loss:  0.000000
+4|(Reservoir::finalizeSolution) - Release:  2.348347
+4|(Reservoir::finalizeSolution) - Mean Release:  2.363073
+4|(Reservoir::finalizeSolution) - Pool:  221.524673
+4|0**WARNING** (Reservoir::finalizeSolution) - Reservoir MMD is solving using an inflow value of 0 for time step 4/12/2008 05:00:00.00.  At least one of its input inflow time series has MISSING values.
+4|(Reservoir::finalizeSolution) - TIME "4/12/2008 05:00:00.00":
+4|(Reservoir::finalizeSolution) - Reservoir "MMD":
+4|(Reservoir::finalizeSolution) - Inflow:  0.000000
+4|(Reservoir::finalizeSolution) - Storage:  258168837.942194
+4|(Reservoir::finalizeSolution) - Withdrawal:  0.528984
+4|(Reservoir::finalizeSolution) - Loss:  0.000000
+4|(Reservoir::finalizeSolution) - Release:  2.321648
+4|(Reservoir::finalizeSolution) - Mean Release:  2.334997
+4|(Reservoir::finalizeSolution) - Pool:  

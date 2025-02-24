@@ -1,0 +1,69 @@
+2025-02-20 12:09:16 [DEBUG] Starting sequential_run
+2025-02-20 12:09:16 [INFO] Creating run folder: ./archive_sequential/run_1
+2025-02-20 12:09:16 [DEBUG] Successfully copied ./testData/mmdn6grl_sequential/ts_original.txt to ./archive_sequential/run_1/ts_original.txt
+2025-02-20 12:09:16 [ERROR] Error copying ./testData/mmdn6grl_sequential/original_arguments.txt to ./archive_sequential/run_1/arguments.txt: [Errno 2] No such file or directory: './testData/mmdn6grl_sequential/original_arguments.txt'
+2025-02-20 12:09:16 [DEBUG] Incrementing Julian days by 2 from ./archive_sequential/run_1/arguments.txt to ./archive_sequential/run_1/arguments.txt
+2025-02-20 12:22:16 [DEBUG] Starting sequential_run
+2025-02-20 12:22:16 [INFO] Creating run folder: ./archive_sequential/run_1
+2025-02-20 12:22:16 [INFO] Copied base folder to ./archive_sequential/run_1
+2025-02-20 12:22:16 [ERROR] Error copying arguments file in ./archive_sequential/run_1: './archive_sequential/run_1/arguments.txt' and './archive_sequential/run_1/arguments.txt' are the same file
+2025-02-20 12:22:16 [INFO] Creating run folder: ./archive_sequential/run_2
+2025-02-20 12:22:16 [INFO] Copied base folder to ./archive_sequential/run_2
+2025-02-20 12:22:16 [ERROR] Error copying arguments file in ./archive_sequential/run_2: './archive_sequential/run_2/arguments.txt' and './archive_sequential/run_2/arguments.txt' are the same file
+2025-02-20 12:22:16 [INFO] Sequential run completed.
+2025-02-20 12:25:07 [DEBUG] Starting sequential_run
+2025-02-20 12:25:07 [INFO] Creating run folder: ./archive_sequential/run_1
+2025-02-20 12:25:07 [INFO] Copied base folder to ./archive_sequential/run_1
+2025-02-20 12:25:07 [ERROR] Error copying arguments file in ./archive_sequential/run_1: './archive_sequential/run_1/arguments.txt' and './archive_sequential/run_1/arguments.txt' are the same file
+2025-02-20 12:25:07 [INFO] Creating run folder: ./archive_sequential/run_2
+2025-02-20 12:25:07 [INFO] Copied base folder to ./archive_sequential/run_2
+2025-02-20 12:25:07 [ERROR] Error copying arguments file in ./archive_sequential/run_2: './archive_sequential/run_2/arguments.txt' and './archive_sequential/run_2/arguments.txt' are the same file
+2025-02-20 12:25:07 [INFO] Sequential run completed.
+2025-02-20 12:25:27 [DEBUG] Starting sequential_run
+2025-02-20 12:25:27 [INFO] Creating run folder: ./archive_sequential/run_1
+2025-02-20 12:25:27 [INFO] Copied base folder to ./archive_sequential/run_1
+2025-02-20 12:25:27 [ERROR] Error copying arguments file in ./archive_sequential/run_1: './archive_sequential/run_1/arguments.txt' and './archive_sequential/run_1/arguments.txt' are the same file
+2025-02-20 12:25:27 [INFO] Creating run folder: ./archive_sequential/run_2
+2025-02-20 12:25:27 [INFO] Copied base folder to ./archive_sequential/run_2
+2025-02-20 12:25:27 [ERROR] Error copying arguments file in ./archive_sequential/run_2: './archive_sequential/run_2/arguments.txt' and './archive_sequential/run_2/arguments.txt' are the same file
+2025-02-20 12:25:27 [INFO] Sequential run completed.
+2025-02-20 12:25:35 [DEBUG] Starting sequential_run
+2025-02-20 12:25:35 [INFO] Creating run folder: ./archive_sequential/run_1
+2025-02-20 12:25:35 [INFO] Copied base folder to ./archive_sequential/run_1
+2025-02-20 12:25:35 [ERROR] Error copying arguments file in ./archive_sequential/run_1: './archive_sequential/run_1/arguments.txt' and './archive_sequential/run_1/arguments.txt' are the same file
+2025-02-20 12:25:35 [INFO] Creating run folder: ./archive_sequential/run_2
+2025-02-20 12:25:35 [INFO] Copied base folder to ./archive_sequential/run_2
+2025-02-20 12:25:35 [ERROR] Error copying arguments file in ./archive_sequential/run_2: './archive_sequential/run_2/arguments.txt' and './archive_sequential/run_2/arguments.txt' are the same file
+2025-02-20 12:25:35 [INFO] Sequential run completed.
+2025-02-20 12:25:43 [DEBUG] Starting sequential_run
+2025-02-20 12:25:43 [INFO] Creating run folder: ./archive_sequential/run_1
+2025-02-20 12:25:43 [INFO] Copied base folder to ./archive_sequential/run_1
+2025-02-20 12:25:43 [ERROR] Error copying arguments file in ./archive_sequential/run_1: './archive_sequential/run_1/arguments.txt' and './archive_sequential/run_1/arguments.txt' are the same file
+2025-02-20 12:25:43 [INFO] Creating run folder: ./archive_sequential/run_2
+2025-02-20 12:25:43 [INFO] Copied base folder to ./archive_sequential/run_2
+2025-02-20 12:25:43 [ERROR] Error copying arguments file in ./archive_sequential/run_2: './archive_sequential/run_2/arguments.txt' and './archive_sequential/run_2/arguments.txt' are the same file
+2025-02-20 12:25:43 [INFO] Sequential run completed.
+2025-02-20 12:26:23 [DEBUG] Starting sequential_run
+2025-02-20 12:26:23 [INFO] Creating run folder: ./archive_sequential/run_1
+2025-02-20 12:26:23 [INFO] Copied base folder to ./archive_sequential/run_1
+2025-02-20 12:26:23 [ERROR] Error copying arguments file in ./archive_sequential/run_1: './archive_sequential/run_1/arguments.txt' and './archive_sequential/run_1/arguments.txt' are the same file
+2025-02-20 12:26:23 [INFO] Creating run folder: ./archive_sequential/run_2
+2025-02-20 12:26:23 [INFO] Copied base folder to ./archive_sequential/run_2
+2025-02-20 12:26:23 [ERROR] Error copying arguments file in ./archive_sequential/run_2: './archive_sequential/run_2/arguments.txt' and './archive_sequential/run_2/arguments.txt' are the same file
+2025-02-20 12:26:23 [INFO] Sequential run completed.
+2025-02-20 12:26:41 [DEBUG] Starting sequential_run
+2025-02-20 12:26:41 [INFO] Creating run folder: ./archive_sequential/run_1
+2025-02-20 12:26:41 [INFO] Copied base folder to ./archive_sequential/run_1
+2025-02-20 12:26:41 [ERROR] Error copying arguments file in ./archive_sequential/run_1: './archive_sequential/run_1/arguments.txt' and './archive_sequential/run_1/arguments.txt' are the same file
+2025-02-20 12:26:41 [INFO] Creating run folder: ./archive_sequential/run_2
+2025-02-20 12:26:42 [INFO] Copied base folder to ./archive_sequential/run_2
+2025-02-20 12:26:42 [ERROR] Error copying arguments file in ./archive_sequential/run_2: './archive_sequential/run_2/arguments.txt' and './archive_sequential/run_2/arguments.txt' are the same file
+2025-02-20 12:26:42 [INFO] Sequential run completed.
+2025-02-20 12:26:53 [DEBUG] Starting sequential_run
+2025-02-20 12:26:53 [INFO] Creating run folder: ./archive_sequential/run_1
+2025-02-20 12:26:53 [INFO] Copied base folder to ./archive_sequential/run_1
+2025-02-20 12:26:53 [ERROR] Error copying arguments file in ./archive_sequential/run_1: './archive_sequential/run_1/arguments.txt' and './archive_sequential/run_1/arguments.txt' are the same file
+2025-02-20 12:26:53 [INFO] Creating run folder: ./archive_sequential/run_2
+2025-02-20 12:26:53 [INFO] Copied base folder to ./archive_sequential/run_2
+2025-02-20 12:26:53 [ERROR] Error copying arguments file in ./archive_sequential/run_2: './archive_sequential/run_2/arguments.txt' and './archive_sequential/run_2/arguments.txt' are the same file
+2025-02-20 12:26:53 [INFO] Sequential run completed.

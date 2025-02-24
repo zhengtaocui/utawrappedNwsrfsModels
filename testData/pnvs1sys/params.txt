@@ -1,0 +1,780 @@
+#################################################################
+ ################################################################
+ TIMESERIES
+  TIMESTEP   6
+  ###### ######## #### ## ############
+  INPUT  SUMUP00  SQIN  6 MAR_POS_INFL
+  INPUT  CPNV_INN RQIN  6 MAR_NEG_INFL
+  INPUT  PNVS1    PELV  6 MAR_OBSPOOL
+  INPUT  OPNV_OUT RQOT  6 MAR_OBSRELS
+ #INPUT  CPNS_INP RQIN  6 MLT_POS_INFL #Div calc'd for MOULT infl
+  INPUT  SUMUPALL SQIN  6 UPSTREAM_Q
+  INPUT  PNVS1XMP MAP   6 OBSPREC      #Currently used by both
+  OUTPUT PNVR_DIV SQIN  6 MAR_WITHDR
+  OUTPUT PNVS1QT  SQIN  6 MAR_RELEASE
+  OUTPUT PNVR_PE  PELV  6 MAR_POOL
+  INPUT  ZERO     SQIN  6 ZERO_LOCAL
+ #INPUT  CPNS_INP RQIN  6 MLT_POS_INFL
+ #INPUT  CPNS_INN RQIN  6 MLT_NEG_INFL
+  INPUT  PINS1    PELV  6 MLT_OBSPOOL
+  INPUT  OPNS_OUT RQOT  6 MLT_OBSRELS
+  INPUT  STSS1    RQOT  6 MLT_OBSDIV
+  OUTPUT STSS1QT  SQIN  6 MLT_WITHDR
+  OUTPUT PINS1    RQIE  6 MLT_RELEASE
+  OUTPUT PNSR_PE  PELV  6 MLT_POOL
+  OUTPUT STORAGE  SQIN  6 TOTAL_STOR
+ ENDTIMESERIES
+ ################################################################
+ ################################################################
+ TOPOLOGY
+  ############ ############ ##### ############ ##### ############
+  RESERVOIR    MARION
+  RESERVOIR    MOULTRIE
+  NODE         TOTALSTORAGE
+  NODE         SUM_UPGAGES
+  NODE         ROOT         BELOW SUM_UPGAGES  BELOW TOTALSTORAGE \
+                            BELOW MARION       BELOW MOULTRIE
+ ENDTOPOLOGY
+ ################################################################
+ ################################################################
+ PARAMETERS
+  UNITS   ENGLISH
+  ############ ############
+  NODE         SUM_UPGAGES
+   TSINPUT  INFLOW   UPSTREAM_Q
+   ######## ######### ############
+   INITIALINFLOW 72423.879648
+   PREVIOUSDISCHARGE 71223.046227
+   PREVIOUSINFLOW 71223.046227
+   DISCHARGE 72423.879648
+   INITIALDIVERSION 0.000000
+   PREVIOUSDIVERSION 0.000000
+  ENDNODE
+  ############ ############
+  ############ ############
+  # This Node will provide a discharge value representing the sum
+  # of Marion and Moultrie reservoir storage.
+  NODE         TOTALSTORAGE
+   TSINPUT  INFLOW   ZERO_LOCAL
+   TSOUTPUT OUTFLOW  TOTAL_STOR
+   ######## ######### ############
+   INITIALINFLOW 0.000000
+   PREVIOUSDISCHARGE 1666421.231063
+   PREVIOUSINFLOW 0.000000
+   DISCHARGE 1668902.426104
+   INITIALDIVERSION -1668902.072960
+   PREVIOUSDIVERSION -1666419.465339
+  ENDNODE
+  ############ ############
+  ############ ############ ############
+  LOOKUP3      TOTALSTORAGE OUT_STORAGE
+   COLUMNVAR MARION.STARTINGPOOL
+   ROWVAR    MOULTRIE.STARTINGPOOL
+   TABLEVAR  AUGMENTATION
+   #Sum of the corresponding storage, simplified to full feet only.
+   VALUES
+            60      61      62      63      64      65      66  \
+             67      68      69      70      71      72      73 \
+              74      75      76      80
+    60   37006   79706  122406  168664  218480  268297  318113  \
+         373462  434366  495248  556152  625092  701699  778421 \
+          832208  936639 1022842 1324697
+    61   68297  110996  153696  199954  249770  299587  349403  \
+         404752  465657  526538  587443  656382  732989  809711 \
+          863499  967929 1054132 1355987
+    62   99587  142287  184986  231244  281061  330877  380693  \
+         436042  496947  557828  618733  687672  764279  841001 \
+          894789  999219 1085422 1387277
+    63  134343  177043  219743  266001  315817  365634  415450  \
+         470799  531703  592585  653489  722429  799036  875758 \
+          929545 1033976 1120179 1422034
+    64  172567  215266  257966  304224  354040  403857  453673  \
+         509022  569927  630808  691713  760652  837259  913981 \
+          967769 1072199 1158402 1460257
+    65  210790  253489  296189  342447  392264  442080  491896  \
+         547245  608150  669031  729936  798875  875482  952204 \
+         1005992 1110422 1196625 1498480
+    66  249013  291713  334412  380670  430487  480303  530119  \
+         585468  646373  707254  768159  837098  913705  990427 \
+         1044215 1148646 1234848 1536703
+    67  291001  333701  376400  422658  472475  522291  572107  \
+         627456  688361  749242  810147  879086  955693 1032415 \
+         1086203 1190634 1276837 1578691
+    68  336754  379454  422153  468411  518228  568044  617860  \
+         673209  734114  794995  855900  924839 1001446 1078168 \
+         1131956 1236387 1322590 1624444
+    69  382484  425184  467883  514141  563958  613774  663590  \
+         718939  779844  840725  901630  970569 1047176 1123898 \
+         1177686 1282117 1368320 1670174
+    70  428237  470937  513636  559894  609711  659527  709343  \
+         764692  825597  886478  947383 1016322 1092929 1169651 \
+         1223439 1327870 1414073 1715927
+    71  478214  520914  563613  609871  659688  709504  759320  \
+         814669  875574  936455  997360 1066299 1142906 1219628 \
+         1273416 1377847 1464050 1765904
+    72  532461  575161  617860  664118  713935  763751  813567  \
+         868916  929821  990702 1051607 1120546 1197153 1273875 \
+         1327663 1432094 1518297 1820151
+    73  586685  629385  672084  718343  768159  817975  867792  \
+         923141  984045 1044927 1105831 1174770 1251377 1328099 \
+         1381887 1486318 1572521 1874375
+    74  640932  683632  726332  772590  822406  872222  922039  \
+         977388 1038292 1099174 1160078 1229017 1305624 1382346 \
+         1436134 1540565 1626768 1928622
+    75  695018  737718  780418  826676  876492  926309  976125  \
+        1031474 1092378 1153260 1214164 1283104 1359711 1436433 \
+         1490220 1594651 1680854 1982709
+    76  748967  791667  834366  880624  930441  980257 1030073  \
+        1085422 1146327 1207208 1268113 1337052 1413659 1490381 \
+         1544169 1648600 1734803 2036657
+    80  937787  980487 1023186 1069444 1119261 1169077 1218893  \
+        1274242 1335147 1396028 1456933 1525872 1602479 1679201 \
+         1732989 1837420 1923622 2225477
+   ENDVALUES
+   INTERPOLATE ALL
+  ENDLOOKUP3
+  ############ ############ ############
+  ############ ###########
+  RESERVOIR    MARION
+   TSINPUT  INFLOW   MAR_POS_INFL
+   TSOUTPUT WITHDRAW MAR_WITHDR
+   TSOUTPUT RELEASE  MAR_RELEASE
+   TSOUTPUT POOL     MAR_POOL
+   TABLE   ELEV_STOR
+    60.0          0.0
+    60.5      21349.9
+    61.0      42699.7
+    61.5      64049.6
+    62.0      85399.5
+    62.5     106749.3
+    63.0     128099.2
+    63.5     153007.4
+    64.0     177915.5
+    64.5     202823.7
+    65.0     227731.9
+    65.5     252640.0
+    66.0     277548.2
+    66.5     302456.4
+    67.0     327364.6
+    67.5     357805.3
+    68.0     388246.1
+    68.5     418709.8
+    69.0     449150.6
+    69.5     479591.4
+    70.0     510032.1
+    70.5     540495.9
+    71.0     570936.6
+    71.5     609435.3
+    72.0     647658.4
+    72.5     686042.2
+    73.0     724403.1
+    73.5     762764.0
+    74.0     801124.9
+    74.5     816551.9
+    75.0     877869.6
+    75.5     920982.6
+    76.0     964095.5
+    76.5    1007185.5
+    76.8    1033057.9
+    80.0    1309040.0
+   ENDTABLE
+   #-----
+INITIALINFLOW  24507.839814
+INITIALWITHDRAW  21846.424409
+INITIALRELEASE  540.002119
+INITIALPOOL  75.779987
+   #-----
+PREVIOUSINFLOW  25703.294841
+PREVIOUSWITHDRAW  22619.246389
+PREVIOUSRELEASE  540.002119
+PREVIOUSPOOL  75.779987
+   #-----
+   MINPOOL             60.0
+   MINRELEASE           0.0
+  ENDRESERVOIR
+  ############ ############
+  ############ ############ ############
+  RAINEVAP     MARION       RAIN_AND_SUN
+   TSINPUT   OBSERVEDPRECIP    OBSPREC
+   EVAP
+    # I don't want to interpolate, so we define a value at the
+    # start and end of the month.
+    # These values were taken from another model, where they were
+    # used one per month without interpolation.
+    VALUES    #(IN/DAY), DIURNAL DISTRIBUTION
+     01/01    0.071710   0.1 0.3 0.4 0.2
+     01/31_23 0.071710
+     02/01    0.103500
+     02/21_23 0.103500
+     03/01    0.145452
+     03/31_23 0.145452
+     04/01    0.203100
+     04/31_23 0.203100
+     05/01    0.221516
+     05/31_23 0.221516
+     06/01    0.230100
+     06/31_23 0.230100
+     07/01    0.230226
+     07/31_23 0.230226
+     08/01    0.202645
+     08/31_23 0.202645
+     09/01    0.164400
+     09/31_23 0.164400
+     10/01    0.139065
+     10/31_23 0.139065
+     11/01    0.097800
+     11/31_23 0.097800
+     12/01    0.073452
+     12/31_23 0.073452
+    ENDVALUES
+   ENDEVAP
+  ENDRAINEVAP
+  ############ ############ ############
+  ############ ############ ############
+  SETWITHDRAW  MARION       NEG_INFLOW
+   TSINPUT   OBSERVEDWITHDRAW  MAR_NEG_INFL
+   VALUES
+    ELEV  60.0  80.0  ENDELEV
+    01/01  0.0   0.0
+   ENDVALUES
+  ENDSETWITHDRAW
+  ############ ############ ############
+  ############ ############ ############
+  LOOKUP3      MARION       DIV_TO_MOULT
+   COLUMNVAR MARION.STARTINGPOOL - MOULTRIE.STARTINGPOOL
+   ROWVAR    MARION.ENDINGINFLOW
+   TABLEVAR  WITHDRAWAL
+   VALUES
+                0     0.5     1.0     1.5      2.0
+        0     0.0  2011.88 2235.42 3458.96  4682.5
+      595     0.0  2314.63 2571.81 3828.99  4086.17
+     2235  1250.0  3149.10 3499.00 4848.90  5021.72
+     5000  3000.0  4556    6062.2  7568.44  8074.7
+    10000  6000.0  8633.2 10592.49 11551.74 12511.0
+    15000  9000.0 13257.7 15730.81 17203.89 19677.0
+    20000 12000.0 17712.6 19680.62 21648.69 23616.7
+    25000 15000.0 21516.1 23906.73 26297.41 28688.1
+    30000 16000.0 23000   27097.79 29807.57 32517.3
+    35000 17000.0 24000.0 29128.80 32041.68 34954.6
+    40000 18000.0 25000.0 30023.64 33026.00 36028.4
+    45000 23934.0 26925.8 29917.52 32909.27 35901.0
+    50000 23215.6 26117.6 29019.52 31921.48 34823.4
+    55000 22060.1 24817.6 27575.08 30332.59 33090.1
+    60000 20662.8 23245.6 25828.49 28411.34 30994.2
+   ENDVALUES
+   INTERPOLATE ALL
+   TOCOMP MOULTRIE     INSTANTANEOUS
+  ENDLOOKUP3
+  ############ ############ ############
+  ############ ############ ############
+  SETSUM       MARION       NEG_&_DIVERS
+   SETWITHDRAW  MARION       NEG_INFLOW
+   LOOKUP3      MARION       DIV_TO_MOULT
+  ENDSETSUM
+  ############ ############ ############
+  ############ ############ ############
+  SETRELEASE   MARION       MIN_FLOW1
+   VALUES
+    ELEV   60.0  80.0  ENDELEV
+    01/01 595.0 595.0
+   ENDVALUES
+  ENDSETRELEASE
+  ############ ############ ############
+  ############ ############ ############
+  SETELEVATION MARION       RELS_TOGUIDE
+ #  TSINPUT OBSERVEDPOOL MAR_GUIDE
+   VALUES
+    01-01 72.399937
+    01-04 72.149937
+    01-09 72.100068
+    01-15 72.200134
+    01-20 72.500002
+    01-24 73.000002
+    01-31 73.779858
+    02-01 73.839897
+    02-04 74.149937
+    02-08 74.339897
+    02-12 74.470147
+    03-01 74.799871
+    03-18 75.100068
+    03-21 75.149937
+    04-01 75.299871
+    04-09 75.399937
+    04-14 75.399937
+    04-20 75.450134
+    05-01 75.500002
+    05-25 75.600068
+    06-01 75.600068
+    07-01 75.600068
+    08-01 75.580055
+    09-01 75.450134
+    09-05 75.399937
+    09-15 75.359911
+    10-01 75.200134
+    10-06 75.149937
+    10-24 74.899937
+    11-01 74.750002
+    11-25 74.200134
+    12-01 74.100068
+    12-05 74.029858
+    12-15 73.700134
+    12-31 72.399937
+   ENDVALUES
+BLEND  0  1
+BLENDTS  0  1
+  ENDSETELEVATION
+  ############ ############ ############
+  ############ ############ ############
+  MAXDECREASE  MARION       NO_DECREASE
+   DECREASE 0
+  ENDMAXDECREASE
+  ############ ############ ############
+  ############ ############ ############
+  SETMAX       MARION       NOT_TOOSMALL
+   SETELEVATION MARION       RELS_TOGUIDE
+   MAXDECREASE  MARION       NO_DECREASE
+  ENDSETMAX
+  ############ ############ ############
+  ############ ############ ############
+  SETRELEASE   MARION       MIN_FLOW2
+   VALUES
+    ELEV   60.0  80.0  ENDELEV
+    01/01 595.0 595.0
+   ENDVALUES
+  ENDSETRELEASE
+  ############ ############ ############
+  ############ ############ ############
+  LOOKUP3      MARION       EXT_SPILL_A
+   # The following table works to determine the estimated spill
+   # beyond a maximum desired storage.
+   # How much space do we have before going above the desired
+   #  maximum?
+   # Desired maximum at Marion   = 76ft   = 964095.5 acft
+   # Desired maximum at Moultrie = 75.3ft = 662879.0 acft
+   # Total desired = 1626974.5 acft
+   # Elsewhere, we are fudging acft as if they were cfs.
+   # Therefore, when we use the fudged storage as a discharge
+   #  (cfs) we can be sure that 1626974.5 acft can also be fugded
+   #  as a discharge.
+   # The 1800000.0 value began as 1626974.5 but was modified
+   # during calibration.
+   COLUMNVAR TOTALSTORAGE.ENDINGDISCHARGE - 1800000.0
+   # Generation capacity (cfs) =
+   # (MarionG + MoultrieG + Rediversion) =
+   # (Wilson  + Jeffries  + St.Stephen ) =
+   # (660     + 4500      + 24000      ) = 28500 cfs
+   ROWVAR    MARION.PREVIOUSINFLOW + MARION.STARTINGINFLOW + \
+             MARION.ENDINGINFLOW
+   TABLEVAR  RELEASE
+   VALUES
+           -2000000 -1000000  -500000       0
+         0        0        0        0       0
+     88500        0        0        0       0
+    100000        0        0        0       0
+    128500        0        0        0   16500
+    185500        0        0        0   35000
+    228500        0    21500    40750   60000
+    278500    11500    31500    45750   60000
+    328500    21500    41500    50750   60000
+    898547    21500    50000    50000   50000
+   ENDVALUES
+   INTERPOLATE ALL
+  ENDLOOKUP3
+  ############ ############ ############
+  ############ ############ ############
+  LOOKUP3      MARION       EXT_SPILL_B
+   # The following table works to determine the estimated spill
+   #  beyond a maximum desired storage given last 3-day inflows
+   #  and 3-day generation capacity.  It puts volumes on one axis
+   #  and flows on the other.
+   # How much space do we have before going above the desired
+   #  maximum?
+   # Desired maximum at Marion   = 76ft   = 964095.5 acft
+   # Desired maximum at Moultrie = 75.3ft = 662879.0 acft
+   # Total desired = 1626974.5 acft
+   # Elsewhere, we are fudging acft as if they were cfs.
+   # Therefore, when we use the fudged storage as a discharge
+   #  (cfs) we can be sure that 1626974.5 acft can also be fugded
+   #  as a discharge.
+   # The 1800000.0 value began as 1626974.5 but was modified
+   # during calibration.
+   COLUMNVAR TOTALSTORAGE.ENDINGDISCHARGE - 1800000.0
+   # Generation capacity (cfs) =
+   # (MarionG + MoultrieG + Rediversion) =
+   # (Wilson  + Jeffries  + St.Stephen ) =
+   # (660     + 4500      + 24000      ) = 28500 cfs
+   TSINDEX ROWS UPSTREAM_Q
+   ROWVAR    INPUT_TS CFS
+   TABLEVAR  RELEASE
+   VALUES
+           -2000000 -1000000  -500000       0
+         0        0        0        0       0
+     88500        0        0        0       0
+    100000        0        0        0       0
+    128500        0        0        0   16500
+    185500        0        0        0   35000
+    228500        0    21500    40750   60000
+    278500    11500    31500    45750   60000
+    328500    21500    41500    50750   60000
+    898547    21500    50000    50000   50000
+   ENDVALUES
+   INTERPOLATE ALL
+  ENDLOOKUP3
+  ############ ############ ############
+  ############ ############ ############
+  SETMAX       MARION       EXT_SPILL
+   SETRELEASE   MARION       MIN_FLOW2
+   LOOKUP3      MARION       EXT_SPILL_A
+   LOOKUP3      MARION       EXT_SPILL_B
+  ENDSETMAX
+  ############ ############ ############
+  ############ ############ ############
+  SETMIN       MARION       EXT_GUIDE
+   SETMAX       MARION       NOT_TOOSMALL
+    #SETELEVATION MARION       RELS_TOGUIDE
+    #MAXDECREASE  MARION       NO_DECREASE
+   SETMAX       MARION       EXT_SPILL
+    #SETRELEASE   MARION       MIN_FLOW2
+    #LOOKUP3      MARION       EXT_SPILL_A
+    #LOOKUP3      MARION       EXT_SPILL_B
+  ENDSETMIN
+  ############ ############ ############
+  ############ ############ ############
+  ADJUST       MARION       ADJUST_PE
+   TSINPUT OBSERVEDRELEASE MAR_OBSRELS
+   TSINPUT OBSERVEDPOOL    MAR_OBSPOOL
+   BLENDTS  60
+   ADJSIM ON
+  ENDADJUST
+  ############ ############ ############
+  ############ ############
+  RESERVOIR    MOULTRIE
+   TSINPUT  INFLOW   ZERO_LOCAL
+   TSOUTPUT WITHDRAW MLT_WITHDR
+   TSOUTPUT RELEASE  MLT_RELEASE
+   TSOUTPUT POOL     MLT_POOL
+   TABLE   ELEV_STOR
+    60.0         0.0
+    60.5     15656.6
+    61.0     31290.2
+    61.5     46946.7
+    62.0     62603.3
+    62.5     78236.9
+    63.0     93893.5
+    63.5    112993.6
+    64.0    132116.6
+    64.5    151216.7
+    65.0    170339.8
+    65.5    189439.9
+    66.0    208562.9
+    66.5    227663.0
+    67.0    246786.0
+    67.5    269651.1
+    68.0    292516.1
+    68.5    315404.0
+    69.0    338269.1
+    69.5    361134.1
+    70.0    383999.1
+    70.5    406887.1
+    71.0    429752.1
+    71.5    456864.1
+    72.0    483976.1
+    72.5    511111.1
+    73.0    538223.1
+    73.5    565335.2
+    74.0    592447.2
+    74.5    619582.2
+    75.0    646694.2
+    75.5    673668.5
+    76.0    700642.8
+    76.5    727617.1
+    76.8    743801.7
+    80.0    916437.0
+   ENDTABLE
+   #-----
+INITIALINFLOW  21846.424409
+INITIALWITHDRAW  9426.803687
+INITIALRELEASE  4610.686160
+INITIALPOOL  75.139993
+   #-----
+PREVIOUSINFLOW  22619.246389
+PREVIOUSWITHDRAW  9784.807713
+PREVIOUSRELEASE  4610.686160
+PREVIOUSPOOL  75.129987
+   #-----
+   MINPOOL             60.0
+   MINRELEASE           0.0
+  ENDRESERVOIR
+  ############ ############
+  ############ ############ ############
+  RAINEVAP     MOULTRIE     RAIN_AND_SUN
+   TSINPUT   OBSERVEDPRECIP    OBSPREC
+   EVAP
+    # I don't want to interpolate, so we define a value at the
+    # start and end of the month.
+    VALUES    #(IN/DAY), DIURNAL DISTRIBUTION
+     01/01    0.071710   0.1 0.3 0.4 0.2
+     01/31_23 0.071710
+     02/01    0.103500
+     02/21_23 0.103500
+     03/01    0.145452
+     03/31_23 0.145452
+     04/01    0.203100
+     04/31_23 0.203100
+     05/01    0.221516
+     05/31_23 0.221516
+     06/01    0.230100
+     06/31_23 0.230100
+     07/01    0.230226
+     07/31_23 0.230226
+     08/01    0.202645
+     08/31_23 0.202645
+     09/01    0.164400
+     09/31_23 0.164400
+     10/01    0.139065
+     10/31_23 0.139065
+     11/01    0.097800
+     11/31_23 0.097800
+     12/01    0.073452
+     12/31_23 0.073452
+    ENDVALUES
+   ENDEVAP
+  ENDRAINEVAP
+  ############ ############ ############
+  ############ ############ ############
+  LOOKUP3      MOULTRIE     REDIVERSIONA
+   COLUMNVAR MOULTRIE.STARTINGPOOL
+   ROWVAR    DATE
+   TABLEVAR  WITHDRAWAL
+   VALUES
+         72.1  73.2  74.1  74.8 75.45  75.6  76.0  77.0 #GUIDE_PE
+    01-01   0 20000 20000 22000 24500 24800 25000 28000 #72.40
+    01-04   0 20000 20000 22000 22750 24500 25000 28000 #72.15
+    01-09   0 20000 20000 22000 22750 24500 25000 28000 #72.10
+    01-15   0 15000 20000 22000 22750 24500 25000 28000 #72.20
+    01-20   0 15000 20000 22000 22750 24500 25000 28000 #72.50
+    01-24   0 10000 20000 22000 22750 24500 25000 28000 #73.00
+    01-31   0     0 20000 22000 22750 24500 25000 28000 #73.78
+    02-01   0     0 20000 22000 23500 25000 25000 28000 #73.84
+    02-04   0     0     0 10000 24000 25000 25000 28000 #74.15
+    02-08   0     0     0 15000 23000 25000 25000 28000 #74.34
+    02-12   0     0     0 15000 23000 25000 25000 28000 #74.47
+    03-01   0     0     0 15000 23000 25000 25000 28000 #74.80
+    03-18   0     0     0  5000 15000 23000 28000 28000 #75.10
+    03-21   0     0     0  5000 15000 23000 28000 28000 #75.15
+    04-01   0     0     0     0 16000 23000 26000 28000 #75.30
+    04-09   0     0     0     0 16000 23000 26000 28000 #75.40
+    04-14   0     0     0     0 16000 23000 26000 28000 #75.40
+    04-20   0     0     0     0 16000 19000 26000 28000 #75.45
+    05-01   0     0     0     0  8000 15000 25000 28000 #75.50
+    05-25   0     0     0     0  8000 15000 25000 28000 #75.60
+    06-01   0     0     0     0  8000 11000 25000 28000 #75.60
+    07-01   0     0     0     0  8000 11000 25000 28000 #75.60
+    08-01   0     0     0     0 10500 14000 25000 28000 #75.58
+    09-01   0     0     0     0 10500 13000 25000 28000 #75.45
+    09-05   0     0     0     0 10500 13000 25000 28000 #75.40
+    09-15   0     0     0     0 10500 13000 25000 28000 #75.36
+    10-01   0     0     0     0 10500 13000 25000 28000 #75.20
+    10-06   0     0     0     0 10500 13000 25000 28000 #75.15
+    10-24   0     0     0 10000 19000 20000 25000 28000 #74.90
+    11-01   0     0     0 10000 20000 24000 25000 28000 #74.75
+    11-25   0     0     0 10000 20000 24000 25000 28000 #74.20
+    12-01   0     0 14000 18500 22000 24000 25000 28000 #74.10
+    12-05   0     0 14000 18500 22000 24000 25000 28000 #74.03
+    12-15   0     0 20000 21500 22700 24000 25000 28000 #73.70
+    12-31   0 20000 20000 21500 22700 23000 25000 28000 #72.40
+   ENDVALUES
+   INTERPOLATE ALL
+  ENDLOOKUP3
+  ############ ############ ############
+  ############ ############ ############
+  LOOKUP3      MOULTRIE     REDIVERSIONB
+   COLUMNVAR MOULTRIE.ENDINGINFLOW
+   ROWVAR    MARION.STARTINGPOOL - MOULTRIE.STARTINGPOOL
+   TABLEVAR  WITHDRAWAL
+   VALUES
+                0   4500 10000 22500 30000 100000
+     -1.0   12000  12030 16000 28500 28500  28500
+     -0.1    2000   2030 16000 24500 26500  28500
+     -0.01      0     30  4000 20000 24500  28500
+     0.1        0     30  2000 15000 23500  24500
+     0.5        0     30  1000 12000 21000  24000
+     1.0        0     30   500  5000 18000  23500
+     2.0        0     30    60    90 10000  23500
+   ENDVALUES
+   INTERPOLATE ALL
+  ENDLOOKUP3
+  ############ ############ ############
+  ############ ############ ############
+  LOOKUP3      MOULTRIE     CONSTRAINT
+   COLUMNVAR MOULTRIE.STARTINGPOOL
+   ROWVAR DATE
+   TABLEVAR WITHDRAWAL
+   VALUES
+              60.0  70.0  72.0  72.5  73.0  74.0
+    01/01        0     0     0     0 30000 30000
+    02/01        0     0     0     0     0 30000
+    04/01        0     0     0     0     0 30000
+    08/31_23     0     0     0     0 30000 30000
+    09/01      100   100   100   100 30000 30000
+    10/01       50    50    50    50 30000 30000
+    11/01      100   100   100   100 30000 30000
+    12/01        0     0     0 30000 30000 30000
+   ENDVALUES
+   INTERPOLATE COLUMNS
+  ENDLOOKUP3
+  ############ ############ ############
+  ############ ############ ############
+  SETMAX       MOULTRIE     REDIVERSION
+   LOOKUP3      MOULTRIE     REDIVERSIONA
+   LOOKUP3      MOULTRIE     REDIVERSIONB
+  ENDSETMAX
+  ############ ############ ############
+  ############ ############ ############
+  SETMIN       MOULTRIE     CONSTR_REDIV
+   LOOKUP3      MOULTRIE     CONSTRAINT
+   SETMAX       MOULTRIE     REDIVERSION
+    #LOOKUP3      MOULTRIE     REDIVERSIONA
+    #LOOKUP3      MOULTRIE     REDIVERSIONB
+  ENDSETMIN
+  ############ ############ ############
+  ############ ############ ############
+#  SETWITHDRAW  MOULTRIE     NEG_INFLOW
+#   TSINPUT   OBSERVEDWITHDRAW  MLT_NEG_INFL
+#   VALUES
+#    ELEV  60.0  80.0  ENDELEV
+#    01/01  0.0   0.0
+#   ENDVALUES
+#  ENDSETWITHDRAW
+  ############ ############ ############
+  ############ ############ ############
+  SETSUM       MOULTRIE     NEG_&_DIVERS
+#   SETWITHDRAW  MOULTRIE     NEG_INFLOW
+   SETMIN       MOULTRIE     CONSTR_REDIV
+    #LOOKUP3      MOULTRIE     CONSTRAINT
+    #SETMAX       MOULTRIE     REDIVERSION
+     #LOOKUP3      MOULTRIE     REDIVERSIONA
+     #LOOKUP3      MOULTRIE     REDIVERSIONB
+  ENDSETSUM
+  ############ ############ ############
+  ############ ############ ############
+  LOOKUP3      MOULTRIE     REL_BASE
+   COLUMNVAR MOULTRIE.STARTINGPOOL
+   ROWVAR DATE
+   TABLEVAR RELEASE
+   VALUES
+            68.0  72.  73.  74.
+    01/01    0. 2520. 2520. 2520.
+    02/01    0. 2470. 2470  2470.
+    03/01    0. 2850. 2850. 2850.
+    04/01    0. 2750. 2750. 2750.
+    05/01    0. 2000. 2740. 2740.
+    06/01    0. 1000  2840. 3100.
+    07/01    0. 1000  2840. 3100.
+    08/01    0. 1000  2750. 2750.
+    09/01    0. 1000  2760. 2760.
+    10/01    0. 2470. 2470. 2470.
+    11/01    0. 2640. 2640. 2640.
+    12/01    0. 2620. 2620. 2620.
+   ENDVALUES
+  ENDLOOKUP3
+  ############ ############ ############
+  ############ ############ ############
+  LOOKUP3      MOULTRIE     REL_INFL&PE
+   COLUMNVAR MOULTRIE.ENDINGINFLOW - MOULTRIE.STARTINGINFLOW
+   ROWVAR    MARION.ENDINGPOOL - MOULTRIE.STARTINGPOOL
+   TABLEVAR  RELEASE
+   VALUES
+         -3000  2500  5000
+    -1    2600  5750  7000
+     0    2600  5750  7000
+     0.1  1600  4750  6000
+     0.2   600  3750  5000
+     1.0   300  3250  4500
+     2.0   100  2750  4000
+   ENDVALUES
+   INTERPOLATE ALL
+   WEEKLYVARIATION  \
+    0.8 0.8 0.8 0.8 \
+    1.2 1.3 1.3 1.3 \
+    1.3 1.3 1.3 1.3 \
+    1.3 1.3 1.3 1.3 \
+    1.3 1.3 1.3 1.3 \
+    1.3 1.3 1.3 1.2 \
+    0.8 0.8 0.8 0.8
+  ENDLOOKUP3
+  ############ ############ ############
+  ############ ############ ############
+  SETSUM       MOULTRIE     REL_HYDROPWR
+   LOOKUP3      MOULTRIE     REL_BASE
+   LOOKUP3      MOULTRIE     REL_INFL&PE
+  ENDSETSUM
+  ############ ############ ############
+  ############ ############   ############
+  ADJUST       MOULTRIE        ADJUST_PE
+   TSINPUT  OBSERVEDRELEASE    MLT_OBSRELS
+   TSINPUT  OBSERVEDPOOL       MLT_OBSPOOL
+   BLENDTS  60
+   ADJSIM ON
+  ENDADJUST
+  ############ ############ ############
+  ############ ############
+  NODE         ROOT
+   ######## ######### ############
+   INITIALINFLOW 1746477.027934
+   PREVIOUSDISCHARGE 1742795.140728
+   PREVIOUSINFLOW 1742795.140728
+   DISCHARGE 1746477.027934
+   INITIALDIVERSION 0.000000
+   PREVIOUSDIVERSION 0.000000
+  ENDNODE
+  ############ ############
+ ENDPARAMETERS
+ ################################################################
+ ################################################################
+ RULES
+  [TRUE]
+    ::LOOKUP3      TOTALSTORAGE OUT_STORAGE
+  [TRUE]
+      ############ ############ ############
+    ::RAINEVAP     MARION       RAIN_AND_SUN
+#    ::SETSUM       MARION       NEG_&_DIVERS
+      #SETWITHDRAW  MARION       NEG_INFLOW
+    ::LOOKUP3      MARION       DIV_TO_MOULT
+    ::SETRELEASE   MARION       MIN_FLOW1
+  [((MARION.PREVIOUSINFLOW + MARION.STARTINGINFLOW + \
+     MARION.ENDINGINFLOW > 150000) || \
+    SUM_UPGAGES.ENDINGINFLOW > 120000) || \
+    MARION.STARTINGRELEASE > 600]
+      ############ ############ ############
+    ::SETMIN       MARION       EXT_GUIDE
+      #SETMAX       MARION       NOT_TOOSMALL
+       #SETELEVATION MARION       RELS_TOGUIDE
+       #MAXDECREASE  MARION       NO_DECREASE
+      #SETMAX       MARION       EXT_SPILL
+       #SETRELEASE   MARION       MIN_FLOW2
+       #LOOKUP3      MARION       EXT_SPILL_A
+       #LOOKUP3      MARION       EXT_SPILL_B
+  [TRUE]
+      ############ ############ ############
+    ::ADJUST       MARION       ADJUST_PE
+  [TRUE]
+      ############ ############ ############
+    ::RAINEVAP     MOULTRIE     RAIN_AND_SUN
+#    ::SETSUM       MOULTRIE     NEG_&_DIVERS
+      #SETWITHDRAW  MOULTRIE     NEG_INFLOW
+     ::SETMIN       MOULTRIE     CONSTR_REDIV
+       #LOOKUP3      MOULTRIE     CONSTRAINT
+       #SETMAX       MOULTRIE     REDIVERSION
+        #LOOKUP3      MOULTRIE     REDIVERSIONA
+        #LOOKUP3      MOULTRIE     REDIVERSIONB
+    ::SETSUM       MOULTRIE     REL_HYDROPWR
+      #LOOKUP3      MOULTRIE     REL_BASE
+      #LOOKUP3      MOULTRIE     REL_INFL&PE
+  [TRUE]
+      ############ ############ ############
+    ::ADJUST       MOULTRIE     ADJUST_PE
+ ENDRULES
+ ################################################################
+#################################################################
+ENDRES-J

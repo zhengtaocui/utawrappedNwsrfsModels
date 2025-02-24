@@ -1,0 +1,3978 @@
+ TIMESERIES                                                   
+  TIMESTEP   6
+  ###### ######## #### ## ############
+  #
+  #----------------------------------- Proctor time series
+  #
+  INPUT  PCTT2   PELV  6 PCT_POOL     #OBSERVED POOL ELEVATION
+  INPUT  PCTT2    RQOT  6 PCT_RELEASE  #OBSERVED RELEASES
+  INPUT  PCTT2INF RQIN  6 PCT_INFLOW   #COMPUTED POSITIVE INFLOWS
+  INPUT  HMLT2LCL SQIN  6 HMLT2_LOCAL  #Local HMLT2 flow
+  INPUT  GAST2LCL SQIN  6 GAST2_LOCAL  #Local GAST2 flow
+  INPUT  PCTT2    MAP   6  PCT_RAIN
+  INPUT  PCTT2    MAPE 24  PCT_EVAP
+  INPUT  BLNT2    MAP   6  BLN_RAIN
+  INPUT  BLNT2    MAPE 24  BLN_EVAP
+  INPUT  STIT2    MAP   6  STI_RAIN
+  INPUT  STIT2    MAPE 24  STI_EVAP
+  INPUT  GGLT2    MAP   6  GGL_RAIN
+  INPUT  GGLT2    MAPE 24  GGL_EVAP
+  INPUT  GNGT2    MAP   6  GNG_RAIN
+  INPUT  GNGT2    MAPE 24  GNG_EVAP
+  OUTPUT PCTSIMRL SQIN  6 PCT_SIMREL   #SIMULATED RELEASES
+  OUTPUT PCTSIMEL PELE  6 PCT_SIMPOOL  #SIMULATED POOL ELEVATION
+  OUTPUT PCT_PF   SQIN  6 PCT_PERCENTF #Percent full for PCT
+  OUTPUT PCT_STOR SRSO  6 PCT_FSTORAGE #Simulated reservoir storage for PCT
+  OUTPUT PCT_INDX SQIN  6 PCT_INDEX    #Index value for PCT%/SYS%
+  #
+  #----------------------------------- Belton time series
+  #
+  INPUT  BLNT2   PELV  6 BLN_POOL     #OBSERVED POOL ELEVATION
+  INPUT  BLNT2    RQOT  6 BLN_RELEASE  #OBSERVED RELEASES
+  INPUT  BLNT2INF RQIN  6 BLN_CPINFL   #COMPUTED POSITIVE INFLOWS
+  INPUT  BLNT2LCL SQIN  6 BLN_LOCAL    #COMPUTED LOCAL INFLOWS
+  INPUT  PICT2    QINE  6 PICT2_TOTAL  #OBSERVED TOTAL FLOWS AT PIC
+  OUTPUT BLNT2INF SQIN  6 BLN_TOTIN    #SIMULATED TOTAL INFLOW
+  OUTPUT BLNSIMRL SQIN  6 BLN_SIMREL   #SIMULATED RELEASES
+  OUTPUT BLNSIMEL PELE  6 BLN_SIMPOOL  #SIMULATED POOL ELEVATION
+  OUTPUT BLN_PF   SQIN  6 BLN_PERCENTF #Percent full for BLN
+  OUTPUT BLN_STOR SRSO  6 BLN_FSTORAGE #Simulated reservoir storage for BLN
+  OUTPUT BLN_INDX SQIN  6 BLN_INDEX    #Index value for BLN%/SYS%
+  OUTPUT BLN_IDX2 SQIN  6 BLN_INDEX_2  #Index value for BLN%/LRI%
+  OUTPUT BLN_IDX3 SQIN  6 BLN_INDEX_3  #Index value for BLN%/CMN%
+#   OUTPUT BLN_NORM SQIN  6 BLN_NORMAL_T #Displays the result of the "NORMAL" ta
+#   OUTPUT BLN_LRIC SQIN  6 BLN_LRI_CA_T #Displays the result of the "LRI_CAPACI
+#   OUTPUT BLN_CMNC SQIN  6 BLN_CMN_CA_T #Displays the result of the "CMN_CAPACI
+#   OUTPUT BLN_TOTC SQIN  6 BLN_TOT_CA_T #Displays the result of the "TOT_CAPACI
+  #
+  #----------------------------------- Stillhouse time series
+  #
+  INPUT  STIT2   PELV  6 STI_POOL     #OBSERVED POOL ELEVATION
+  INPUT  STIT2    RQOT  6 STI_RELEASE  #OBSERVED RELEASES
+  INPUT  STIT2INF RQIN  6 STI_INFLOW   #COMPUTED POSITIVE INFLOWS
+  INPUT  LRIT2LCL SQIN  6 LRIT2_LOCAL  #Local LRIT2 flow
+  OUTPUT STISIMRL SQIN  6 STI_SIMREL   #SIMULATED RELEASES
+  OUTPUT STISIMEL PELE  6 STI_SIMPOOL  #SIMULATED POOL ELEVATION
+  OUTPUT STI_PF   SQIN  6 STI_PERCENTF #Percent full for STI
+  OUTPUT STI_STOR SRSO  6 STI_FSTORAGE #Simulated reservoir storage for STI
+  OUTPUT STI_INDX SQIN  6 STI_INDEX    #Index value for STI%/SYS%
+  OUTPUT STI_IDX2 SQIN  6 STI_INDEX_2  #Index value for STI%/LRI%
+  OUTPUT STI_IDX3 SQIN  6 STI_INDEX_3  #Index value for STI%/CMN%.
+#   OUTPUT STI_NORM SQIN  6 STI_NORMAL_T #Displays the result of the "NORMAL" ta
+#   OUTPUT STI_LRIC SQIN  6 STI_LRI_CA_T #Displays the result of the "LRI_CAPACI
+#   OUTPUT STI_CMNC SQIN  6 STI_CMN_CA_T #Displays the result of the "CMN_CAPACI
+#   OUTPUT STI_TOTC SQIN  6 STI_TOT_CA_T #Displays the result of the "TOT_CAPACI
+  #
+  #----------------------------------- Georgetown time series
+  #
+  INPUT  GGLT2   PELV  6 GGL_POOL     #OBSERVED POOL ELEVATION
+  INPUT  GGLT2    RQOT  6 GGL_RELEASE  #OBSERVED RELEASES
+  INPUT  GGLT2INF RQIN  6 GGL_INFLOW   #COMPUTED POSITIVE INFLOWS
+  INPUT  GGL_W    SQIN  6 GGL_DIVERSN  #DIVERSION
+  OUTPUT GGLSIMRL SQIN  6 GGL_SIMREL   #SIMULATED RELEASES
+  OUTPUT GGLSIMEL PELE  6 GGL_SIMPOOL  #SIMULATED POOL ELEVATION
+  OUTPUT GGL_PF   SQIN  6 GGL_PERCENTF #Percent full for GGL
+  OUTPUT GGL_STOR SRSO  6 GGL_FSTORAGE #Simulated reservoir storage for GGL
+  OUTPUT GGL_INDX SQIN  6 GGL_INDEX    #Index value for GGL%/SYS%
+  #
+  #----------------------------------- Granger time series
+  #
+  INPUT  GNGT2   PELV  6 GNG_POOL     #OBSERVED POOL ELEVATION
+  INPUT  GNGT2    RQOT  6 GNG_RELEASE  #OBSERVED RELEASES
+  INPUT  GNGT2INF RQIN  6 GNG_CPINFL   #COMPUTED POSITIVE INFLOWS
+  INPUT  GNGT2LCL SQIN  6 GNG_LOCAL    #COMPUTED LOCAL INFLOWS
+  INPUT  GNG_W    SQIN  6 GNG_DIVERSN  #DIVERSION
+  INPUT  RSAT2LCL SQIN  6 RSAT2_LOCAL  #Local RSAT2 flow
+  INPUT  CMNT2LCL SQIN  6 CMNT2_LOCAL  #Local CMNT2 flow
+  INPUT  GETT2    QINE  6 GETT2_TOTAL  #OBSERVED TOTAL FLOWS AT GET
+  OUTPUT GNGT2INF SQIN  6 GNG_TOTIN    #SIMULATED TOTAL INFLOW
+  OUTPUT GNGSIMRL SQIN  6 GNG_SIMREL   #SIMULATED RELEASES
+  OUTPUT GNGSIMEL PELE  6 GNG_SIMPOOL  #SIMULATED POOL ELEVATION
+  OUTPUT GNG_PF   SQIN  6 GNG_PERCENTF #Percent full for GNG
+#  OUTPUT GNG_W    SDQI  6 GNG_SIMWITH  #SIMULATED WITHDRAWALS (NEGS, EVAP, DIV)
+  OUTPUT GNG_STOR RSTO  6 GNG_STOR
+  OUTPUT GNG_STOR SRSO  6 GNG_FSTORAGE #Simulated reservoir storage for GNG
+  OUTPUT GNG_INDX SQIN  6 GNG_INDEX    #Index value for GNG%/SYS%
+  OUTPUT GNG_IDX3 SQIN  6 GNG_INDEX_3  #Index value for GNG%/CMN%
+  #
+  #----------------------------------- Misc. time series
+  #
+  OUTPUT LRI_CAPM SQIN  6 LRI_CAPACMOD #Modified capacity at LRIT2
+  INPUT  ZEROS    SQIN  6 ZEROS        #Blank time series
+  OUTPUT SYS_PF   SQIN  6 SYS_PERCENTF #Total system percent full
+  OUTPUT SHUTOFF  SQIN  6 SHUT_OFF
+  INPUT  TOTALLOC SQIN  6 TOTAL_LOCAL
+  INPUT  CLR_TLOC SQIN  6 CMNLRIRMA
+ENDTIMESERIES
+ ################################################################}
+ ################################################################
+ TOPOLOGY                                                       #{
+  ############ ############ ##### ############ ##### ############
+  NODE         SHUT_OFF
+  RESERVOIR    PCT
+  REACH        PCT_TO_HML   BELOW PCT
+    # PCT_TO_HML has no TSINPUT.
+    # All inflows will be automatically connected to releases from
+    #  PCT.
+    # In the segment punch, an HSLT2 segment exists downstream of
+    #  PCT.  It has STAGE-Q and ADJUST-Q operations.  Nothing that
+    #  we need to include herein.  The HSLT2 goes into HMLT2.
+  REACH        HML_TO_GAS   BELOW PCT_TO_HML
+    # HML_TO_GAS has TSINPUT INFLOWS HMLT2_LOCAL.
+    # Also inflows will be automatically connected to releases
+    #  from PCT_TO_HML.
+  REACH        GAS_TO_BLN   BELOW HML_TO_GAS
+    # GAS_TO_BLN has TSINPUT as local runoff from GAST2.  Outflows from HML_TO_G
+  REACH        PIC_TO_BLN
+    # PIC_TO_BLN has TSINPUT INFLOWS PICT2 QINE.  Nothing is upstream.
+  NODE         BLN_INFLOW   BELOW PIC_TO_BLN   BELOW GAS_TO_BLN
+  # Isolate reservoir from rest of topology to force with observed inflow 
+  #RESERVOIR    BLN          BELOW BLN_INFLOW
+  RESERVOIR    BLN
+  NODE         PCT_FSTORAGE
+  NODE         PCT_PERCENTF
+  NODE         BLN_FSTORAGE
+  NODE         BLN_PERCENTF
+  RESERVOIR    STI
+  NODE         STI_FSTORAGE
+  NODE         STI_PERCENTF
+  NODE         LRIT2_LOC
+    # We changed this from LRIT2 to LRIT2_LOC because we don't wish to suggest t
+  NODE         LRIT2_CAPAC
+  RESERVOIR    GGL
+    # In the segment punch, a GERT2 segment exists downstream of
+    #  GGL.  It has STAGE-Q and ADJUST-Q operations.  Nothing that
+    #  we need to include herein; no routing, no additional flow.
+    # Flows from GERT2 go into GEOT2.
+    # In the segment punch, the GEOT2 segment exists downstream of
+    #  GERT2, where it receives flow from GERT2 and GETT2.  These flows
+    #  are not routed in any fashion.  The segment also has
+    #  STAGE-Q and ADJUST-Q operations.  We will need to add GETT2
+    #  somewhere here.
+    # Flows from GEOT2 go into the GNGT2 where they are routed.
+    # All of this action, including the routing, we'll do in a
+    #  reach we'll call GGL_TO_GNG
+  REACH        GGL_TO_GNG   BELOW GGL
+  NODE         GNG_INFLOW   BELOW GGL_TO_GNG
+  # Isolate reservoir from rest of topology to force with observed inflow 
+  #RESERVOIR    GNG          BELOW GNG_INFLOW
+  RESERVOIR    GNG
+  NODE         GGL_FSTORAGE
+  NODE         GGL_PERCENTF
+  NODE         GNG_FSTORAGE
+  NODE         GNG_PERCENTF
+  NODE         SYS_PERCENTF
+  NODE         PCT_INDEX
+  NODE         BLN_INDEX
+  NODE         BLN_INDEX_2
+  NODE         BLN_INDEX_3
+  NODE         STI_INDEX
+  NODE         STI_INDEX_2
+  NODE         STI_INDEX_3
+  NODE         GGL_INDEX
+# NODE         GGL_DELAY
+  NODE         GNG_INDEX
+  NODE         GNG_INDEX_3
+  NODE         ROOT         BELOW SHUT_OFF     \
+                            BELOW BLN_INFLOW   \ 
+                            BELOW BLN          \
+                            BELOW PCT_FSTORAGE \
+                            BELOW PCT_PERCENTF \
+                            BELOW BLN_FSTORAGE \
+                            BELOW BLN_PERCENTF \
+                            BELOW STI          \
+                            BELOW STI_FSTORAGE \
+                            BELOW STI_PERCENTF \
+                            BELOW LRIT2_LOC    \
+                            BELOW LRIT2_CAPAC  \
+                            BELOW GNG_INFLOW   \ 
+                            BELOW GNG          \
+                            BELOW GGL_FSTORAGE \
+                            BELOW GGL_PERCENTF \
+                            BELOW GNG_FSTORAGE \
+                            BELOW GNG_PERCENTF \
+                            BELOW SYS_PERCENTF \
+                            BELOW PCT_INDEX    \
+                            BELOW BLN_INDEX    \
+                            BELOW BLN_INDEX_2  \
+                            BELOW BLN_INDEX_3  \
+                            BELOW STI_INDEX    \
+                            BELOW STI_INDEX_2  \
+                            BELOW STI_INDEX_3  \
+                            BELOW GGL_INDEX    \
+                            BELOW GNG_INDEX    \
+                            BELOW GNG_INDEX_3
+ ENDTOPOLOGY
+ ################################################################}
+ ################################################################{
+ PARAMETERS
+  UNITS   ENGLISH
+  ### Begin NODE SHUT_OFF ###{
+  ############ ############{
+  # The SHUT_OFF node provides a means of turning off an existing
+  #     recovery release based on a sum of un-regulated local
+  #     flows.
+  # The trigger is set up to activate when the local flows exceed
+  #     50000 cfs and will de-activate after the local flows drop
+  #     below 20000 cfs.  There may be a delay in de-activation.
+  NODE         SHUT_OFF
+   ######## ######## ############
+   TSINPUT  INFLOW   ZEROS
+   TSOUTPUT OUTFLOW  SHUT_OFF
+   PREVIOUSDISCHARGE 0.000000
+   DISCHARGE 0.000000
+   INITIALINFLOW 0.000000
+   PREVIOUSINFLOW 0.000000
+   INITIALDIVERSION -0.000000
+   PREVIOUSDIVERSION -0.000000
+  ENDNODE
+  ############ ############}
+  ############ ############ ############{
+  LOOKUP3      SHUT_OFF     TRACKTREND
+   COLUMNVAR SHUT_OFF.STARTINGDISCHARGE
+   TSINDEX ROWS    TOTAL_LOCAL
+   ROWVAR    INPUT_TS CFS
+   TABLEVAR AUGMENTATION
+   VALUES
+              0  10  905   920   1000
+    00000     0   0    0   910    990
+    20000     0   0    0   920.1  990
+    50000  1000   0    0  1000   1000
+   ENDVALUES
+   INTERPOLATE COLUMNS
+  ENDLOOKUP3
+  # NOTE: PE is also used to determine when to allow a "Back On".
+  ############ ############ ############}
+  ### End NODE SHUT_OFF ###}
+  ### Begin RESERVOIR PCT ###{
+  ############ ############
+  RESERVOIR    PCT         #{
+   ######## ######## ############
+   TSINPUT  INFLOW   PCT_INFLOW
+   TSOUTPUT RELEASE  PCT_SIMREL
+   TSOUTPUT POOL     PCT_SIMPOOL
+   TABLE   ELEV_STOR
+    1133.5       0.0
+    1134.0       2.0
+    1135.0      35.0
+    1136.0     234.0
+    1137.0     663.0
+    1138.0    1251.0
+    1139.0    1932.0
+    1140.0    2699.0
+    1141.0    3589.0
+    1142.0    4592.0
+    1143.0    5683.0
+    1144.0    6853.0
+    1145.0    8185.0
+    1146.0    9654.0
+    1147.0   11268.0
+    1148.0   12987.0
+    1149.0   14813.0
+    1150.0   16745.0
+    1151.0   18836.0
+    1152.0   21057.0
+    1153.0   23391.0
+    1154.0   25827.0
+    1155.0   28378.0
+    1156.0   31080.0
+    1157.0   34162.0
+    1158.0   37790.0
+    1159.0   41687.0
+    1160.0   45852.0
+    1161.0   50234.0
+    1162.0   54762.0
+    1163.0   59480.0
+    1164.0   64430.0
+    1165.0   69620.0
+    1166.0   75030.0
+    1167.0   80670.0
+    1168.0   86540.0
+    1169.0   92640.0
+    1170.0   98960.0
+    1171.0  105500.0
+    1172.0  112300.0
+    1173.0  119300.0
+    1174.0  126600.0
+    1175.0  134100.0
+    1176.0  141800.0
+    1177.0  149800.0
+    1178.0  158100.0
+    1179.0  166700.0
+    1180.0  175500.0
+    1181.0  184600.0
+    1182.0  193900.0
+    1183.0  203600.0
+    1184.0  213500.0
+    1185.0  223700.0
+    1186.0  234300.0
+    1187.0  245100.0
+    1188.0  256200.0
+    1189.0  267600.0
+    1190.0  279200.0
+    1191.0  291200.0
+    1192.0  303500.0
+    1193.0  316100.0
+    1194.0  329000.0
+    1195.0  342200.0
+    1196.0  355700.0
+    1197.0  369500.0
+    1198.0  383700.0
+    1199.0  398200.0
+    1200.0  413100.0
+    1201.0  428400.0
+    1202.0  444000.0
+    1203.0  459900.0
+    1204.0  476300.0
+    1205.0  493100.0
+    1206.0  510300.0
+    1207.0  527900.0
+    1208.0  545800.0
+    1209.0  564300.0
+    1210.0  583100.0
+   ENDTABLE
+INITIALPOOL  1156.209974
+PREVIOUSPOOL  1156.209974
+INITIALRELEASE  9.760674
+PREVIOUSRELEASE  9.763287
+   MINPOOL        1133.5
+   MINRELEASE        0.0
+INITIALWITHDRAW  16.673977
+INITIALINFLOW  0.001448
+PREVIOUSWITHDRAW  16.685842
+PREVIOUSINFLOW  0.004344
+  ENDRESERVOIR
+  ############ ############}
+  ############ ############ ############
+  SETWITHDRAW  PCT          NEG_INFLOW  #{
+#   TSINPUT   OBSERVEDWITHDRAW  PCT_WITHDRAW
+   VALUES
+    ELEV   1132.0  1162.0     ENDELEV
+    01/01    9.17    9.17
+    02/01    8.68    8.68
+    03/01   11.90   11.90
+    04/01   14.33   14.33
+    05/01   15.33   15.33
+    06/01   25.29   25.29
+    07/01   38.96   38.96
+    08/01   40.66   40.66
+    09/01   27.91   27.91
+    10/01   23.26   23.26
+    11/01   15.33   15.33
+    12/01   12.08   12.08
+   ENDVALUES
+   #BLEND             0
+   #BLENDTS           0
+   #INTERPOLATE     ALL
+   INITIALTRANSFER 9.170004
+  ENDSETWITHDRAW
+  ############ ############ ############}
+  ############ ############ ############{
+  LOOKUP3      PCT          EVAP
+   ROWVAR       PCT.STARTINGPOOL
+   COLUMNVAR    DATE
+   TABLEVAR     WITHDRAWL
+   VALUES
+            1/15   2/15   3/15   4/15   5/15   6/15   7/15   8/15   9/15 \
+           10/15  11/15  12/15
+    1133     0.0    0.0    0.1    0.1    0.1    0.1    0.1    0.1    0.1 \
+             0.1    0.0    0.0
+    1134     0.4    0.5    0.7    0.9    0.9    1.2    1.4    1.3    1.0 \
+             0.8    0.6    0.4
+    1135     1.0    1.3    1.9    2.3    2.3    3.2    3.6    3.4    2.7 \
+             2.1    1.5    1.1
+    1136     1.5    1.9    2.8    3.5    3.4    4.8    5.5    5.0    4.0 \
+             3.1    2.2    1.6
+    1137     1.9    2.4    3.5    4.4    4.3    5.9    6.8    6.3    5.0 \
+             3.9    2.8    2.0
+    1138     2.1    2.6    3.9    4.9    4.7    6.6    7.6    7.0    5.5 \
+             4.4    3.1    2.3
+    1139     2.4    3.0    4.5    5.6    5.5    7.6    8.7    8.0    6.3 \
+             5.0    3.6    2.6
+    1140     2.8    3.5    5.1    6.4    6.3    8.7   10.0    9.2    7.3 \
+             5.8    4.1    3.0
+    1141     3.1    3.9    5.7    7.1    7.0    9.7   11.1   10.2    8.1 \
+             6.4    4.5    3.3
+    1142     3.3    4.2    6.2    7.7    7.5   10.4   12.0   11.1    8.8 \
+             6.9    4.9    3.6
+    1143     3.7    4.7    6.9    8.6    8.4   11.6   13.4   12.3    9.8 \
+             7.7    5.5    4.0
+    1144     4.1    5.2    7.7    9.7    9.5   13.1   15.1   13.9   11.0 \
+             8.7    6.2    4.5
+    1145     4.5    5.7    8.4   10.5   10.2   14.2   16.3   15.0   11.9 \
+             9.4    6.7    4.9
+    1146     4.8    6.1    9.0   11.2   11.0   15.2   17.4   16.1   12.7 \
+            10.1    7.1    5.2
+    1147     5.2    6.5    9.6   12.1   11.8   16.3   18.8   17.3   13.7 \
+            10.8    7.7    5.6
+    1148     5.5    6.9   10.2   12.8   12.5   17.3   19.9   18.3   14.5 \
+            11.4    8.1    6.0
+    1149     5.8    7.4   10.9   13.6   13.3   18.4   21.2   19.5   15.5 \
+            12.2    8.7    6.4
+    1150     6.3    7.9   11.7   14.6   14.3   19.8   22.8   21.0   16.6 \
+            13.1    9.3    6.8
+    1151     6.6    8.3   12.3   15.3   15.0   20.8   23.9   22.0   17.4 \
+            13.8    9.8    7.2
+    1152     6.9    8.7   12.8   16.0   15.7   21.7   25.0   23.0   18.2 \
+            14.4   10.2    7.5
+    1153     7.2    9.1   13.4   16.7   16.4   22.7   26.1   24.0   19.0 \
+            15.0   10.7    7.8
+    1154     7.5    9.5   14.0   17.5   17.1   23.7   27.3   25.1   19.9 \
+            15.7   11.2    8.2
+    1155     8.0   10.1   14.8   18.6   18.1   25.1   28.9   26.6   21.1 \
+            16.7   11.8    8.7
+    1156     9.7   12.2   18.0   22.5   22.0   30.6   35.1   32.3   25.6 \
+            20.2   14.4   10.5
+    1157    10.9   13.8   20.3   25.4   24.8   34.4   39.5   36.4   28.8 \
+            22.8   16.2   11.9
+    1158    11.7   14.8   21.9   27.4   26.8   37.1   42.6   39.3   31.1 \
+            24.6   17.4   12.8
+    1159    12.4   15.7   23.2   29.1   28.4   39.4   45.2   41.7   33.0 \
+            26.1   18.5   13.6
+    1160    13.0   16.5   24.3   30.4   29.7   41.2   47.3   43.6   34.5 \
+            27.3   19.3   14.2
+    1161    13.6   17.2   25.3   31.7   31.0   42.9   49.3   45.4   36.0 \
+            28.4   20.2   14.8
+    1162    14.1   17.9   26.3   33.0   32.2   44.7   51.3   47.3   37.5 \
+            29.6   21.0   15.4
+    1165    16.0   20.3   29.9   37.5   36.6   50.8   58.3   53.7   42.6 \
+            33.6   23.8   17.5
+    1170    19.7   24.9   36.7   45.9   44.9   62.2   71.4   65.8   52.1 \
+            41.2   29.2   21.5
+    1175    23.5   29.8   43.9   54.9   53.7   74.5   85.6   78.8   62.5 \
+            49.3   35.0   25.7
+    1180    27.7   35.1   51.7   64.7   63.3   87.7  100.7   92.8   73.5 \
+            58.1   41.2   30.3
+    1182    29.5   37.3   55.0   68.8   67.3   93.2  107.1   98.6   78.2 \
+            61.7   43.8   32.2
+    1184    31.3   39.5   58.3   73.0   71.3   98.9  113.6  104.6   82.9 \
+            65.5   46.5   34.1
+    1186    33.1   41.9   61.7   77.3   75.5  104.7  120.3  110.8   87.8 \
+            69.3   49.2   36.1
+    1188    35.0   44.2   65.3   81.7   79.9  110.6  127.1  117.1   92.8 \
+            73.3   52.0   38.2
+    1190    36.9   46.7   68.9   86.2   84.3  116.8  134.1  123.6   97.9 \
+            77.3   54.9   40.3
+    1192    38.9   49.2   72.6   90.8   88.8  123.0  141.3  130.2  103.2 \
+            81.5   57.8   42.4
+    1194    40.9   51.7   76.3   95.5   93.4  129.4  148.7  136.9  108.5 \
+            85.7   60.8   44.7
+    1196    43.0   54.4   80.2  100.3   98.1  135.9  156.2  143.8  114.0 \
+            90.0   63.9   46.9
+    1198    45.1   57.0   84.1  105.2  102.9  142.6  163.9  150.9  119.6 \
+            94.4   67.0   49.2
+    1200    47.2   59.8   88.1  110.3  107.8  149.4  171.7  158.1  125.3 \
+            99.0   70.2   51.6
+    1202    49.4   62.5   92.3  115.4  112.9  156.4  179.7  165.5  131.2 \
+           103.6   73.5   54.0
+    1204    51.7   65.4   96.4  120.7  118.0  163.5  187.9  173.0  137.1 \
+           108.3   76.8   56.4
+    1206    54.0   68.3  100.7  126.0  123.2  170.8  196.2  180.7  143.2 \
+           113.1   80.2   58.9
+    1208    56.3   71.2  105.1  131.5  128.6  178.2  204.7  188.5  149.4 \
+           118.0   83.7   61.5
+    1210    58.7   74.3  109.5  137.0  134.0  185.7  213.4  196.5  155.8 \
+           123.0   87.2   64.1
+   ENDVALUES
+   INTERPOLATE ALL
+  ENDLOOKUP3
+  ############ ############ ############}
+  ############ ############ ############{
+  SETSUM       PCT          NEGINFW_EVAP
+   SETWITHDRAW  PCT          NEG_INFLOW
+   LOOKUP3      PCT          EVAP
+  ENDSETSUM
+  ############ ############ ############}
+  ############ ############ ############{
+  LOOKUP3      PCT          NORMAL
+   ROWVAR PCT.STARTINGPOOL
+   COLUMNVAR PCT_INDEX.STARTINGDISCHARGE
+   TABLEVAR RELEASE
+   VALUES
+              75    86    90   100   105   110   150
+    1132.0     5     5     5     5     5     5     5
+    1155.0    10    10    10    10    10    10    10
+    1162.0    20    20    20    20    25    30    50
+    1163.0   300   325   330   350   450   800  1200
+    1168.0   400   450   460   500   700  1500  2000
+    1174.0   600   700  2000  2000  2000  2000  2000
+    1186.0   700   800  2000  2000  2000  2000  2000
+    1190.0   800  1500  2500  3200  3200  3300  3500
+    1196.0  2500  3000  3200  4000  4000  4100  4300
+   ENDVALUES
+   INTERPOLATE ALL
+  ENDLOOKUP3
+  ############ ############ ############}
+  ############ ############ ############{
+  LOOKUP3      PCT          CAPACITY
+   TSINDEX COLUMNS GAST2_LOCAL
+   COLUMNVAR INPUT_TS CFS
+   ROWVAR PCT.STARTINGPOOL
+   TABLEVAR RELEASE
+   VALUES
+              0  5000
+    1162.0 5000     0
+    1180.0 5000     0
+    1182.0 5000   660
+    1196.0 5000  2000
+   ENDVALUES
+   INTERPOLATE ALL
+  ENDLOOKUP3
+  ############ ############ ############}
+  ############ ########### #############{
+  #SETELEVATION PCT         GUIDE_CURVE
+  # VALUES
+  #   01/01    1134.0
+  #   12/31    1134.0
+  # ENDVALUES
+  # INTERPOLATE
+  # BLENDTBL 0
+  # BLENDTS  0
+  #ENDSETELEVATION
+  ############ ############ ############}
+  ############ ############ ############{
+  SETMIN       PCT          CAPACITIESA
+   LOOKUP3      PCT          NORMAL
+   LOOKUP3      PCT          CAPACITY
+   #SETELEVATION PCT          GUIDE_CURVE
+  ENDSETMIN
+  ############ ############ ############}
+  ############ ############ ############{
+  SPILLWAY     PCT          SPILL
+   TABLE       ELEV_SPILL
+    1196.0  0
+    1197.0  7500
+    1198.0  70000
+    1210.0  100000
+   ENDTABLE
+   INTERVALS   12
+INITIALSPILL  0.000000
+  ENDSPILLWAY
+  ############ ############ ############}
+  ############ ############ ############{
+  SETMAX       PCT          FINAL
+   SETMIN       PCT          CAPACITIESA
+   SPILLWAY     PCT          SPILL
+  ENDSETMAX
+  ############ ############ ############}
+  ############ ############ ############{
+  ADJUST       PCT          SET_TO_OBS
+#   TSINPUT OBSERVEDRELEASE PCT_RELEASE
+   TSINPUT OBSERVEDPOOL    PCT_POOL
+   ADJSIM  OFF
+  ENDADJUST
+  ############ ############ ############}
+  ### End RESERVOIR PCT ###}
+  ### Begin NODE PCT_FSTORAGE ###{
+  ############ ############{
+  NODE         PCT_FSTORAGE
+   TSINPUT  INFLOW   ZEROS
+   TSOUTPUT OUTFLOW PCT_FSTORAGE
+   PREVIOUSDISCHARGE 0.000000
+   DISCHARGE 0.000000
+   INITIALINFLOW 0.000000
+   PREVIOUSINFLOW 0.000000
+   INITIALDIVERSION -0.000000
+   PREVIOUSDIVERSION -0.000000
+  ENDNODE
+  ############ ############}
+  ############ ############ ############{
+  LOOKUP3      PCT_FSTORAGE FLOOD_STORAG
+   # Total flood storage between 1162 and 1197 is 314985.5 ac-ft
+   ROWVAR PCT.ENDINGPOOL
+#    TSINDEX ROWS PCT_POOL
+#    ROWVAR INPUT_TS FT
+   COLUMNVAR 1
+   TABLEVAR AUGMENTATION
+   VALUES
+                 0
+    1162      0.00
+    1165  14903.00
+    1170  44243.00
+    1175  79363.00
+    1180 120758.00
+    1182 139203.00
+    1184 158798.00
+    1186 179558.00
+    1188 201463.00
+    1190 224533.00
+    1192 248803.00
+    1194 274243.00
+    1196 300968.00
+    1198 329003.00
+    1200 358408.00
+    1202 389243.00
+    1204 421608.00
+    1206 455553.00
+    1208 491133.00
+    1210 528353.00
+   ENDVALUES
+   INTERPOLATE ALL
+  ENDLOOKUP3
+  ############ ############ ############}
+  ### End NODE PCT_FSTORAGE ###}
+  ### Begin NODE PCT_PERCENTF ###{
+  ############ ############{
+  NODE         PCT_PERCENTF
+   TSINPUT  INFLOW   ZEROS
+   TSOUTPUT OUTFLOW PCT_PERCENTF
+   PREVIOUSDISCHARGE 0.000000
+   DISCHARGE 0.000000
+   INITIALINFLOW 0.000000
+   PREVIOUSINFLOW 0.000000
+   INITIALDIVERSION -0.000000
+   PREVIOUSDIVERSION -0.000000
+  ENDNODE
+  ############ ############}
+  ############ ############ ############{
+  LOOKUP3      PCT_PERCENTF PERCENT_FULL
+   # Total flood storage between 1162 and 1197 is 314985.5 ac-ft
+   ROWVAR PCT.ENDINGPOOL
+#    TSINDEX ROWS PCT_POOL
+#    ROWVAR INPUT_TS FT
+   COLUMNVAR 1
+   TABLEVAR AUGMENTATION
+   VALUES
+              0
+    1162   0.00
+    1165   4.73
+    1170  14.05
+    1175  25.20
+    1180  38.34
+    1182  44.19
+    1184  50.41
+    1186  57.01
+    1188  63.96
+    1190  71.28
+    1192  78.99
+    1194  87.07
+    1196  95.55
+    1198 104.45
+   ENDVALUES
+   INTERPOLATE ALL
+  ENDLOOKUP3
+  ############ ############ ############}
+  ### End NODE PCT_PERCENTF ###}
+  ### Begin REACH PCT_TO_HML ###{
+  ############ ############ {
+  REACH        PCT_TO_HML
+  ENDREACH
+  ############ ############ }
+  ############ ############ ############{
+  LAGK         PCT_TO_HML   HMLT2_LAGK
+   LAG
+    TABLE INFLOW_LAG
+           1.000 24.000
+        4000.048 30.000
+        8000.097 36.000
+       50000.605 30.000
+      150001.797 24.000
+     1000011.00  18.000
+    ENDTABLE
+   ENDLAG
+   K
+    TABLE OUTFLOW_K
+           0.000  24.000
+        3000.035  24.000
+       10000.111  12.000
+     1000011.000  12.000
+    ENDTABLE
+   ENDK
+   COINFLOW
+    VALUES
+9.775965
+9.773458
+9.770950
+9.768443
+9.765865
+9.763287
+9.760674
+    ENDVALUES
+   ENDCOINFLOW
+INITIALOUTFLOW  9.780944
+INITIALSTORAGE  234.742663
+INITIALLAGGEDINFLOW  9.770950
+  ENDLAGK
+  ############ ############ ############}
+  ### End REACH PCT_TO_HML ###}
+  ### Begin REACH HML_TO_GAS ###{
+  ############ ############ {
+  REACH        HML_TO_GAS
+   TSINPUT  INFLOW HMLT2_LOCAL
+  ENDREACH
+  ############ ############ }
+  ############ ############ ############{
+  LAGK         HML_TO_GAS   GAST2_LAGK
+   LAG
+    TABLE INFLOW_LAG
+           1.000 36.000
+        5000.059 42.000
+        9000.104 48.000
+       11000.133 54.000
+       12000.145 60.000
+       15000.180 66.000
+       50000.605 60.000
+      150001.797 54.000
+     1000011.000 48.000
+    ENDTABLE
+   ENDLAG
+   K
+    TABLE OUTFLOW_K
+           0.000  30.000
+     1000011.000  24.000
+    ENDTABLE
+   ENDK
+   COINFLOW
+    VALUES
+9.808913
+9.806547
+9.804040
+9.801427
+9.798743
+9.796059
+9.793446
+9.790903
+9.788396
+9.785924
+9.783452
+9.780944
+    ENDVALUES
+   ENDCOINFLOW
+INITIALOUTFLOW  0.000000
+INITIALSTORAGE  0.000000
+INITIALLAGGEDINFLOW  0.000000
+  ENDLAGK
+  ############ ############ ############}
+  ### End REACH HML_TO_GAS ###}
+  ### Begin REACH GAS_TO_BLN ###{
+  ############ ############ {
+  REACH        GAS_TO_BLN
+   TSINPUT  INFLOW GAST2_LOCAL
+  ENDREACH
+  ############ ############ }
+  ############ ############ ############{
+  LAGK         GAS_TO_BLN   BLNT2_LAGK
+   LAG
+    TABLE INFLOW_LAG
+           1.000 30.000
+        5000.059 36.000
+        9000.104 42.000
+       11000.133 48.000
+       13000.155 54.000
+       15000.180 60.000
+       50000.605 54.000
+      150001.797 48.000
+     1000011.000 42.000
+    ENDTABLE
+   ENDLAG
+   # NO K
+   COINFLOW
+    VALUES
+9.828654
+9.826782
+9.824911
+9.823004
+9.821026
+9.819013
+9.816965
+9.814846
+9.812621
+9.810326
+9.807960
+    ENDVALUES
+   ENDCOINFLOW
+INITIALOUTFLOW  0.000000
+INITIALSTORAGE  0.000000
+INITIALLAGGEDINFLOW  0.000000
+  ENDLAGK
+  ############ ############ ############}
+  ### End REACH GAS_TO_BLN ###}
+  ### Begin REACH PIC_TO_BLN ###{
+  ############ ############ {
+  REACH        PIC_TO_BLN
+   TSINPUT  INFLOW PICT2_TOTAL
+  ENDREACH
+  ############ ############ }
+  ############ ############ ############{
+  LAGK         PIC_TO_BLN   BLNT2_LAGK
+   LAG
+    TABLE INFLOW_LAG
+           1.000 24.000
+       10000.110 30.000
+       40000.477 36.000
+      150001.797 42.000
+      300003.594 48.000
+      500005.969 36.000
+     1000011.000 24.000
+    ENDTABLE
+   ENDLAG
+   # NO K
+   COINFLOW
+    VALUES
+2.720451
+3.164919
+2.999965
+2.857789
+2.720451
+2.999965
+2.999965
+2.720451
+2.720451
+    ENDVALUES
+   ENDCOINFLOW
+INITIALOUTFLOW  0.000000
+INITIALSTORAGE  0.000000
+INITIALLAGGEDINFLOW  0.000000
+  ENDLAGK
+  ############ ############ ############}
+  ### End REACH PIC_TO_BLN ###}
+  ### Begin NODE BLN_INFLOW ###{
+  ############ ############{
+  NODE         BLN_INFLOW
+   TSINPUT  INFLOW   BLN_LOCAL
+   TSOUTPUT OUTFLOW BLN_TOTIN
+   PREVIOUSDISCHARGE 12.678850
+   DISCHARGE 12.539499
+   INITIALINFLOW 12.539499
+   PREVIOUSINFLOW 12.678850
+   INITIALDIVERSION 0.000000
+   PREVIOUSDIVERSION 0.000000
+  ENDNODE
+  ############ ############}
+  ### End NODE BLN_INFLOW ###}
+  ### Begin RESERVOIR BLN ###{
+  ############ ############
+  RESERVOIR    BLN         #{
+   ######## ######## ############
+#   TSINPUT  INFLOW   BLN_LOCAL
+#   TSINPUT  INFLOW   BLN_INFLOW
+   TSINPUT  INFLOW   BLN_CPINFL
+   TSOUTPUT RELEASE  BLN_SIMREL
+   TSOUTPUT POOL     BLN_SIMPOOL
+   TABLE   ELEV_STOR
+    #482.00       0.0
+    #483.00       0.0
+    #484.00       0.0
+    485.00       0.0
+    486.00       1.0
+    487.00       3.0
+    488.00       6.0
+    489.00      12.0
+    490.00      21.0
+    491.00      36.0
+    492.00      55.0
+    493.00      82.0
+    494.00     118.0
+    495.00     168.0
+    496.00     235.0
+    497.00     323.0
+    498.00     432.0
+    499.00     562.0
+    500.00     714.0
+    501.00     891.0
+    502.00    1099.0
+    503.00    1344.0
+    504.00    1637.0
+    505.00    1970.0
+    506.00    2339.0
+    507.00    2742.0
+    508.00    3179.0
+    509.00    3652.0
+    510.00    4165.0
+    511.00    4714.0
+    512.00    5305.0
+    513.00    5941.0
+    514.00    6627.0
+    515.00    7366.0
+    516.00    8171.0
+    517.00    9061.0
+    518.00   10049.0
+    519.00   11131.0
+    520.00   12297.0
+    521.00   13538.0
+    522.00   14856.0
+    523.00   16246.0
+    524.00   17709.0
+    525.00   19253.0
+    526.00   20884.0
+    527.00   22590.0
+    528.00   24367.0
+    529.00   26217.0
+    530.00   28140.0
+    531.00   30141.0
+    532.00   32226.0
+    533.00   34401.0
+    534.00   36672.0
+    535.00   39050.0
+    536.00   41542.0
+    537.00   44152.0
+    538.00   46869.0
+    539.00   49689.0
+    540.00   52618.0
+    541.00   55661.0
+    542.00   58823.0
+    543.00   62109.0
+    544.00   65511.0
+    545.00   69023.0
+    546.00   72665.0
+    547.00   76448.0
+    548.00   80379.0
+    549.00   84464.0
+    550.00   88698.0
+    551.00   93075.0
+    552.00   97589.0
+    553.00  102239.0
+    554.00  107007.0
+    555.00  111883.0
+    556.00  116869.0
+    557.00  121961.0
+    558.00  127161.0
+    559.00  132484.0
+    560.00  137929.0
+    561.00  143508.0
+    562.00  149238.0
+    563.00  155124.0
+    564.00  161187.0
+    565.00  167391.0
+    566.00  173722.0
+    567.00  180200.0
+    568.00  186874.0
+    569.00  193772.0
+    570.00  200925.0
+    571.00  208330.0
+    572.00  215968.0
+    573.00  223819.0
+    574.00  231868.0
+    575.00  240110.0
+    576.00  248520.0
+    577.00  257139.0
+    578.00  266007.0
+    579.00  275107.0
+    580.00  284429.0
+    581.00  293947.0
+    582.00  303671.0
+    583.00  313577.0
+    584.00  323665.0
+    585.00  333939.0
+    586.00  344401.0
+    587.00  355052.0
+    588.00  365898.0
+    589.00  376960.0
+    590.00  388218.0
+    591.00  399670.0
+    592.00  411322.0
+    593.00  423181.0
+    594.00  435225.0
+    595.00  448565.0
+    600.00  514525.0
+    605.00  585136.0
+    610.00  663263.0
+    615.00  748940.0
+    620.00  842579.0
+    625.00  944028.0
+    630.00 1056799.0
+    635.00 1178235.0
+    640.00 1311095.0
+    645.00 1456835.0
+    650.00 1615925.0
+    655.00 1789445.0
+    660.00 1977955.0
+    662.00 2057595.0
+   ENDTABLE
+INITIALPOOL  590.419948
+PREVIOUSPOOL  590.419948
+INITIALRELEASE  47.967511
+PREVIOUSRELEASE  47.970901
+   MINPOOL         485.0
+   MINRELEASE        0.0
+INITIALWITHDRAW  30.470459
+INITIALINFLOW  12.539499
+PREVIOUSWITHDRAW  30.505527
+PREVIOUSINFLOW  12.678850
+  ENDRESERVOIR
+  ############ ############}
+  ############ ############ ############{
+  SETWITHDRAW  BLN          NEG_INFLOW
+#  TSINPUT   OBSERVEDWITHDRAW  BLN_WITHDRAW
+   VALUES
+    ELEV    483.0   594.0     ENDELEV
+    01/01       0       1
+   ENDVALUES
+   INITIALTRANSFER 0.000000
+  ENDSETWITHDRAW
+  ############ ############ ############}
+  ############ ############ ############{
+  LOOKUP3      BLN          EVAP
+   ROWVAR       BLN.STARTINGPOOL
+   COLUMNVAR    DATE
+   TABLEVAR     WITHDRAWL
+   VALUES
+           1/15   2/15   3/15   4/15   5/15   6/15   7/15   8/15   9/15 \
+           10/15  11/15  12/15
+    486     0.0    0.0    0.0    0.0    0.0    0.0    0.0    0.0    0.0 \
+             0.0    0.0    0.0
+    487     0.0    0.0    0.0    0.0    0.0    0.0    0.0    0.0    0.0 \
+             0.0    0.0    0.0
+    488     0.0    0.0    0.0    0.0    0.0    0.0    0.1    0.1    0.0 \
+             0.0    0.0    0.0
+    489     0.0    0.0    0.0    0.0    0.0    0.1    0.1    0.1    0.1 \
+             0.0    0.0    0.0
+    490     0.0    0.0    0.1    0.1    0.1    0.1    0.1    0.1    0.1 \
+             0.1    0.1    0.0
+    491     0.0    0.1    0.1    0.1    0.1    0.2    0.2    0.2    0.1 \
+             0.1    0.1    0.1
+    492     0.1    0.1    0.1    0.1    0.1    0.2    0.3    0.2    0.2 \
+             0.1    0.1    0.1
+    493     0.1    0.1    0.2    0.2    0.2    0.3    0.3    0.3    0.3 \
+             0.2    0.1    0.1
+    494     0.1    0.1    0.2    0.3    0.3    0.4    0.4    0.4    0.3 \
+             0.3    0.2    0.1
+    495     0.2    0.2    0.3    0.4    0.4    0.5    0.6    0.6    0.5 \
+             0.4    0.3    0.2
+    496     0.2    0.3    0.4    0.5    0.5    0.7    0.8    0.8    0.6 \
+             0.5    0.3    0.2
+    497     0.3    0.4    0.5    0.6    0.6    0.9    1.1    1.0    0.8 \
+             0.6    0.4    0.3
+    498     0.3    0.4    0.6    0.8    0.8    1.1    1.3    1.2    1.0 \
+             0.7    0.5    0.4
+    499     0.4    0.5    0.7    0.9    0.9    1.3    1.5    1.4    1.1 \
+             0.9    0.6    0.4
+    500     0.4    0.6    0.8    1.1    1.1    1.5    1.8    1.7    1.3 \
+             1.0    0.7    0.5
+    501     0.5    0.7    1.0    1.2    1.2    1.8    2.1    2.0    1.5 \
+             1.2    0.8    0.6
+    502     0.6    0.8    1.2    1.4    1.5    2.1    2.4    2.3    1.8 \
+             1.4    1.0    0.7
+    503     0.7    1.0    1.4    1.7    1.7    2.4    2.9    2.7    2.2 \
+             1.6    1.2    0.8
+    504     0.9    1.1    1.6    2.0    2.0    2.9    3.4    3.2    2.5 \
+             1.9    1.4    0.9
+    505     1.0    1.3    1.8    2.2    2.3    3.2    3.8    3.6    2.8 \
+             2.2    1.5    1.0
+    506     1.1    1.4    2.0    2.5    2.5    3.5    4.2    4.0    3.1 \
+             2.4    1.7    1.1
+    507     1.1    1.5    2.2    2.7    2.7    3.8    4.6    4.3    3.4 \
+             2.6    1.8    1.2
+    508     1.2    1.6    2.3    2.9    2.9    4.1    4.9    4.7    3.7 \
+             2.8    2.0    1.3
+    509     1.3    1.8    2.6    3.2    3.2    4.5    5.4    5.1    4.0 \
+             3.0    2.1    1.5
+    510     1.4    1.9    2.7    3.4    3.4    4.8    5.8    5.4    4.3 \
+             3.3    2.3    1.6
+    511     1.6    2.0    2.9    3.6    3.7    5.2    6.2    5.8    4.6 \
+             3.5    2.5    1.7
+    512     1.7    2.2    3.2    3.9    4.0    5.6    6.7    6.3    4.9 \
+             3.8    2.7    1.8
+    513     1.8    2.4    3.4    4.2    4.3    6.0    7.2    6.8    5.3 \
+             4.1    2.9    1.9
+    514     1.9    2.5    3.7    4.6    4.6    6.5    7.7    7.3    5.7 \
+             4.4    3.1    2.1
+    515     2.1    2.7    4.0    4.9    5.0    7.0    8.4    7.9    6.2 \
+             4.7    3.3    2.3
+    516     2.3    3.0    4.4    5.4    5.5    7.7    9.2    8.6    6.8 \
+             5.2    3.7    2.5
+    517     2.6    3.3    4.9    6.0    6.1    8.6   10.2    9.6    7.6 \
+             5.8    4.1    2.8
+    518     2.8    3.7    5.4    6.6    6.7    9.4   11.3   10.6    8.4 \
+             6.4    4.5    3.1
+    519     3.1    4.0    5.8    7.2    7.3   10.3   12.3   11.5    9.1 \
+             6.9    4.9    3.3
+    520     3.3    4.3    6.2    7.7    7.8   11.0   13.1   12.3    9.7 \
+             7.4    5.2    3.6
+    521     3.5    4.6    6.6    8.2    8.3   11.7   13.9   13.1   10.3 \
+             7.9    5.5    3.8
+    522     3.7    4.8    7.0    8.7    8.8   12.4   14.8   13.9   10.9 \
+             8.4    5.9    4.0
+    523     3.9    5.1    7.4    9.1    9.2   13.0   15.5   14.6   11.5 \
+             8.8    6.2    4.2
+    524     4.1    5.3    7.8    9.6    9.7   13.7   16.3   15.4   12.1 \
+             9.3    6.5    4.4
+    525     4.3    5.7    8.2   10.2   10.3   14.5   17.3   16.3   12.8 \
+             9.8    6.9    4.7
+    526     4.6    5.9    8.6   10.7   10.8   15.2   18.2   17.1   13.5 \
+            10.3    7.2    4.9
+    527     4.8    6.2    9.0   11.2   11.3   15.9   19.0   17.9   14.1 \
+            10.8    7.6    5.1
+    528     5.0    6.5    9.4   11.6   11.7   16.5   19.8   18.6   14.6 \
+            11.2    7.9    5.4
+    529     5.1    6.7    9.7   12.1   12.2   17.2   20.5   19.3   15.2 \
+            11.6    8.2    5.6
+    530     5.4    7.0   10.1   12.6   12.7   17.9   21.4   20.1   15.8 \
+            12.1    8.5    5.8
+    531     5.6    7.3   10.6   13.1   13.2   18.6   22.2   20.9   16.5 \
+            12.6    8.9    6.0
+    532     5.8    7.6   11.0   13.6   13.8   19.4   23.2   21.8   17.2 \
+            13.1    9.2    6.3
+    533     6.1    7.9   11.5   14.2   14.4   20.3   24.2   22.8   17.9 \
+            13.7    9.6    6.6
+    534     6.3    8.3   12.0   14.9   15.0   21.2   25.3   23.8   18.7 \
+            14.3   10.1    6.9
+    535     6.6    8.7   12.6   15.6   15.8   22.2   26.5   24.9   19.6 \
+            15.0   10.5    7.2
+    536     7.0    9.1   13.2   16.3   16.5   23.3   27.8   26.2   20.6 \
+            15.7   11.1    7.5
+    537     7.3    9.5   13.8   17.1   17.3   24.3   29.0   27.3   21.5 \
+            16.4   11.6    7.9
+    538     7.6    9.9   14.3   17.7   17.9   25.2   30.1   28.4   22.3 \
+            17.1   12.0    8.2
+    539     7.8   10.2   14.9   18.4   18.6   26.2   31.3   29.4   23.2 \
+            17.7   12.5    8.5
+    540     8.2   10.6   15.4   19.1   19.3   27.2   32.5   30.6   24.1 \
+            18.4   12.9    8.8
+    541     8.5   11.0   16.0   19.9   20.1   28.3   33.8   31.8   25.0 \
+            19.1   13.4    9.2
+    542     8.8   11.5   16.7   20.6   20.9   29.4   35.1   33.0   26.0 \
+            19.9   14.0    9.5
+    543     9.1   11.9   17.3   21.4   21.7   30.5   36.5   34.3   27.0 \
+            20.7   14.5    9.9
+    544     9.4   12.3   17.9   22.1   22.4   31.5   37.6   35.4   27.9 \
+            21.3   15.0   10.2
+    545     9.8   12.7   18.5   22.9   23.1   32.6   38.9   36.6   28.8 \
+            22.0   15.5   10.6
+    546    10.1   13.2   19.2   23.8   24.0   33.8   40.4   38.0   29.9 \
+            22.9   16.1   11.0
+    547    10.5   13.7   19.9   24.7   25.0   35.2   42.0   39.5   31.1 \
+            23.8   16.7   11.4
+    548    10.9   14.3   20.7   25.7   25.9   36.5   43.6   41.1   32.3 \
+            24.7   17.4   11.8
+    549    11.4   14.8   21.5   26.7   26.9   37.9   45.3   42.6   33.6 \
+            25.7   18.0   12.3
+    550    11.8   15.3   22.3   27.6   27.9   39.3   46.9   44.1   34.7 \
+            26.6   18.7   12.7
+    551    12.1   15.8   23.0   28.5   28.8   40.5   48.4   45.6   35.9 \
+            27.4   19.3   13.1
+    552    12.5   16.3   23.7   29.4   29.7   41.8   49.9   47.0   37.0 \
+            28.3   19.9   13.5
+    553    12.9   16.8   24.4   30.2   30.5   42.9   51.3   48.3   38.0 \
+            29.1   20.4   13.9
+    554    13.2   17.2   24.9   30.9   31.2   44.0   52.5   49.4   38.9 \
+            29.8   20.9   14.2
+    555    13.5   17.6   25.5   31.6   31.9   45.0   53.7   50.5   39.8 \
+            30.4   21.4   14.6
+    556    13.8   18.0   26.1   32.3   32.6   46.0   54.9   51.6   40.7 \
+            31.1   21.8   14.9
+    557    14.0   18.3   26.6   32.9   33.3   46.9   56.0   52.7   41.5 \
+            31.7   22.3   15.2
+    558    14.4   18.8   27.2   33.7   34.1   48.0   57.3   54.0   42.5 \
+            32.5   22.8   15.5
+    559    14.7   19.2   27.8   34.5   34.9   49.1   58.6   55.2   43.4 \
+            33.2   23.3   15.9
+    560    15.0   19.6   28.5   35.3   35.7   50.2   60.0   56.5   44.4 \
+            34.0   23.9   16.3
+    561    15.4   20.1   29.2   36.2   36.6   51.6   61.6   57.9   45.6 \
+            34.9   24.5   16.7
+    562    15.9   20.7   30.0   37.2   37.6   52.9   63.2   59.5   46.8 \
+            35.8   25.2   17.1
+    563    16.3   21.3   30.9   38.3   38.7   54.5   65.1   61.2   48.2 \
+            36.9   25.9   17.6
+    564    16.8   21.9   31.7   39.3   39.8   56.0   66.8   62.9   49.5 \
+            37.9   26.6   18.1
+    565    17.1   22.3   32.4   40.1   40.6   57.1   68.2   64.2   50.6 \
+            38.7   27.2   18.5
+    566    17.5   22.8   33.1   41.0   41.4   58.3   69.7   65.6   51.6 \
+            39.5   27.7   18.9
+    567    18.0   23.4   34.0   42.1   42.6   59.9   71.5   67.3   53.0 \
+            40.5   28.5   19.4
+    568    18.5   24.2   35.1   43.5   44.0   61.9   73.9   69.6   54.8 \
+            41.9   29.4   20.0
+    569    19.2   25.0   36.3   44.9   45.4   64.0   76.4   71.9   56.6 \
+            43.3   30.4   20.7
+    570    19.9   26.0   37.7   46.7   47.2   66.4   79.3   74.7   58.8 \
+            44.9   31.6   21.5
+    571    20.5   26.8   38.9   48.2   48.7   68.6   81.9   77.1   60.7 \
+            46.4   32.6   22.2
+    572    21.2   27.6   40.1   49.6   50.2   70.6   84.3   79.4   62.5 \
+            47.8   33.6   22.9
+    573    21.7   28.3   41.1   50.9   51.5   72.5   86.5   81.5   64.1 \
+            49.0   34.5   23.5
+    574    22.3   29.0   42.1   52.2   52.8   74.3   88.7   83.5   65.8 \
+            50.3   35.3   24.1
+    575    22.7   29.7   43.1   53.3   53.9   75.9   90.7   85.3   67.2 \
+            51.4   36.1   24.6
+    576    23.2   30.3   44.0   54.5   55.1   77.5   92.6   87.1   68.6 \
+            52.4   36.9   25.1
+    577    23.9   31.1   45.2   56.0   56.6   79.7   95.2   89.6   70.5 \
+            53.9   37.9   25.8
+    578    24.6   32.0   46.5   57.6   58.2   82.0   97.9   92.1   72.5 \
+            55.4   39.0   26.5
+    579    25.2   32.8   47.6   59.0   59.7   84.0  100.3   94.4   74.3 \
+            56.8   39.9   27.2
+    580    25.7   33.6   48.7   60.3   61.0   85.9  102.6   96.5   76.0 \
+            58.1   40.8   27.8
+    581    26.3   34.3   49.8   61.7   62.3   87.8  104.8   98.6   77.7 \
+            59.4   41.7   28.4
+    582    26.8   35.0   50.8   62.9   63.6   89.5  106.9  100.6   79.2 \
+            60.5   42.5   29.0
+    583    27.3   35.6   51.7   64.1   64.7   91.2  108.9  102.5   80.7 \
+            61.7   43.3   29.5
+    584    27.8   36.3   52.6   65.2   65.9   92.8  110.8  104.3   82.1 \
+            62.8   44.1   30.0
+    585    28.3   37.0   53.6   66.4   67.2   94.6  112.9  106.3   83.7 \
+            64.0   44.9   30.6
+    586    28.8   37.6   54.6   67.6   68.3   96.2  114.9  108.1   85.1 \
+            65.1   45.7   31.2
+    587    29.4   38.3   55.6   68.8   69.6   98.0  117.0  110.1   86.7 \
+            66.3   46.6   31.7
+    588    29.9   39.0   56.6   70.2   70.9   99.9  119.2  112.2   88.4 \
+            67.6   47.5   32.3
+    589    30.5   39.8   57.7   71.5   72.3  101.8  121.5  114.4   90.1 \
+            68.9   48.4   33.0
+    590    31.0   40.5   58.7   72.7   73.5  103.5  123.6  116.4   91.6 \
+            70.0   49.2   33.5
+    591    31.5   41.1   59.7   74.0   74.8  105.3  125.7  118.3   93.1 \
+            71.2   50.0   34.1
+    592    32.1   41.9   60.8   75.4   76.2  107.3  128.1  120.6   94.9 \
+            72.6   51.0   34.7
+    593    32.7   42.6   61.8   76.6   77.4  109.0  130.1  122.5   96.4 \
+            73.7   51.8   35.3
+    594    33.2   43.2   62.8   77.7   78.6  110.7  132.1  124.4   97.9 \
+            74.9   52.6   35.8
+    595    35.1   45.8   66.5   82.4   83.3  117.3  140.1  131.8  103.8 \
+            79.4   55.8   38.0
+    600    38.8   50.6   73.4   90.9   91.9  129.4  154.5  145.4  114.5 \
+            87.5   61.5   41.9
+    605    42.6   55.5   80.6   99.9  100.9  142.1  169.7  159.7  125.7 \
+            96.1   67.6   46.0
+    610    46.6   60.7   88.2  109.2  110.4  155.5  185.6  174.7  137.5 \
+           105.2   73.9   50.3
+    615    50.8   66.2   96.1  119.0  120.3  169.4  202.3  190.4  149.9 \
+           114.6   80.5   54.8
+    620    55.1   71.9  104.3  129.3  130.7  184.0  219.7  206.8  162.8 \
+           124.5   87.5   59.6
+    625    59.7   77.8  112.9  139.9  141.4  199.2  237.8  223.8  176.2 \
+           134.7   94.7   64.5
+    630    64.4   84.0  121.9  151.0  152.7  215.0  256.7  241.6  190.2 \
+           145.4  102.2   69.6
+    635    69.3   90.4  131.2  162.6  164.3  231.4  276.3  260.0  204.7 \
+           156.5  110.0   74.9
+    640    74.4   97.1  140.9  174.5  176.4  248.4  296.6  279.2  219.8 \
+           168.0  118.1   80.4
+    645    79.7  104.0  150.9  186.9  189.0  266.0  317.7  299.0  235.4 \
+           180.0  126.5   86.1
+    650    85.2  111.1  161.2  199.7  201.9  284.3  339.5  319.5  251.5 \
+           192.3  135.1   92.0
+    655    90.8  118.5  171.9  213.0  215.3  303.2  362.0  340.7  268.2 \
+           205.1  144.1   98.2
+    660    96.7  126.1  183.0  226.7  229.2  322.7  385.3  362.6  285.5 \
+           218.3  153.4  104.5
+    662    99.1  129.2  187.5  232.3  234.8  330.6  394.8  371.6  292.5 \
+           223.7  157.2  107.0
+   ENDVALUES
+   INTERPOLATE ALL
+  ENDLOOKUP3
+  ############ ############ ############}
+  ############ ############ ############{
+  SETSUM       BLN          NEGINFW_EVAP
+   SETWITHDRAW  BLN          NEG_INFLOW
+   LOOKUP3      BLN          EVAP
+  ENDSETSUM
+  ############ ############ ############}
+  ############ ############ ############{
+  LOOKUP3      BLN          NORMAL
+   ROWVAR BLN.STARTINGPOOL
+   COLUMNVAR BLN_INDEX.STARTINGDISCHARGE
+   TABLEVAR RELEASE
+   VALUES
+             75   100   115
+    485.0    10    10    10
+    594.3    50    50   200
+    598.0  1500  2500  3500
+    600.0  3500  5000  5500
+    605.0  4000  5500  6500
+    610.0  4500  6000  7000
+    631.0  6000  7000  8000
+    632.5     0     0     0
+   ENDVALUES
+   INTERPOLATE ALL
+  ENDLOOKUP3
+  ############ ############ ############}
+  ############ ############ ############{
+  LOOKUP3      BLN          LRI_CAPACITY
+   # Belton has 62.1% of the storage space that contributes to LRIT2 gage
+   # Stillhouse has the other 37.9%.  This method allocates channel capacity acc
+   ROWVAR BLN_INDEX_2.STARTINGDISCHARGE
+   COLUMNVAR LRIT2_CAPAC.STARTINGDISCHARGE - LRIT2_LOC.STARTINGDISCHARGE
+   TABLEVAR RELEASE
+   VALUES
+              0 10000
+     85.0     0  2000
+     90.0     0  3000
+    100.0     0  6500
+    110.0     0  9000
+   ENDVALUES
+   INTERPOLATE ALL
+  ENDLOOKUP3
+  ############ ############ ############}
+  ############ ############ ############{
+  LOOKUP3      BLN          CMN_CAPACITY
+   # Belton has 52.9% of the storage space that contributes to CMNT2 gage
+   # Stillhouse has 32.3%, Granger has 14.8%. This method allocates channel capa
+   TSINDEX COLUMNS CMNLRIRMA
+   COLUMNVAR INPUT_TS CFS
+   ROWVAR BLN_INDEX_3.STARTINGDISCHARGE
+   TABLEVAR RELEASE
+   VALUES
+              0 10000
+     95.0  3000     0
+    100.0  5290     0
+    110.0  7500     0
+    115.0  8000     0
+   ENDVALUES
+   INTERPOLATE ALL
+  ENDLOOKUP3
+  ############ ############ ############}
+  ############ ############ ############{
+  LOOKUP3      BLN          TOT_CAPACITY
+   # Look at the summed local flows plus Somerville
+   ROWVAR BLN.STARTINGPOOL
+   COLUMNVAR SHUT_OFF.STARTINGDISCHARGE
+   TABLEVAR RELEASE
+   VALUES
+              0   920  1000 # 920.0  1000
+    594.0 99999  1500     0
+    600.0 99999  2000     0
+    631.0 99999  2500     0
+   ENDVALUES
+   INTERPOLATE ALL
+  ENDLOOKUP3
+  ############ ############ ############}
+  ############ ########### #############{
+  #SETELEVATION BLN         GUIDE_CURVE
+  # VALUES
+  #   01/01    595.0
+  #   12/31    595.0
+  # ENDVALUES
+  # INTERPOLATE
+  # BLENDTBL 0
+  # BLENDTS  0
+  #ENDSETELEVATION
+  ############ ############ ############}
+  ############ ############ ############{
+  SETMIN       BLN          CAPACITIESB
+   LOOKUP3      BLN          NORMAL
+   LOOKUP3      BLN          LRI_CAPACITY
+   LOOKUP3      BLN          CMN_CAPACITY
+   LOOKUP3      BLN          TOT_CAPACITY
+   #SETELEVATION BLN          GUIDE_CURVE
+  ENDSETMIN
+  ############ ############ ############}
+  ############ ########### #############{
+  SPILLWAY     BLN          SPILL
+   TABLE       ELEV_SPILL
+   631.0     0
+   632.0     4000
+   633.0     4500
+   634.0     6500
+   635.0     12500
+   662.0     100000
+   ENDTABLE
+   INTERVALS   12
+INITIALSPILL  0.000000
+  ENDSPILLWAY
+  ############ ############ ############}
+  ############ ############ ############{
+  SETMAX       BLN          FINAL
+   SETMIN       BLN          CAPACITIESB
+   SPILLWAY     BLN          SPILL
+  ENDSETMAX
+  ############ ############ ############}
+  ############ ########### #############{
+  ADJUST       BLN          SET_TO_OBS
+#   TSINPUT OBSERVEDRELEASE BLN_RELEASE
+   TSINPUT OBSERVEDPOOL    BLN_POOL
+   ADJSIM  OFF
+  ENDADJUST
+  ############ ############ ############}
+  ### End RESERVOIR BLN ###}
+  ### Begin NODE BLN_FSTORAGE ###{
+  ############ ############{
+  NODE         BLN_FSTORAGE
+   TSINPUT  INFLOW   ZEROS
+   TSOUTPUT OUTFLOW BLN_FSTORAGE
+   PREVIOUSDISCHARGE 0.000000
+   DISCHARGE 0.000000
+   INITIALINFLOW 0.000000
+   PREVIOUSINFLOW 0.000000
+   INITIALDIVERSION -0.000000
+   PREVIOUSDIVERSION -0.000000
+  ENDNODE
+  ############ ############}
+  ############ ############ ############{
+  LOOKUP3      BLN_FSTORAGE FLOOD_STORAG
+   # Total flood storage between 594 and 631 is 645861.2 ac-ft
+   ROWVAR BLN.ENDINGPOOL
+#    TSINDEX ROWS BLN_POOL
+#    ROWVAR INPUT_TS FT
+   COLUMNVAR 1
+   TABLEVAR AUGMENTATION
+   VALUES
+              0
+    594       0
+    595   13340
+    600   79300
+    605  149911
+    610  228038
+    615  313715
+    620  407354
+    625  508803
+    630  621574
+    635  743010
+    640  875870
+    645 1021610
+    650 1180700
+    655 1354220
+    660 1542730
+    662 1622370
+   ENDVALUES
+   INTERPOLATE ALL
+  ENDLOOKUP3
+  ############ ############ ############}
+  ### End NODE BLN_FSTORAGE ###}
+  ### Begin NODE BLN_PERCENTF ###{
+  ############ ############{
+  NODE         BLN_PERCENTF
+   TSINPUT  INFLOW   ZEROS
+   TSOUTPUT OUTFLOW BLN_PERCENTF
+   PREVIOUSDISCHARGE 0.000000
+   DISCHARGE 0.000000
+   INITIALINFLOW 0.000000
+   PREVIOUSINFLOW 0.000000
+   INITIALDIVERSION -0.000000
+   PREVIOUSDIVERSION -0.000000
+  ENDNODE
+  ############ ############}
+  ############ ############ ############{
+  LOOKUP3      BLN_PERCENTF PERCENT_FULL
+   # Total flood storage between 594 and 631 is 645861.2 ac-ft
+   ROWVAR BLN.ENDINGPOOL
+#    TSINDEX ROWS BLN_POOL
+#    ROWVAR INPUT_TS FT
+   COLUMNVAR 1
+   TABLEVAR AUGMENTATION
+   VALUES
+             0
+    594   0.00
+    595   2.07
+    600  12.28
+    605  23.21
+    610  35.31
+    615  48.57
+    620  63.07
+    625  78.78
+    630  96.24
+    635 115.04
+   ENDVALUES
+   INTERPOLATE ALL
+  ENDLOOKUP3
+  ############ ############ ############}
+  ### End NODE BLN_PERCENTF ###}
+  ### Begin RESERVOIR STI ###{
+  ############ ############
+  RESERVOIR    STI         #{
+   ######## ######## ############
+   TSINPUT  INFLOW   STI_INFLOW
+   TSOUTPUT RELEASE  STI_SIMREL
+   TSOUTPUT POOL     STI_SIMPOOL
+   TABLE   ELEV_STOR
+    #504.00       0.0
+    505.00       0.0
+    506.00       1.0
+    507.00       1.01 #Adjusted
+    508.00       3.0
+    509.00       5.0
+    510.00       7.0
+    511.00      11.0
+    512.00      17.0
+    513.00      26.0
+    514.00      38.0
+    515.00      54.0
+    516.00      75.0
+    517.00     109.0
+    518.00     166.0
+    519.00     249.0
+    520.00     354.0
+    521.00     479.0
+    522.00     629.0
+    523.00     814.0
+    524.00    1035.0
+    525.00    1282.0
+    526.00    1550.0
+    527.00    1838.0
+    528.00    2146.0
+    529.00    2472.0
+    530.00    2817.0
+    531.00    3185.0
+    532.00    3574.0
+    533.00    3986.0
+    534.00    4420.0
+    535.00    4876.0
+    536.00    5350.0
+    537.00    5841.0
+    538.00    6351.0
+    539.00    6879.0
+    540.00    7426.0
+    541.00    7993.0
+    542.00    8582.0
+    543.00    9198.0
+    544.00    9841.0
+    545.00   10514.0
+    546.00   11219.0
+    547.00   11956.0
+    548.00   12724.0
+    549.00   13527.0
+    550.00   14364.0
+    551.00   15236.0
+    552.00   16144.0
+    553.00   17088.0
+    554.00   18069.0
+    555.00   19090.0
+    556.00   20153.0
+    557.00   21257.0
+    558.00   22404.0
+    559.00   23594.0
+    560.00   24825.0
+    561.00   26094.0
+    562.00   27405.0
+    563.00   28762.0
+    564.00   30166.0
+    565.00   31624.0
+    566.00   33136.0
+    567.00   34703.0
+    568.00   36321.0
+    569.00   37991.0
+    570.00   39715.0
+    571.00   41489.0
+    572.00   43313.0
+    573.00   45187.0
+    574.00   47113.0
+    575.00   49090.0
+    576.00   51120.0
+    577.00   53206.0
+    578.00   55350.0
+    579.00   57557.0
+    580.00   59829.0
+    581.00   62163.0
+    582.00   64557.0
+    583.00   67012.0
+    584.00   69533.0
+    585.00   72120.0
+    586.00   74775.0
+    587.00   77494.0
+    588.00   80277.0
+    589.00   83129.0
+    590.00   86050.0
+    591.00   89040.0
+    592.00   92099.0
+    593.00   95233.0
+    594.00   98449.0
+    595.00  101751.0
+    596.00  105128.0
+    597.00  108581.0
+    598.00  112108.0
+    599.00  115710.0
+    600.00  119387.0
+    601.00  123144.0
+    602.00  126982.0
+    603.00  130904.0
+    604.00  134913.0
+    605.00  139013.0
+    606.00  143213.0
+    607.00  147520.0
+    608.00  151943.0
+    609.00  156477.0
+    610.00  161119.0
+    611.00  165878.0
+    612.00  170762.0
+    613.00  175778.0
+    614.00  180935.0
+    615.00  186239.0
+    616.00  191685.0
+    617.00  197278.0
+    618.00  203058.0
+    619.00  209055.0
+    620.00  215185.0
+    621.00  221441.0
+    622.00  227825.0
+    625.00  247630.0
+    630.00  282955.0
+    635.00  321104.0
+    640.00  362046.0
+    645.00  405783.0
+    650.00  452353.0
+    655.00  501783.0
+    660.00  554369.0
+    665.00  610734.0
+    670.00  671194.0
+    675.00  735784.0
+    680.00  804405.0
+    685.00  877126.0
+    690.00  953970.0
+    692.00  985933.0
+    694.00 1018588.0
+    698.00 1084272.0
+   ENDTABLE
+INITIALPOOL  621.689961
+PREVIOUSPOOL  621.689961
+INITIALRELEASE  9.913691
+PREVIOUSRELEASE  9.913903
+   MINPOOL         505.0
+   MINRELEASE        0.0
+INITIALWITHDRAW  17.701487
+INITIALINFLOW  74.249356
+PREVIOUSWITHDRAW  17.714659
+PREVIOUSINFLOW  72.886076
+  ENDRESERVOIR
+  ############ ############}
+  ############ ############ ############{
+  SETWITHDRAW  STI          NEG_INFLOW
+#  TSINPUT   OBSERVEDWITHDRAW  STI_WITHDRAW
+   VALUES
+    ELEV    505.0     698.0     ENDELEV
+    01/01     0.0       0.0
+   ENDVALUES
+   #BLEND             0
+   #BLENDTS           0
+   #INTERPOLATE     ALL
+   INITIALTRANSFER 0.000000
+  ENDSETWITHDRAW
+  ############ ############ ############}
+  ############ ############ ############{
+  LOOKUP3      STI          EVAP
+   ROWVAR       STI.STARTINGPOOL
+   COLUMNVAR    DATE
+   TABLEVAR     WITHDRAWL
+   VALUES
+           1/15   2/15   3/15   4/15   5/15   6/15   7/15   8/15   9/15 \
+           10/15  11/15  12/15
+    506     0.0    0.0    0.0    0.0    0.0    0.0    0.0    0.0    0.0 \
+             0.0    0.0    0.0
+    507     0.0    0.0    0.0    0.0    0.0    0.0    0.0    0.0    0.0 \
+             0.0    0.0    0.0
+    508     0.0    0.0    0.0    0.0    0.0    0.0    0.0    0.0    0.0 \
+             0.0    0.0    0.0
+    509     0.0    0.0    0.0    0.0    0.0    0.0    0.0    0.0    0.0 \
+             0.0    0.0    0.0
+    510     0.0    0.0    0.0    0.0    0.0    0.0    0.0    0.0    0.0 \
+             0.0    0.0    0.0
+    511     0.0    0.0    0.0    0.0    0.0    0.0    0.1    0.0    0.0 \
+             0.0    0.0    0.0
+    512     0.0    0.0    0.0    0.0    0.0    0.1    0.1    0.1    0.1 \
+             0.0    0.0    0.0
+    513     0.0    0.0    0.0    0.1    0.1    0.1    0.1    0.1    0.1 \
+             0.1    0.0    0.0
+    514     0.0    0.1    0.1    0.1    0.1    0.1    0.1    0.1    0.1 \
+             0.1    0.1    0.0
+    515     0.1    0.1    0.1    0.1    0.1    0.2    0.2    0.2    0.1 \
+             0.1    0.1    0.1
+    516     0.1    0.1    0.1    0.2    0.2    0.2    0.3    0.2    0.2 \
+             0.2    0.1    0.1
+    517     0.1    0.2    0.2    0.3    0.3    0.4    0.4    0.4    0.3 \
+             0.3    0.2    0.1
+    518     0.2    0.3    0.4    0.4    0.4    0.6    0.7    0.7    0.5 \
+             0.4    0.3    0.2
+    519     0.3    0.3    0.5    0.6    0.6    0.8    1.0    0.9    0.7 \
+             0.6    0.4    0.3
+    520     0.3    0.4    0.6    0.7    0.7    1.0    1.2    1.1    0.8 \
+             0.7    0.5    0.3
+    521     0.4    0.5    0.7    0.8    0.8    1.2    1.4    1.3    1.0 \
+             0.8    0.6    0.4
+    522     0.5    0.6    0.8    1.0    1.0    1.4    1.7    1.6    1.2 \
+             1.0    0.7    0.5
+    523     0.6    0.7    1.0    1.2    1.3    1.7    2.1    1.9    1.5 \
+             1.2    0.8    0.6
+    524     0.7    0.9    1.2    1.4    1.5    2.0    2.4    2.2    1.8 \
+             1.4    1.0    0.7
+    525     0.7    0.9    1.3    1.6    1.6    2.2    2.6    2.4    1.9 \
+             1.5    1.1    0.8
+    526     0.8    1.0    1.4    1.7    1.7    2.4    2.8    2.6    2.1 \
+             1.6    1.1    0.8
+    527     0.8    1.1    1.5    1.8    1.8    2.5    3.0    2.8    2.2 \
+             1.8    1.2    0.9
+    528     0.9    1.1    1.6    1.9    2.0    2.7    3.2    3.0    2.4 \
+             1.9    1.3    0.9
+    529     0.9    1.2    1.7    2.0    2.1    2.8    3.4    3.1    2.5 \
+             2.0    1.4    1.0
+    530     1.0    1.3    1.8    2.2    2.2    3.0    3.6    3.3    2.6 \
+             2.1    1.5    1.1
+    531     1.1    1.4    1.9    2.3    2.3    3.2    3.8    3.5    2.8 \
+             2.2    1.6    1.1
+    532     1.1    1.4    2.0    2.4    2.5    3.4    4.0    3.8    3.0 \
+             2.4    1.7    1.2
+    533     1.2    1.5    2.1    2.6    2.6    3.6    4.3    4.0    3.1 \
+             2.5    1.7    1.3
+    534     1.2    1.6    2.2    2.7    2.8    3.8    4.5    4.2    3.3 \
+             2.6    1.8    1.3
+    535     1.3    1.7    2.3    2.8    2.9    3.9    4.7    4.4    3.5 \
+             2.7    1.9    1.4
+    536     1.3    1.7    2.4    2.9    3.0    4.1    4.9    4.5    3.6 \
+             2.8    2.0    1.4
+    537     1.4    1.8    2.5    3.0    3.1    4.2    5.1    4.7    3.7 \
+             3.0    2.1    1.5
+    538     1.5    1.9    2.6    3.2    3.2    4.4    5.2    4.9    3.9 \
+             3.1    2.1    1.5
+    539     1.5    1.9    2.7    3.3    3.3    4.5    5.4    5.0    4.0 \
+             3.2    2.2    1.6
+    540     1.6    2.0    2.8    3.4    3.5    4.7    5.6    5.2    4.1 \
+             3.3    2.3    1.6
+    541     1.6    2.1    2.9    3.5    3.6    4.9    5.8    5.4    4.3 \
+             3.4    2.4    1.7
+    542     1.7    2.2    3.0    3.7    3.7    5.1    6.1    5.6    4.5 \
+             3.6    2.5    1.8
+    543     1.8    2.3    3.1    3.8    3.9    5.3    6.3    5.9    4.7 \
+             3.7    2.6    1.9
+    544     1.8    2.4    3.3    4.0    4.1    5.6    6.6    6.2    4.9 \
+             3.9    2.7    2.0
+    545     1.9    2.5    3.4    4.2    4.3    5.8    6.9    6.4    5.1 \
+             4.1    2.8    2.0
+    546     2.0    2.6    3.6    4.4    4.5    6.1    7.3    6.7    5.4 \
+             4.3    3.0    2.1
+    547     2.1    2.7    3.7    4.6    4.7    6.4    7.6    7.0    5.6 \
+             4.5    3.1    2.2
+    548     2.2    2.8    3.9    4.8    4.9    6.7    7.9    7.4    5.8 \
+             4.6    3.2    2.3
+    549     2.3    3.0    4.1    5.0    5.1    6.9    8.3    7.7    6.1 \
+             4.8    3.4    2.4
+    550     2.4    3.1    4.2    5.2    5.3    7.2    8.6    8.0    6.4 \
+             5.0    3.5    2.5
+    551     2.5    3.2    4.4    5.4    5.5    7.5    9.0    8.3    6.6 \
+             5.3    3.7    2.6
+    552     2.6    3.3    4.6    5.6    5.8    7.8    9.4    8.7    6.9 \
+             5.5    3.8    2.7
+    553     2.7    3.5    4.8    5.9    6.0    8.1    9.7    9.0    7.2 \
+             5.7    4.0    2.9
+    554     2.8    3.6    5.0    6.1    6.2    8.5   10.1    9.4    7.4 \
+             5.9    4.1    3.0
+    555     2.9    3.8    5.2    6.3    6.5    8.8   10.5    9.7    7.8 \
+             6.2    4.3    3.1
+    556     3.0    3.9    5.4    6.6    6.7    9.2   10.9   10.1    8.1 \
+             6.4    4.5    3.2
+    557     3.1    4.1    5.6    6.8    7.0    9.5   11.3   10.5    8.4 \
+             6.7    4.6    3.3
+    558     3.3    4.2    5.8    7.1    7.3    9.9   11.8   10.9    8.7 \
+             6.9    4.8    3.5
+    559     3.4    4.4    6.0    7.4    7.5   10.3   12.2   11.3    9.0 \
+             7.2    5.0    3.6
+    560     3.5    4.5    6.2    7.6    7.8   10.6   12.6   11.7    9.3 \
+             7.4    5.2    3.7
+    561     3.6    4.7    6.4    7.8    8.0   10.9   13.0   12.1    9.6 \
+             7.6    5.3    3.8
+    562     3.7    4.8    6.6    8.1    8.3   11.3   13.4   12.5    9.9 \
+             7.9    5.5    4.0
+    563     3.9    5.0    6.9    8.4    8.6   11.7   13.9   12.9   10.3 \
+             8.2    5.7    4.1
+    564     4.0    5.2    7.1    8.7    8.9   12.1   14.4   13.4   10.6 \
+             8.5    5.9    4.2
+    565     4.2    5.4    7.4    9.0    9.2   12.6   15.0   13.9   11.1 \
+             8.8    6.1    4.4
+    566     4.3    5.6    7.7    9.4    9.6   13.0   15.5   14.4   11.5 \
+             9.1    6.4    4.6
+    567     4.5    5.7    7.9    9.7    9.9   13.5   16.1   14.9   11.9 \
+             9.4    6.6    4.7
+    568     4.6    5.9    8.2   10.0   10.2   13.9   16.6   15.4   12.2 \
+             9.7    6.8    4.9
+    569     4.7    6.1    8.4   10.3   10.5   14.4   17.1   15.9   12.6 \
+            10.0    7.0    5.0
+    570     4.9    6.3    8.7   10.6   10.9   14.8   17.7   16.4   13.0 \
+            10.3    7.2    5.2
+    571     5.0    6.5    8.9   10.9   11.2   15.2   18.1   16.8   13.4 \
+            10.6    7.4    5.3
+    572     5.2    6.7    9.2   11.2   11.5   15.6   18.6   17.3   13.8 \
+            10.9    7.6    5.5
+    573     5.3    6.9    9.5   11.6   11.8   16.1   19.2   17.8   14.1 \
+            11.2    7.9    5.6
+    574     5.5    7.0    9.7   11.9   12.1   16.5   19.7   18.2   14.5 \
+            11.5    8.1    5.8
+    575     5.6    7.2   10.0   12.2   12.4   17.0   20.2   18.8   14.9 \
+            11.8    8.3    5.9
+    576     5.8    7.4   10.2   12.5   12.8   17.4   20.8   19.3   15.3 \
+            12.2    8.5    6.1
+    577     5.9    7.6   10.5   12.9   13.1   17.9   21.3   19.8   15.7 \
+            12.5    8.7    6.3
+    578     6.1    7.8   10.8   13.2   13.5   18.4   21.9   20.4   16.2 \
+            12.9    9.0    6.4
+    579     6.3    8.1   11.1   13.6   13.9   19.0   22.6   20.9   16.7 \
+            13.2    9.3    6.6
+    580     6.4    8.3   11.5   14.0   14.3   19.5   23.2   21.6   17.1 \
+            13.6    9.5    6.8
+    581     6.6    8.5   11.8   14.4   14.7   20.0   23.8   22.1   17.6 \
+            14.0    9.8    7.0
+    582     6.8    8.7   12.1   14.8   15.0   20.5   24.5   22.7   18.0 \
+            14.3   10.0    7.2
+    583     7.0    9.0   12.4   15.1   15.4   21.1   25.1   23.3   18.5 \
+            14.7   10.3    7.4
+    584     7.1    9.2   12.7   15.5   15.9   21.6   25.8   23.9   19.0 \
+            15.1   10.6    7.6
+    585     7.3    9.4   13.0   15.9   16.3   22.2   26.4   24.5   19.5 \
+            15.5   10.8    7.8
+    586     7.5    9.7   13.4   16.4   16.7   22.8   27.1   25.2   20.0 \
+            15.9   11.1    8.0
+    587     7.7    9.9   13.7   16.7   17.1   23.3   27.7   25.7   20.5 \
+            16.3   11.4    8.2
+    588     7.9   10.2   14.0   17.1   17.5   23.9   28.4   26.4   21.0 \
+            16.7   11.6    8.4
+    589     8.1   10.4   14.4   17.6   17.9   24.4   29.1   27.0   21.5 \
+            17.1   11.9    8.6
+    590     8.3   10.7   14.7   18.0   18.3   25.0   29.8   27.7   22.0 \
+            17.5   12.2    8.8
+    591     8.5   10.9   15.0   18.4   18.8   25.6   30.5   28.3   22.5 \
+            17.9   12.5    9.0
+    592     8.7   11.2   15.4   18.8   19.2   26.2   31.2   29.0   23.0 \
+            18.3   12.8    9.2
+    593     8.9   11.4   15.8   19.3   19.7   26.9   32.0   29.7   23.6 \
+            18.8   13.1    9.4
+    594     9.1   11.8   16.2   19.8   20.2   27.6   32.9   30.5   24.3 \
+            19.3   13.5    9.7
+    595     9.3   12.0   16.6   20.3   20.7   28.3   33.7   31.3   24.9 \
+            19.7   13.8    9.9
+    596     9.6   12.3   17.0   20.8   21.2   28.9   34.5   32.0   25.4 \
+            20.2   14.1   10.1
+    597     9.8   12.6   17.4   21.2   21.7   29.5   35.2   32.7   26.0 \
+            20.6   14.4   10.3
+    598    10.0   12.8   17.7   21.7   22.1   30.2   36.0   33.3   26.5 \
+            21.1   14.7   10.6
+    599    10.2   13.1   18.1   22.1   22.6   30.8   36.7   34.0   27.1 \
+            21.5   15.0   10.8
+    600    10.4   13.4   18.5   22.6   23.1   31.5   37.5   34.8   27.7 \
+            22.0   15.4   11.0
+    601    10.6   13.7   18.9   23.1   23.6   32.2   38.3   35.5   28.3 \
+            22.5   15.7   11.3
+    602    10.8   14.0   19.3   23.6   24.1   32.8   39.1   36.3   28.9 \
+            22.9   16.0   11.5
+    603    11.1   14.3   19.7   24.1   24.6   33.6   40.0   37.1   29.5 \
+            23.4   16.4   11.8
+    604    11.3   14.6   20.2   24.7   25.1   34.3   40.9   37.9   30.2 \
+            24.0   16.7   12.0
+    605    11.6   15.0   20.6   25.3   25.8   35.1   41.9   38.8   30.9 \
+            24.5   17.2   12.3
+    606    11.9   15.3   21.1   25.9   26.4   36.0   42.9   39.8   31.6 \
+            25.1   17.6   12.6
+    607    12.2   15.7   21.7   26.6   27.1   37.0   44.0   40.8   32.5 \
+            25.8   18.0   12.9
+    608    12.5   16.2   22.3   27.3   27.8   37.9   45.2   41.9   33.3 \
+            26.5   18.5   13.3
+    609    12.8   16.5   22.8   27.9   28.5   38.8   46.3   42.9   34.1 \
+            27.1   19.0   13.6
+    610    13.1   16.9   23.4   28.6   29.2   39.8   47.4   44.0   35.0 \
+            27.8   19.4   13.9
+    611    13.5   17.4   24.0   29.3   29.9   40.8   48.6   45.1   35.9 \
+            28.5   19.9   14.3
+    612    13.8   17.8   24.6   30.1   30.7   41.9   49.9   46.3   36.8 \
+            29.3   20.5   14.7
+    613    14.2   18.3   25.3   30.9   31.5   43.0   51.3   47.6   37.8 \
+            30.1   21.0   15.1
+    614    14.6   18.9   26.0   31.8   32.5   44.3   52.8   48.9   38.9 \
+            30.9   21.6   15.5
+    615    15.0   19.4   26.7   32.7   33.3   45.5   54.2   50.3   40.0 \
+            31.8   22.2   15.9
+    616    15.4   19.9   27.4   33.6   34.2   46.7   55.7   51.6   41.1 \
+            32.6   22.8   16.4
+    617    15.9   20.5   28.2   34.5   35.2   48.1   57.3   53.1   42.2 \
+            33.6   23.5   16.8
+    618    16.5   21.3   29.4   35.9   36.6   50.0   59.5   55.2   43.9 \
+            34.9   24.4   17.5
+    619    17.0   21.9   30.2   36.9   37.7   51.4   61.2   56.8   45.2 \
+            35.9   25.1   18.0
+    620    17.3   22.3   30.8   37.7   38.4   52.4   62.5   57.9   46.1 \
+            36.6   25.6   18.4
+    621    17.7   22.8   31.4   38.5   39.2   53.5   63.8   59.1   47.0 \
+            37.4   26.1   18.7
+    622    18.1   23.4   32.3   39.5   40.2   54.9   65.4   60.7   48.3 \
+            38.3   26.8   19.2
+    625    18.0   23.2   32.0   39.1   39.9   54.4   64.8   60.1   47.8 \
+            38.0   26.6   19.0
+    630    19.6   25.3   34.9   42.6   43.5   59.3   70.7   65.6   52.2 \
+            41.4   29.0   20.8
+    635    21.3   27.5   37.9   46.4   47.3   64.5   76.9   71.3   56.7 \
+            45.0   31.5   22.6
+    640    23.1   29.8   41.1   50.2   51.2   69.9   83.3   77.2   61.4 \
+            48.8   34.1   24.5
+    645    24.9   32.1   44.3   54.3   55.3   75.5   89.9   83.4   66.4 \
+            52.7   36.8   26.4
+    650    26.9   34.6   47.8   58.4   59.6   81.3   96.9   89.9   71.5 \
+            56.8   39.7   28.5
+    655    28.9   37.2   51.3   62.8   64.0   87.4  104.1   96.5   76.8 \
+            61.0   42.6   30.6
+    660    30.9   39.9   55.0   67.3   68.6   93.6  111.6  103.5   82.3 \
+            65.4   45.7   32.8
+    665    33.1   42.6   58.8   72.0   73.4  100.1  119.3  110.6   88.0 \
+            69.9   48.9   35.1
+    670    35.3   45.5   62.8   76.8   78.3  106.8  127.3  118.1   93.9 \
+            74.6   52.1   37.4
+    675    37.6   48.4   66.8   81.8   83.4  113.8  135.5  125.7  100.0 \
+            79.4   55.5   39.8
+    680    39.9   51.5   71.0   86.9   88.6  120.9  144.1  133.6  106.3 \
+            84.4   59.0   42.3
+    685    42.4   54.6   75.4   92.2   94.0  128.3  152.9  141.8  112.7 \
+            89.6   62.6   44.9
+    690    44.9   57.9   79.8   97.7   99.6  135.9  161.9  150.2  119.4 \
+            94.9   66.3   47.6
+    692    45.9   59.2   81.6   99.9  101.9  139.0  165.6  153.6  122.1 \
+            97.0   67.8   48.7
+    694    46.9   60.5   83.5  102.1  104.2  142.1  169.3  157.0  124.9 \
+            99.2   69.4   49.8
+    698    49.1   63.2   87.2  106.7  108.8  148.5  176.9  164.1  130.5 \
+           103.7   72.5   52.0
+   ENDVALUES
+   INTERPOLATE ALL
+  ENDLOOKUP3
+  ############ ############ ############}
+  ############ ############ ############{
+  SETSUM       STI          NEGINFW_EVAP
+   SETWITHDRAW  STI          NEG_INFLOW
+   LOOKUP3      STI          EVAP
+  ENDSETSUM
+  ############ ############ ############}
+  ############ ############ ############{
+  LOOKUP3      STI          NORMAL
+   ROWVAR STI.STARTINGPOOL
+   COLUMNVAR STI_INDEX.STARTINGDISCHARGE
+   TABLEVAR RELEASE
+   VALUES
+             85    95   100   110   125
+    505.0     1     1     1     1     1
+    622.0     1     1    10    30   100
+    625.0   200   700  1400  2000  2200
+    635.0   500  1000  1500  2500  3000
+    640.0   700  1100  2000  3500  4000
+    655.0   800  1200  2200  3500  5000
+    666.0  1500  2500  3500  3900  5000
+    667.0    25    50   100   100   110
+    675.0     0     0     0     0     0
+   ENDVALUES
+   INTERPOLATE ALL
+  ENDLOOKUP3
+  ############ ############ ############}
+  ############ ############ ############{
+  LOOKUP3      STI          LRI_CAPACITY
+   # Belton has 62.1% of the storage space that contributes to LRIT2 gage
+   # Stillhouse has the other 37.9%.  This method allocates channel capacity acc
+   ROWVAR STI_INDEX_2.STARTINGDISCHARGE
+   COLUMNVAR LRIT2_CAPAC.STARTINGDISCHARGE - LRIT2_LOC.STARTINGDISCHARGE
+   TABLEVAR RELEASE
+   VALUES
+              0 10000
+     90.0     0  3000
+    100.0     0  3790
+    110.0     0  6000
+    115.0     0  8000
+   ENDVALUES
+   INTERPOLATE ALL
+  ENDLOOKUP3
+  ############ ############ ############}
+  ############ ############ ############{
+  LOOKUP3      STI          CMN_CAPACITY
+   # Belton has 52.9% of the storage space that contributes to CMNT2 gage
+   # Stillhouse has 32.3%, Granger has 14.8%. This method allocates channel capa
+   TSINDEX COLUMNS CMNLRIRMA
+   COLUMNVAR INPUT_TS CFS
+   ROWVAR STI_INDEX_3.STARTINGDISCHARGE
+   TABLEVAR RELEASE
+   VALUES
+              0 10000
+     90.0  1500     0
+     95.0  3200     0
+    100.0  3230     0
+    105.0  4115     0
+    110.0  5000     0
+    115.0  7000     0
+   ENDVALUES
+   INTERPOLATE ALL
+  ENDLOOKUP3
+  ############ ############ ############}
+  ############ ############ ############{
+  LOOKUP3      STI          TOT_CAPACITY
+   # Look at the summed local flows plus Somerville
+   ROWVAR STI.STARTINGPOOL
+   COLUMNVAR SHUT_OFF.STARTINGDISCHARGE
+   TABLEVAR RELEASE
+   VALUES
+              #0 920.0  1000
+              0   920  1000 # 920.0  1000
+    622.0 99999  1000     0
+    644.0 99999  2000     0
+    666.0 99999  2000     0
+   ENDVALUES
+   INTERPOLATE ALL
+  ENDLOOKUP3
+  ############ ############ ############}
+  ############ ########### #############{
+  #SETELEVATION STI         GUIDE_CURVE
+  # VALUES
+  #   01/01    623.0
+  #   12/31    623.0
+  # ENDVALUES
+  # INTERPOLATE
+  # BLENDTBL 0
+  # BLENDTS  0
+  #ENDSETELEVATION
+  ############ ############ ############}
+  ############ ############ ############{
+  SETMIN       STI          CAPACITIESC
+   LOOKUP3      STI          LRI_CAPACITY
+   LOOKUP3      STI          CMN_CAPACITY
+   LOOKUP3      STI          TOT_CAPACITY
+   LOOKUP3      STI          NORMAL
+   #SETELEVATION STI          GUIDE_CURVE
+  ENDSETMIN
+  ############ ############ ############}
+  ############ ########### #############{
+  SPILLWAY     STI          SPILL
+   TABLE       ELEV_SPILL
+   666.0  0
+   666.5  1500
+   667.0  2500
+   670.0  30000
+   675.0  50000
+   698.0  100000
+   ENDTABLE
+   INTERVALS   12
+INITIALSPILL  0.000000
+  ENDSPILLWAY
+  ############ ############ ############}
+  ############ ############ ############{
+  SETMAX       STI          FINAL
+   SETMIN       STI          CAPACITIESC
+   SPILLWAY     STI          SPILL
+  ENDSETMAX
+  ############ ############ ############}
+  ############ ########### #############{
+  ADJUST       STI          SET_TO_OBS
+#    TSINPUT OBSERVEDRELEASE STI_RELEASE
+   TSINPUT OBSERVEDPOOL    STI_POOL
+   ADJSIM  OFF
+  ENDADJUST
+  ############ ############ ############}
+  ### End RESERVOIR STI ###}
+  ### Begin NODE STI_FSTORAGE ###{
+  ############ ############{
+  NODE         STI_FSTORAGE
+   TSINPUT  INFLOW   ZEROS
+   TSOUTPUT OUTFLOW STI_FSTORAGE
+   PREVIOUSDISCHARGE 0.000000
+   DISCHARGE 0.000000
+   INITIALINFLOW 0.000000
+   PREVIOUSINFLOW 0.000000
+   INITIALDIVERSION -0.000000
+   PREVIOUSDIVERSION -0.000000
+  ENDNODE
+  ############ ############}
+  ############ ############ ############{
+  LOOKUP3      STI_FSTORAGE FLOOD_STORAG
+   # Total flood storage between 622 and 666 is 395001.0 ac-ft
+   ROWVAR STI.ENDINGPOOL
+#    TSINDEX ROWS STI_POOL
+#    ROWVAR INPUT_TS FT
+   COLUMNVAR 1
+   TABLEVAR AUGMENTATION
+   VALUES
+             0
+    622      0
+    625  19805
+    630  55130
+    635  93279
+    640 134221
+    645 177958
+    650 224528
+    655 273958
+    660 326544
+    665 382909
+    670 443369
+    675 507959
+    680 576580
+    685 649301
+    690 726145
+    692 758108
+    694 790763
+    698 856447
+   ENDVALUES
+   INTERPOLATE ALL
+  ENDLOOKUP3
+  ############ ############ ############}
+  ### End NODE STI_FSTORAGE ###}
+  ### Begin NODE STI_PERCENTF ###{
+  ############ ############{
+  NODE         STI_PERCENTF
+   TSINPUT  INFLOW   ZEROS
+   TSOUTPUT OUTFLOW STI_PERCENTF
+   PREVIOUSDISCHARGE 0.000000
+   DISCHARGE 0.000000
+   INITIALINFLOW 0.000000
+   PREVIOUSINFLOW 0.000000
+   INITIALDIVERSION -0.000000
+   PREVIOUSDIVERSION -0.000000
+  ENDNODE
+  ############ ############}
+  ############ ############ ############{
+  LOOKUP3      STI_PERCENTF PERCENT_FULL
+   # Total flood storage between 622 and 666 is 395001.0 ac-ft
+   ROWVAR STI.ENDINGPOOL
+#    TSINDEX ROWS STI_POOL
+#    ROWVAR INPUT_TS FT
+   COLUMNVAR 1
+   TABLEVAR AUGMENTATION
+   VALUES
+             0
+    622   0.00
+    625   5.01
+    630  13.96
+    635  23.61
+    640  33.98
+    645  45.05
+    650  56.84
+    655  69.36
+    660  82.67
+    665  96.94
+    670 112.25
+   ENDVALUES
+   INTERPOLATE ALL
+  ENDLOOKUP3
+  ############ ############ ############}
+  ### Begin NODE LRIT2_LOC ###{
+  ############ ############
+  NODE         LRIT2_LOC
+   TSINPUT  INFLOW LRIT2_LOCAL
+   DISCHARGE 0.000000
+   PREVIOUSDISCHARGE 0.000000
+   INITIALINFLOW 0.000000
+   PREVIOUSINFLOW 0.000000
+   INITIALDIVERSION 0.000000
+   PREVIOUSDIVERSION 0.000000
+  ENDNODE
+  ############ ############
+  ### End NODE LRIT2_LOC ###}
+  ### Begin NODE LRIT2_CAPAC ###{
+  ############ ############
+  NODE         LRIT2_CAPAC
+   TSINPUT  INFLOW   ZEROS
+   TSOUTPUT OUTFLOW LRI_CAPACMOD
+   DISCHARGE 3000.000000
+   PREVIOUSDISCHARGE 3000.000000
+   INITIALINFLOW 0.000000
+   PREVIOUSINFLOW 0.000000
+   INITIALDIVERSION -3000.000000
+   PREVIOUSDIVERSION -3000.000000
+  ENDNODE
+  ############ ############
+  ############ ############ ############{
+  LOOKUP3      LRIT2_CAPAC  HOLD_CAPAC_B
+   COLUMNVAR LRIT2_CAPAC.STARTINGDISCHARGE
+   ROWVAR BLN.STARTINGPOOL
+   TABLEVAR AUGMENTATION
+   VALUES
+              0  2999  5999  9999
+    594.0  3000  3000  3000  3000
+    596.0  3000  3000  6000  6000
+    596.5  6000  6000  6000  6000
+    605.0  6000  6000  6000 10000
+    610.0 10000 10000 10000 10000
+   ENDVALUES
+  ENDLOOKUP3
+  ############ ############ ############}
+  ############ ############ ############{
+  LOOKUP3      LRIT2_CAPAC  HOLD_CAPAC_S
+   COLUMNVAR LRIT2_CAPAC.STARTINGDISCHARGE
+   ROWVAR STI.STARTINGPOOL
+   TABLEVAR AUGMENTATION
+   VALUES
+              0  2999  5999  9999
+    622.0  3000  3000  3000  3000
+    624.0  3000  3000  6000  6000
+    625.0  6000  6000  6000  6000
+    635.0  6000  6000  6000 10000
+    640.0 10000 10000 10000 10000
+   ENDVALUES
+  ENDLOOKUP3
+  ############ ############ ############}
+  ############ ############ ############{
+  # This method takes the minimum of two augmentations
+  # This is equivalent to taking the maximum of the two values
+  # because augmentations are negative diversions.
+  # This method should be thought of as taking the max, not the min
+  SETMIN       LRIT2_CAPAC  TAKE_LARGEST
+   LOOKUP3      LRIT2_CAPAC  HOLD_CAPAC_B
+   LOOKUP3      LRIT2_CAPAC  HOLD_CAPAC_S
+  ENDSETMIN
+  ############ ############ ############}
+  ### End NODE LRIT2_CAPAC ###}
+  ### Begin RESERVOIR GGL ###{
+  ############ ############{
+  RESERVOIR    GGL
+   ######## ######## ############
+   TSINPUT  INFLOW   GGL_INFLOW
+   TSOUTPUT RELEASE  GGL_SIMREL
+   TSOUTPUT POOL     GGL_SIMPOOL
+   TABLE   ELEV_STOR
+    708        0
+    709        1
+    710        3
+    711        5
+    712        8
+    713       12
+    714       17
+    715       24
+    716       31
+    717       41
+    718       52
+    719       66
+    720       81
+    721       98
+    722      118
+    723      141
+    724      166
+    725      197
+    726      239
+    727      291
+    728      353
+    729      427
+    730      516
+    731      617
+    732      728
+    733      850
+    734      982
+    735     1123
+    736     1277
+    737     1441
+    738     1619
+    739     1811
+    740     2020
+    741     2243
+    742     2479
+    743     2730
+    744     2994
+    745     3273
+    746     3569
+    747     3880
+    748     4206
+    749     4547
+    750     4904
+    751     5276
+    752     5663
+    753     6064
+    754     6478
+    755     6905
+    756     7346
+    757     7805
+    758     8282
+    759     8779
+    760     9293
+    761     9828
+    762    10382
+    763    10957
+    764    11552
+    765    12169
+    766    12809
+    767    13471
+    768    14159
+    769    14871
+    770    15609
+    771    16373
+    772    17161
+    773    17972
+    774    18806
+    775    19665
+    776    20546
+    777    21450
+    778    22380
+    779    23334
+    780    24314
+    781    25322
+    782    26356
+    783    27416
+    784    28506
+    785    29625
+    786    30775
+    787    31951
+    788    33154
+    789    34382
+    790    35632
+    791    36904
+    795    42412
+    800    50162
+    805    58897
+    810    68527
+    815    79177
+    820    90937
+    825   103897
+    830   118207
+    835   133897
+    840   151057
+    845   170122
+    850   191362
+    855   214962
+    860   241062
+    865   269677
+    870   300867
+    872   314072
+    874   327697
+    876   341757
+    878   356267
+    879   363682
+   ENDTABLE
+INITIALPOOL  789.750000
+PREVIOUSPOOL  789.759843
+INITIALRELEASE  3.653035
+PREVIOUSRELEASE  3.654766
+   MINPOOL         708.0
+   MINRELEASE        0.0
+INITIALWITHDRAW  37.954338
+INITIALINFLOW  0.000000
+PREVIOUSWITHDRAW  37.969382
+PREVIOUSINFLOW  0.000000
+  ENDRESERVOIR
+  ############ ############}
+  ############ ############ ############{
+  SETWITHDRAW  GGL          NEG_INFLOW
+#   TSINPUT   OBSERVEDWITHDRAW  GGL_WITHDRAW
+   VALUES
+    ELEV    700.0     879.0     ENDELEV
+    01/01     0.0       0.0
+   ENDVALUES
+   INITIALTRANSFER 0.000000
+  ENDSETWITHDRAW
+  ############ ############ ############}
+  ############ ############ ############{
+  SETWITHDRAW  GGL          DIVERSION
+   TSINPUT   OBSERVEDWITHDRAW  GGL_DIVERSN
+   VALUES
+    ELEV    445.0     570.0     ENDELEV
+    01/01     0.0       0.0
+   ENDVALUES
+   INITIALTRANSFER 34.801850
+  ENDSETWITHDRAW
+  ############ ############ ############}
+  ############ ############ ############{
+  LOOKUP3      GGL          EVAP
+   COLUMNVAR    DATE
+   ROWVAR       GGL.STARTINGPOOL
+   TABLEVAR     WITHDRAWAL
+   VALUES
+          01/15  02/15  03/15  04/15  05/15  06/15  07/15  08/15  09/15 \
+           10/15  11/15  12/15
+    706   0.000  0.000  0.000  0.000  0.000  0.000  0.000  0.000  0.000 \
+           0.000  0.000  0.000
+    707   0.000  0.000  0.000  0.000  0.000  0.000  0.000  0.000  0.000 \
+           0.000  0.000  0.000
+    708   0.000  0.000  0.000  0.000  0.000  0.000  0.000  0.000  0.000 \
+           0.000  0.000  0.000
+    709   0.003  0.003  0.005  0.007  0.007  0.009  0.010  0.010  0.008 \
+           0.006  0.004  0.003
+    710   0.005  0.007  0.011  0.013  0.014  0.017  0.020  0.020  0.016 \
+           0.012  0.008  0.006
+    711   0.008  0.010  0.016  0.020  0.021  0.026  0.030  0.031  0.024 \
+           0.018  0.012  0.008
+    712   0.008  0.010  0.016  0.020  0.021  0.026  0.030  0.031  0.024 \
+           0.018  0.012  0.008
+    713   0.013  0.017  0.027  0.033  0.036  0.044  0.049  0.051  0.040 \
+           0.030  0.020  0.014
+    714   0.016  0.021  0.032  0.039  0.043  0.052  0.059  0.061  0.048 \
+           0.036  0.025  0.017
+    715   0.018  0.024  0.038  0.046  0.050  0.061  0.069  0.071  0.056 \
+           0.042  0.029  0.020
+    716   0.024  0.031  0.048  0.059  0.064  0.078  0.089  0.092  0.071 \
+           0.054  0.037  0.025
+    717   0.026  0.035  0.054  0.065  0.072  0.087  0.099  0.102  0.079 \
+           0.059  0.041  0.028
+    718   0.034  0.045  0.070  0.085  0.093  0.113  0.128  0.132  0.103 \
+           0.077  0.053  0.037
+    719   0.037  0.049  0.075  0.092  0.100  0.122  0.138  0.143  0.111 \
+           0.083  0.057  0.040
+    720   0.042  0.055  0.086  0.105  0.114  0.139  0.158  0.163  0.127 \
+           0.095  0.065  0.045
+    721   0.047  0.062  0.097  0.118  0.129  0.157  0.178  0.183  0.143 \
+           0.107  0.074  0.051
+    722   0.055  0.073  0.113  0.137  0.150  0.183  0.207  0.214  0.167 \
+           0.125  0.086  0.059
+    723   0.063  0.083  0.129  0.157  0.172  0.209  0.237  0.245  0.191 \
+           0.143  0.098  0.068
+    724   0.071  0.094  0.145  0.177  0.193  0.235  0.267  0.275  0.214 \
+           0.161  0.110  0.076
+    725   0.092  0.121  0.188  0.229  0.250  0.305  0.346  0.357  0.278 \
+           0.208  0.143  0.099
+    726   0.126  0.166  0.258  0.314  0.343  0.418  0.474  0.489  0.381 \
+           0.286  0.196  0.136
+    727   0.150  0.198  0.306  0.373  0.408  0.496  0.563  0.581  0.453 \
+           0.339  0.233  0.161
+    728   0.176  0.232  0.360  0.438  0.479  0.583  0.662  0.683  0.532 \
+           0.399  0.274  0.190
+    729   0.216  0.284  0.440  0.536  0.587  0.713  0.810  0.836  0.651 \
+           0.488  0.335  0.232
+    730   0.252  0.333  0.515  0.628  0.687  0.835  0.948  0.978  0.762 \
+           0.571  0.393  0.272
+    731   0.279  0.367  0.569  0.693  0.759  0.922  1.047  1.080  0.842 \
+           0.631  0.433  0.300
+    732   0.308  0.405  0.628  0.765  0.837  1.018  1.156  1.192  0.929 \
+           0.696  0.478  0.331
+    733   0.334  0.440  0.682  0.831  0.909  1.105  1.255  1.294  1.008 \
+           0.756  0.519  0.360
+    734   0.360  0.475  0.735  0.896  0.980  1.192  1.354  1.396  1.088 \
+           0.815  0.560  0.388
+    735   0.387  0.509  0.789  0.961  1.052  1.279  1.452  1.498  1.167 \
+           0.875  0.601  0.416
+    736   0.418  0.551  0.853  1.040  1.138  1.383  1.571  1.620  1.263 \
+           0.946  0.650  0.450
+    737   0.450  0.593  0.918  1.118  1.224  1.488  1.689  1.743  1.358 \
+           1.017  0.699  0.484
+    738   0.486  0.641  0.993  1.210  1.324  1.610  1.828  1.885  1.469 \
+           1.101  0.757  0.524
+    739   0.528  0.697  1.079  1.315  1.438  1.749  1.986  2.049  1.596 \
+           1.196  0.822  0.569
+    740   0.565  0.745  1.154  1.406  1.539  1.871  2.124  2.191  1.707 \
+           1.279  0.879  0.609
+    741   0.605  0.797  1.234  1.504  1.646  2.001  2.272  2.344  1.826 \
+           1.368  0.941  0.651
+    742   0.642  0.846  1.310  1.596  1.746  2.123  2.411  2.487  1.938 \
+           1.452  0.998  0.691
+    743   0.678  0.894  1.385  1.687  1.846  2.245  2.549  2.629  2.049 \
+           1.535  1.055  0.731
+    744   0.713  0.939  1.454  1.772  1.939  2.358  2.677  2.762  2.152 \
+           1.612  1.108  0.768
+    745   0.755  0.995  1.540  1.877  2.054  2.497  2.836  2.925  2.279 \
+           1.708  1.174  0.813
+    746   0.799  1.053  1.632  1.988  2.175  2.645  3.004  3.098  2.414 \
+           1.809  1.243  0.861
+    747   0.839  1.105  1.712  2.086  2.283  2.776  3.152  3.251  2.533 \
+           1.898  1.305  0.904
+    748   0.878  1.157  1.793  2.184  2.390  2.906  3.300  3.404  2.652 \
+           1.987  1.366  0.946
+    749   0.918  1.209  1.873  2.283  2.497  3.037  3.448  3.557  2.771 \
+           2.076  1.427  0.989
+    750   0.957  1.261  1.954  2.381  2.605  3.167  3.596  3.710  2.890 \
+           2.166  1.489  1.031
+    751   0.999  1.317  2.039  2.485  2.719  3.306  3.754  3.873  3.017 \
+           2.261  1.554  1.076
+    752   1.039  1.369  2.120  2.583  2.827  3.437  3.903  4.026  3.137 \
+           2.350  1.615  1.119
+    753   1.070  1.410  2.184  2.662  2.912  3.541  4.021  4.148  3.232 \
+           2.422  1.664  1.153
+    754   1.104  1.455  2.254  2.747  3.005  3.654  4.150  4.281  3.335 \
+           2.499  1.718  1.190
+    755   1.141  1.504  2.329  2.838  3.106  3.776  4.288  4.423  3.446 \
+           2.582  1.775  1.229
+    756   1.183  1.559  2.415  2.943  3.220  3.915  4.446  4.586  3.573 \
+           2.677  1.840  1.275
+    757   1.230  1.622  2.512  3.061  3.349  4.072  4.624  4.770  3.716 \
+           2.784  1.914  1.326
+    758   1.280  1.688  2.614  3.185  3.485  4.237  4.812  4.963  3.867 \
+           2.898  1.992  1.379
+    759   1.328  1.750  2.710  3.303  3.614  4.394  4.989  5.147  4.010 \
+           3.005  2.065  1.430
+    760   1.380  1.819  2.818  3.434  3.757  4.568  5.187  5.351  4.169 \
+           3.124  2.147  1.487
+    761   1.433  1.889  2.925  3.564  3.900  4.742  5.385  5.555  4.328 \
+           3.243  2.229  1.544
+    762   1.483  1.954  3.027  3.689  4.036  4.907  5.572  5.748  4.479 \
+           3.356  2.306  1.598
+    763   1.538  2.027  3.140  3.826  4.186  5.090  5.780  5.962  4.645 \
+           3.481  2.392  1.657
+    764   1.591  2.096  3.247  3.957  4.329  5.264  5.977  6.166  4.804 \
+           3.600  2.474  1.714
+    765   1.651  2.176  3.370  4.107  4.494  5.464  6.205  6.400  4.987 \
+           3.736  2.568  1.779
+    766   1.712  2.256  3.494  4.258  4.659  5.664  6.432  6.635  5.169 \
+           3.873  2.662  1.844
+    767   1.775  2.339  3.623  4.415  4.830  5.873  6.669  6.879  5.360 \
+           4.016  2.760  1.912
+    768   1.840  2.426  3.757  4.578  5.009  6.091  6.916  7.134  5.558 \
+           4.165  2.863  1.983
+    769   1.906  2.512  3.891  4.742  5.188  6.308  7.163  7.389  5.757 \
+           4.314  2.965  2.054
+    770   1.975  2.602  4.031  4.912  5.374  6.534  7.420  7.654  5.963 \
+           4.468  3.071  2.127
+    771   2.040  2.689  4.165  5.075  5.553  6.752  7.667  7.909  6.162 \
+           4.617  3.173  2.198
+    772   2.106  2.776  4.299  5.239  5.732  6.969  7.914  8.164  6.360 \
+           4.766  3.276  2.269
+    773   2.161  2.848  4.412  5.376  5.882  7.152  8.121  8.378  6.527 \
+           4.891  3.361  2.328
+    774   2.227  2.935  4.546  5.540  6.061  7.370  8.368  8.632  6.726 \
+           5.039  3.464  2.399
+    775   2.287  3.015  4.669  5.690  6.226  7.570  8.596  8.867  6.908 \
+           5.176  3.558  2.464
+    776   2.348  3.094  4.793  5.840  6.390  7.770  8.823  9.101  7.091 \
+           5.313  3.652  2.529
+    777   2.411  3.178  4.921  5.997  6.562  7.979  9.060  9.346  7.282 \
+           5.456  3.750  2.597
+    778   2.477  3.264  5.056  6.161  6.741  8.196  9.307  9.601  7.480 \
+           5.605  3.852  2.668
+    779   2.542  3.351  5.190  6.324  6.920  8.414  9.554  9.855  7.679 \
+           5.753  3.954  2.739
+    780   2.611  3.441  5.329  6.494  7.106  8.640  9.811 10.120  7.885 \
+           5.908  4.061  2.813
+    781   2.684  3.538  5.480  6.678  7.306  8.884 10.088 10.406  8.107 \
+           6.075  4.175  2.892
+    782   2.753  3.628  5.619  6.848  7.492  9.110 10.344 10.671  8.314 \
+           6.229  4.282  2.966
+    783   2.826  3.725  5.769  7.031  7.693  9.354 10.621 10.956  8.536 \
+           6.396  4.396  3.045
+    784   2.905  3.829  5.930  7.227  7.907  9.615 10.917 11.262  8.774 \
+           6.574  4.519  3.130
+    785   2.984  3.933  6.091  7.423  8.122  9.876 11.214 11.568  9.013 \
+           6.753  4.641  3.215
+    786   3.058  4.030  6.242  7.606  8.322 10.119 11.490 11.853  9.235 \
+           6.920  4.756  3.294
+    787   3.129  4.124  6.387  7.783  8.516 10.354 11.757 12.128  9.449 \
+           7.080  4.866  3.371
+    788   3.197  4.214  6.526  7.953  8.702 10.580 12.014 12.393  9.656 \
+           7.235  4.973  3.444
+    789   3.260  4.297  6.655  8.110  8.873 10.789 12.251 12.638  9.846 \
+           7.378  5.071  3.512
+    790   3.315  4.370  6.768  8.247  9.024 10.972 12.459 12.852 10.013 \
+           7.503  5.157  3.572
+    791   3.384  4.460  6.907  8.417  9.210 11.198 12.716 13.117 10.220 \
+           7.657  5.263  3.645
+    795   3.714  4.895  7.582  9.239 10.109 12.291 13.957 14.397 11.217 \
+           8.405  5.777  4.001
+    800   4.185  5.516  8.543 10.411 11.391 13.851 15.728 16.224 12.640 \
+           9.471  6.510  4.509
+    805   4.701  6.196  9.597 11.694 12.795 15.558 17.666 18.224 14.199 \
+          10.639  7.312  5.065
+    810   5.265  6.939 10.747 13.097 14.330 17.424 19.785 20.409 15.901 \
+          11.914  8.189  5.672
+    815   5.879  7.749 12.001 14.625 16.002 19.457 22.094 22.791 17.757 \
+          13.305  9.145  6.334
+    820   6.548  8.629 13.365 16.287 17.820 21.668 24.604 25.381 19.775 \
+          14.817 10.184  7.054
+    825   7.273  9.585 14.845 18.090 19.793 24.067 27.328 28.190 21.964 \
+          16.457 11.311  7.835
+    830   8.057 10.619 16.446 20.042 21.929 26.663 30.277 31.232 24.333 \
+          18.232 12.531  8.680
+    835   8.904 11.736 18.176 22.149 24.235 29.467 33.460 34.516 26.892 \
+          20.150 13.849  9.593
+    840   9.817 12.939 20.040 24.420 26.719 32.488 36.891 38.055 29.649 \
+          22.216 15.269 10.576
+    845  10.799 14.232 22.043 26.862 29.391 35.737 40.580 41.860 32.614 \
+          24.437 16.796 11.634
+    850  11.852 15.621 24.193 29.482 32.258 39.222 44.538 45.943 35.795 \
+          26.820 18.434 12.769
+    855  12.980 17.107 26.496 32.288 35.327 42.955 48.776 50.315 39.201 \
+          29.373 20.188 13.984
+    860  14.186 18.696 28.956 35.286 38.609 46.945 53.306 54.988 42.842 \
+          32.101 22.063 15.283
+    865  15.472 20.391 31.582 38.486 42.109 51.201 58.139 59.974 46.727 \
+          35.011 24.064 16.668
+    870  16.842 22.196 34.378 41.893 45.837 55.734 63.287 65.283 50.864 \
+          38.111 26.194 18.144
+    872  17.414 22.950 35.546 43.316 47.394 57.627 65.436 67.501 52.591 \
+          39.405 27.084 18.760
+    874  18.000 23.723 36.742 44.774 48.989 59.566 67.638 69.772 54.361 \
+          40.731 27.996 19.392
+    876  18.600 24.514 37.967 46.267 50.623 61.553 69.894 72.099 56.174 \
+          42.090 28.929 20.038
+    878  19.215 25.324 39.222 47.796 52.296 63.587 72.204 74.482 58.031 \
+          43.481 29.885 20.700
+    879  19.528 25.736 39.861 48.574 53.147 64.622 73.380 75.695 58.975 \
+          44.189 30.372 21.037
+   ENDVALUES
+   INTERPOLATE ALL
+  ENDLOOKUP3
+  ############ ############ ############}
+  ############ ############ ############{
+  SETSUM       GGL          NEG_N_EVAP
+   SETWITHDRAW  GGL          NEG_INFLOW
+   SETWITHDRAW  GGL          DIVERSION
+   LOOKUP3      GGL          EVAP
+  ENDSETSUM
+  ############ ############ ############}
+  ############ ############ ############{
+  LOOKUP3      GGL          SLOW_UP
+   COLUMNVAR GGL.STARTINGRELEASE
+   ROWVAR GGL.STARTINGPOOL
+   TABLEVAR RELEASE
+   VALUES
+              0  170 350  650 1000 1200 1500 2000 2500
+    779       4    4   4    4    4    4    4    4    4
+    791.99  170  350 650 1000 1200 1500 2000 2500 9999
+   ENDVALUES
+   INTERPOLATE COLUMNS
+  ENDLOOKUP3
+  ############ ############ ############}
+  ############ ############ ############{
+  LOOKUP3      GGL          FIRST_GO
+   COLUMNVAR GGL_INDEX.STARTINGDISCHARGE
+   ROWVAR GGL.STARTINGPOOL
+   TABLEVAR RELEASE
+   VALUES
+             85  100  115
+    700       0    0    0
+    765       2    2    2
+    777       3    3    3
+    779       4    4    4
+    791.49  170  170  170
+    793.49  170  250  650
+    795     170  400  650
+    800     250  650  800
+    820     650  800 1300
+   ENDVALUES
+   INTERPOLATE COLUMNS
+  ENDLOOKUP3
+  ############ ############ ############}
+  ############ ############ ############{
+  SETMIN       GGL          SLOW_UP
+   LOOKUP3      GGL          SLOW_UP
+   LOOKUP3      GGL          FIRST_GO
+  ENDSETMIN
+  ############ ############ ############}
+  ############ ############ ############{
+  LOOKUP3      GGL          KEEP_IT_UP
+   COLUMNVAR GGL.STARTINGRELEASE
+   ROWVAR GGL.STARTINGPOOL
+   TABLEVAR RELEASE
+   VALUES
+               0  170  250  650  800 1300 2000
+    779        4    4    4    4    4    4    4
+    791.99     0  170  250  250  650  800  800
+    795        0  170  250  650  650  800  800
+    800        0  170  250  650  650  800 1300
+    820        0  170  250  650  800 1300 2000
+   ENDVALUES
+   INTERPOLATE COLUMNS
+  ENDLOOKUP3
+  ############ ############ ############}
+  ############ ############ ############{
+  SETMAX       GGL          RECOVER
+   SETMIN       GGL          SLOW_UP
+    #LOOKUP3      GGL          SLOW_UP
+    #LOOKUP3      GGL          FIRST_GO
+#    LOOKUP3      GGL          KEEP_IT_UP
+  ENDSETMAX
+  ############ ############ ############}
+  ############ ############ ############{
+  LOOKUP3      GGL          MORETHANINFL
+   COLUMNVAR GGL.PREVIOUSINFLOW + GGL.STARTINGINFLOW + GGL.ENDINGINFLOW
+   ROWVAR GGL.STARTINGRELEASE
+   TABLEVAR RELEASE
+   VALUES
+              0  3000 9000
+       0      4     4    4
+      50     50    50   50
+    1000   1000  1100 3300
+   ENDVALUES
+   INTERPOLATE ALL
+  ENDLOOKUP3
+  ############ ############ ############}
+  ############ ############ ############{
+  SETMAX       GGL          RECOVER_B
+   SETMIN       GGL          SLOW_UP
+    #LOOKUP3      GGL          SLOW_UP
+    #LOOKUP3      GGL          FIRST_GO
+   LOOKUP3      GGL          KEEP_IT_UP
+   LOOKUP3      GGL          MORETHANINFL
+  ENDSETMAX
+  ############ ############ ############}
+  ############ ############ ############{
+  LOOKUP3      GGL          NORMAL
+   COLUMNVAR GGL_INDEX.STARTINGDISCHARGE - GNG_INDEX.STARTINGDISCHARGE
+   ROWVAR GGL.STARTINGPOOL
+   TABLEVAR RELEASE
+   VALUES
+            -15    0    5   15
+    700       0    0    0    0
+    765       2    2    2    2
+    777       3    3    3    3
+    791.0     4    4    4    4
+    791.5    30   40   45   50
+    793.5   170  250  300  350
+    795     250  300  400  550
+    800     250  650  750  800
+    810     275  675  800 1100
+    820     300  700  950 1300
+    833.1   350  800 1050 1300
+    835.0     0    0    0    0
+   ENDVALUES
+   INTERPOLATE ALL
+  ENDLOOKUP3
+  ############ ############ ############}
+  ########### ############ ############{
+  LOOKUP3     GGL          TOT_CAPACITY
+   # Look at the summed local flows plus Somerville
+   ROWVAR GGL.STARTINGPOOL
+   COLUMNVAR SHUT_OFF.STARTINGDISCHARGE
+   TABLEVAR RELEASE
+   VALUES
+              0   910  1000 # 920.0  1000
+    780.0 99999     4     4
+    791.0 99999   500     0
+    815.0 99999   800     0
+    834.0 99999  1300     0
+   ENDVALUES
+   INTERPOLATE ALL
+  ENDLOOKUP3
+  ############ ############ ############}
+  ############ ############ ############{
+  LOOKUP3      GGL          GNG_NORMAL
+   ROWVAR GNG.STARTINGPOOL
+   COLUMNVAR GNG_INDEX.STARTINGDISCHARGE
+   TABLEVAR RELEASE
+   VALUES
+             85    95   100   110   125
+    504.0     4     4     4     4     4
+    505.0   350   700   750  1500  2000
+    505.5  1000  1000  1000  2000  2500
+    508.0  2000  2000  2500  3000  3000
+    515.0  2500  3000  3500  3500  3500
+    527.5  3500  4000  4000  4000  4000
+    528.7     0     0     0     0     0
+   ENDVALUES
+   INTERPOLATE ALL
+  ENDLOOKUP3
+  ############ ############ ############}
+  ############ ############ ############{
+  LOOKUP3      GGL          GNG_CMN_CAP
+   # Belton has 52.9% of the storage space that contributes to CMNT2 gage
+   # Stillhouse has 32.3%, Granger has 14.8%. This method allocates channel capa
+   TSINDEX COLUMNS CMNLRIRMA
+   COLUMNVAR INPUT_TS CFS
+   ROWVAR GNG_INDEX_3.STARTINGDISCHARGE
+   TABLEVAR RELEASE
+   VALUES
+              0 10000
+     75.0  2000     0
+     95.0  2000     0
+    100.0  2500     0
+    110.0  3000     0
+   ENDVALUES
+   INTERPOLATE ALL
+  ENDLOOKUP3
+  ############ ############ ############}
+  ############ ############ ############{
+  LOOKUP3      GGL          GNG_TOT_CAP
+   # Look at the summed local flows plus Somerville
+   ROWVAR GNG.STARTINGPOOL
+   COLUMNVAR SHUT_OFF.STARTINGDISCHARGE
+   TABLEVAR RELEASE
+   VALUES
+              #0 920.0  1000
+              0   920  1000 # 920.0  1000
+    504.0 99999  1000     0
+    515.0 99999  2000     0
+    528.0 99999  2000     0
+   ENDVALUES
+   INTERPOLATE ALL
+  ENDLOOKUP3
+  ############ ############ ############}
+  ############ ########### #############{
+  #SETELEVATION GGL         GUIDE_CURVE
+  # VALUES
+  #   01/01    792.0
+  #   12/31    792.0
+  # ENDVALUES
+  # INTERPOLATE
+  # BLENDTBL 0
+  # BLENDTS  0
+  #ENDSETELEVATION
+  ############ ############ ############}
+  ############ ############ ############{
+  SETMIN       GGL          CAPACITIES
+   LOOKUP3      GGL          NORMAL
+   LOOKUP3      GGL          TOT_CAPACITY
+   LOOKUP3      GGL          GNG_NORMAL
+   LOOKUP3      GGL          GNG_CMN_CAP
+   LOOKUP3      GGL          GNG_TOT_CAP
+   #SETELEVATION GGL          GUIDE_CURVE
+  ENDSETMIN
+  ############ ############ ############}
+  ############ ########### #############{
+  SPILLWAY     GGL          SPILL
+   TABLE       ELEV_SPILL
+   834.0     0
+   834.5     1600
+   835.0     3800
+   879.0     25000
+   ENDTABLE
+   INTERVALS   12
+INITIALSPILL  0.000000
+  ENDSPILLWAY
+  ############ ############ ############}
+  ############ ############ ############{
+  SETMAX       GGL          FINAL
+   SETMIN       GGL          CAPACITIES
+   SPILLWAY     GGL          SPILL
+  ENDSETMAX
+  ############ ############ ############}
+  ############ ########### #############{
+  ADJUST       GGL          SET_TO_OBS
+   #TSINPUT OBSERVEDRELEASE GGL_RELEASE
+   TSINPUT OBSERVEDPOOL    GGL_POOL
+   ADJSIM  OFF
+  ENDADJUST
+  ############ ############ ############}
+  ### End RESERVOIR GGL ###}
+  ### Begin NODE GGL_FSTORAGE ###{
+  ############ ############{
+  NODE         GGL_FSTORAGE
+   TSINPUT  INFLOW   ZEROS
+   TSOUTPUT OUTFLOW GGL_FSTORAGE
+   PREVIOUSDISCHARGE 0.000000
+   DISCHARGE 0.000000
+   INITIALINFLOW 0.000000
+   PREVIOUSINFLOW 0.000000
+   INITIALDIVERSION -0.000000
+   PREVIOUSDIVERSION -0.000000
+  ENDNODE
+  ############ ############}
+  ############ ############ ############{
+  LOOKUP3      GGL_FSTORAGE FLOOD_STORAG
+   # Total flood storage between 791 and 834 is 93855.0 ac-ft
+   ROWVAR GGL.ENDINGPOOL
+#    TSINDEX ROWS GGL_POOL
+#    ROWVAR INPUT_TS FT
+   COLUMNVAR 1
+   TABLEVAR AUGMENTATION
+   VALUES
+             0
+    791      0
+    795   5508
+    800  13258
+    805  21993
+    810  31623
+    815  42273
+    820  54033
+    825  66993
+    830  81303
+    835  96993
+    840 114153
+    845 133218
+    850 154458
+    855 178058
+    860 204158
+    865 232773
+    870 263963
+    872 277168
+    874 290793
+    876 304853
+    878 319363
+    879 326778
+   ENDVALUES
+   INTERPOLATE ALL
+  ENDLOOKUP3
+  ############ ############ ############}
+  ### End NODE GGL_FSTORAGE ###}
+  ### Begin NODE GGL_PERCENTF ###{
+  ############ ############{
+  NODE         GGL_PERCENTF
+   TSINPUT  INFLOW   ZEROS
+   TSOUTPUT OUTFLOW GGL_PERCENTF
+   PREVIOUSDISCHARGE 0.000000
+   DISCHARGE 0.000000
+   INITIALINFLOW 0.000000
+   PREVIOUSINFLOW 0.000000
+   INITIALDIVERSION -0.000000
+   PREVIOUSDIVERSION -0.000000
+  ENDNODE
+  ############ ############}
+  ############ ############ ############{
+  LOOKUP3      GGL_PERCENTF PERCENT_FULL
+   # Total flood storage between 791 and 834 is 93855.0 ac-ft
+   ROWVAR GGL.ENDINGPOOL
+#    TSINDEX ROWS GGL_POOL
+#    ROWVAR INPUT_TS FT
+   COLUMNVAR 1
+   TABLEVAR AUGMENTATION
+   VALUES
+             0
+    791   0.00
+    795   5.87
+    800  14.13
+    805  23.43
+    810  33.69
+    815  45.04
+    820  57.57
+    825  71.38
+    830  86.63
+    835 103.34
+   ENDVALUES
+   INTERPOLATE ALL
+  ENDLOOKUP3
+  ############ ############ ############}
+  ### End NODE GGL_PERCENTF ###}
+  ### Begin REACH GGL_TO_GNG ###{
+  ############ ############ {
+  REACH        GGL_TO_GNG
+   TSINPUT  INFLOW GETT2_TOTAL
+  ENDREACH
+  ############ ############ }
+  ############ ############ ############{
+  LAGK         GGL_TO_GNG   GNGT2_LAGK
+   LAG
+    TABLE INFLOW_LAG
+           1.000 12.000
+       20000.229  6.000
+    ENDTABLE
+   ENDLAG
+   K
+    TABLE OUTFLOW_K
+           0.000   6.000
+     1000011.000  12.000
+    ENDTABLE
+   ENDK
+   COINFLOW
+    VALUES
+10.241057
+9.954656
+11.475262
+    ENDVALUES
+   ENDCOINFLOW
+INITIALOUTFLOW  0.000000
+INITIALSTORAGE  0.000000
+INITIALLAGGEDINFLOW  0.000000
+  ENDLAGK
+  ############ ############ ############}
+  ### End REACH GGL_TO_GNG ###}
+  ### Begin NODE GNG_INFLOW ###{
+  ############ ############{
+  NODE         GNG_INFLOW
+   TSINPUT  INFLOW   GNG_LOCAL
+   TSOUTPUT OUTFLOW GNG_TOTIN
+   PREVIOUSDISCHARGE 10.860084
+   DISCHARGE 10.753858
+   INITIALINFLOW 10.753858
+   PREVIOUSINFLOW 10.860084
+   INITIALDIVERSION 0.000000
+   PREVIOUSDIVERSION 0.000000
+  ENDNODE
+  ############ ############}
+  ### End NODE GNG_INFLOW ###}
+  ### Begin RESERVOIR GNG ###{
+  ############ ############{
+  RESERVOIR    GNG
+   ######## ######## ############
+#   TSINPUT  INFLOW   GNG_LOCAL
+#   TSINPUT  INFLOW   GNG_INFLOW
+   TSINPUT  INFLOW   GNG_CPINFL
+   TSOUTPUT RELEASE  GNG_SIMREL
+   TSOUTPUT POOL     GNG_SIMPOOL
+#   TSOUTPUT WITHDRAW GNG_SIMWITH
+   TSOUTPUT STORAGE  GNG_STOR
+   TABLE   ELEV_STOR
+    466.00       0.0
+    467.00       1.0
+    468.00      14.0
+    469.00      48.0
+    470.00     106.0
+    471.00     191.0
+    472.00     305.0
+    473.00     448.0
+    474.00     617.0
+    475.00     820.0
+    476.00    1061.0
+    477.00    1355.0
+    478.00    1731.0
+    479.00    2205.0
+    480.00    2786.0
+    481.00    3475.0
+    482.00    4257.0
+    483.00    5119.0
+    484.00    6064.0
+    485.00    7107.0
+    486.00    8261.0
+    487.00    9532.0
+    488.00   10906.0
+    489.00   12384.0
+    490.00   13968.0
+    491.00   15665.0
+    492.00   17486.0
+    493.00   19441.0
+    494.00   21537.0
+    495.00   23791.0
+    496.00   26215.0
+    497.00   28830.0
+    498.00   31640.0
+    499.00   34625.0
+    500.00   37798.0
+    501.00   41172.0
+    502.00   44749.0
+    503.00   48543.0
+    504.00   52525.0
+    505.00   57808.0
+    510.00   83513.0
+    515.00  115377.0
+    520.00  154124.0
+    525.00  200405.0
+    530.00  254775.0
+    535.00  317619.0
+    540.00  389762.0
+    545.00  471255.0
+    550.00  562105.0
+    552.00  601105.0
+    554.00  641555.0
+    556.00  683505.0
+    558.00  726855.0
+    560.00  771505.0
+    562.00  817655.0
+    564.00  865255.0
+    566.00  914255.0
+    568.00  964655.0
+    570.00 1016655.0
+   ENDTABLE
+INITIALPOOL  502.399934
+PREVIOUSPOOL  502.399934
+INITIALRELEASE  4.000000
+PREVIOUSRELEASE  4.000000
+   MINPOOL         466.0
+   MINRELEASE        0.0
+INITIALWITHDRAW  30.584631
+INITIALINFLOW  10.753858
+PREVIOUSWITHDRAW  30.601194
+PREVIOUSINFLOW  10.860084
+  ENDRESERVOIR
+  ############ ############}
+  ############ ############ ############{
+  SETWITHDRAW  GNG          NEG_INFLOW
+#   TSINPUT   OBSERVEDWITHDRAW  GNG_WITHDRAW
+   VALUES
+    ELEV    445.0     570.0     ENDELEV
+    01/01     0.0       0.0
+   ENDVALUES
+   INITIALTRANSFER 0.000000
+  ENDSETWITHDRAW
+  ############ ############ ############}
+  ############ ############ ############{
+  SETWITHDRAW  GNG          DIVERSION
+   TSINPUT   OBSERVEDWITHDRAW  GNG_DIVERSN
+   VALUES
+    ELEV    445.0     570.0     ENDELEV
+    01/01     0.0       0.0
+   ENDVALUES
+   INITIALTRANSFER 21.815235
+  ENDSETWITHDRAW
+  ############ ############ ############}
+  ############ ############ ############{
+  LOOKUP3      GNG          EVAP
+   ROWVAR       GNG.STARTINGPOOL
+   COLUMNVAR    DATE
+   TABLEVAR     WITHDRAWAL
+   VALUES
+          01/15  02/15  03/15  04/15  05/15  06/15  07/15  08/15  09/15 \
+           10/15  11/15  12/15
+    466     0.0    0.0    0.0    0.0    0.0    0.0    0.0    0.0    0.0 \
+             0.0    0.0    0.0
+    467     0.0    0.0    0.0    0.0    0.0    0.0    0.0    0.0    0.0 \
+             0.0    0.0    0.0
+    468     0.1    0.1    0.1    0.2    0.2    0.2    0.2    0.2    0.2 \
+             0.1    0.1    0.1
+    469     0.1    0.2    0.2    0.3    0.3    0.4    0.4    0.5    0.4 \
+             0.3    0.2    0.1
+    470     0.2    0.2    0.4    0.5    0.5    0.6    0.7    0.7    0.6 \
+             0.4    0.3    0.2
+    471     0.3    0.3    0.5    0.6    0.7    0.9    1.0    1.0    0.8 \
+             0.6    0.4    0.3
+    472     0.3    0.4    0.7    0.8    0.9    1.1    1.3    1.3    1.0 \
+             0.8    0.5    0.4
+    473     0.4    0.5    0.8    1.0    1.1    1.4    1.5    1.6    1.2 \
+             0.9    0.6    0.4
+    474     0.5    0.6    1.0    1.2    1.3    1.6    1.8    1.9    1.4 \
+             1.1    0.7    0.5
+    475     0.6    0.8    1.2    1.5    1.6    1.9    2.2    2.3    1.8 \
+             1.3    0.9    0.6
+    476     0.7    0.9    1.4    1.7    1.9    2.3    2.6    2.7    2.1 \
+             1.6    1.1    0.7
+    477     0.9    1.2    1.8    2.2    2.4    2.9    3.3    3.4    2.6 \
+             2.0    1.4    0.9
+    478     1.1    1.5    2.3    2.8    3.0    3.7    4.2    4.3    3.4 \
+             2.5    1.7    1.2
+    479     1.4    1.8    2.8    3.4    3.8    4.6    5.2    5.4    4.2 \
+             3.1    2.1    1.5
+    480     1.7    2.2    3.4    4.2    4.6    5.5    6.3    6.5    5.1 \
+             3.8    2.6    1.8
+    481     1.9    2.6    4.0    4.8    5.3    6.4    7.3    7.5    5.9 \
+             4.4    3.0    2.1
+    482     2.2    2.8    4.4    5.4    5.9    7.2    8.1    8.4    6.5 \
+             4.9    3.4    2.3
+    483     2.4    3.1    4.8    5.9    6.4    7.8    8.9    9.2    7.1 \
+             5.4    3.7    2.5
+    484     2.6    3.4    5.3    6.5    7.1    8.6    9.8   10.1    7.9 \
+             5.9    4.1    2.8
+    485     2.9    3.8    5.9    7.2    7.8    9.5   10.8   11.2    8.7 \
+             6.5    4.5    3.1
+    486     3.2    4.2    6.5    7.9    8.7   10.6   12.0   12.4    9.6 \
+             7.2    5.0    3.4
+    487     3.5    4.6    7.1    8.7    9.5   11.5   13.1   13.5   10.5 \
+             7.9    5.4    3.8
+    488     3.7    4.9    7.6    9.3   10.2   12.4   14.1   14.5   11.3 \
+             8.5    5.8    4.0
+    489     4.0    5.3    8.2   10.0   11.0   13.3   15.1   15.6   12.2 \
+             9.1    6.3    4.3
+    490     4.3    5.7    8.8   10.7   11.7   14.3   16.2   16.7   13.0 \
+             9.8    6.7    4.6
+    491     4.6    6.1    9.4   11.5   12.6   15.3   17.4   17.9   14.0 \
+            10.5    7.2    5.0
+    492     5.0    6.5   10.1   12.3   13.5   16.4   18.6   19.2   15.0 \
+            11.2    7.7    5.3
+    493     5.3    7.0   10.9   13.2   14.5   17.6   20.0   20.6   16.1 \
+            12.0    8.3    5.7
+    494     5.7    7.5   11.7   14.2   15.5   18.9   21.5   22.1   17.3 \
+            12.9    8.9    6.2
+    495     6.1    8.1   12.5   15.3   16.7   20.3   23.1   23.8   18.5 \
+            13.9    9.6    6.6
+    496     6.6    8.7   13.5   16.4   18.0   21.9   24.8   25.6   20.0 \
+            15.0   10.3    7.1
+    497     7.1    9.4   14.6   17.8   19.4   23.6   26.8   27.7   21.6 \
+            16.2   11.1    7.7
+    498     7.6   10.0   15.6   19.0   20.7   25.2   28.6   29.5   23.0 \
+            17.2   11.9    8.2
+    499     8.1   10.7   16.5   20.1   22.0   26.8   30.4   31.4   24.4 \
+            18.3   12.6    8.7
+    500     8.6   11.3   17.6   21.4   23.4   28.5   32.3   33.3   26.0 \
+            19.5   13.4    9.3
+    501     9.1   12.0   18.7   22.7   24.9   30.3   34.4   35.4   27.6 \
+            20.7   14.2    9.8
+    502     9.7   12.7   19.7   24.0   26.3   32.0   36.3   37.5   29.2 \
+            21.9   15.0   10.4
+    503    10.3   13.5   20.9   25.5   27.9   33.9   38.5   39.7   31.0 \
+            23.2   15.9   11.0
+    504    10.7   14.1   21.8   26.6   29.1   35.4   40.2   41.4   32.3 \
+            24.2   16.6   11.5
+    505    11.1   14.6   22.6   27.6   30.2   36.7   41.7   43.0   33.5 \
+            25.1   17.2   11.9
+    510    14.0   18.4   28.6   34.8   38.1   46.3   52.6   54.3   42.3 \
+            31.7   21.8   15.1
+    515    17.2   22.7   35.2   42.9   46.9   57.1   64.8   66.9   52.1 \
+            39.0   26.8   18.6
+    520    20.8   27.5   42.5   51.8   56.7   69.0   78.3   80.8   62.9 \
+            47.2   32.4   22.4
+    525    24.8   32.6   50.5   61.6   67.4   81.9   93.1   96.0   74.8 \
+            56.0   38.5   26.7
+    530    29.0   38.3   59.2   72.2   79.0   96.1  109.1  112.5   87.7 \
+            65.7   45.1   31.3
+    535    33.6   44.3   68.6   83.6   91.5  111.3  126.4  130.3  101.6 \
+            76.1   52.3   36.2
+    540    38.6   50.8   78.7   95.9  105.0  127.6  144.9  149.5  116.5 \
+            87.3   60.0   41.5
+    545    43.8   57.8   89.5  109.1  119.3  145.1  164.7  169.9  132.4 \
+            99.2   68.2   47.2
+    550    49.5   65.2  100.9  123.0  134.6  163.7  185.8  191.7  149.4 \
+           111.9   76.9   53.3
+    552    51.8   68.3  105.7  128.8  141.0  171.4  194.6  200.8  156.4 \
+           117.2   80.6   55.8
+    554    54.2   71.4  110.6  134.8  147.5  179.3  203.6  210.0  163.7 \
+           122.6   84.3   58.4
+    556    56.6   74.6  115.6  140.9  154.1  187.4  212.8  219.5  171.0 \
+           128.2   88.1   61.0
+    558    59.1   77.9  120.7  147.1  161.0  195.7  222.2  229.2  178.6 \
+           133.8   92.0   63.7
+    560    61.7   81.3  125.9  153.5  167.9  204.2  231.8  239.1  186.3 \
+           139.6   96.0   66.5
+    562    64.3   84.7  131.3  160.0  175.0  212.8  241.6  249.3  194.2 \
+           145.5  100.0   69.3
+    564    67.0   88.3  136.7  166.6  182.3  221.6  251.6  259.6  202.2 \
+           151.5  104.2   72.1
+    566    69.7   91.8  142.2  173.3  189.7  230.6  261.9  270.1  210.5 \
+           157.7  108.4   75.1
+    568    72.5   95.5  147.9  180.2  197.2  239.8  272.3  280.9  218.8 \
+           164.0  112.7   78.1
+    570    75.3   99.2  153.7  187.3  204.9  249.1  282.9  291.8  227.4 \
+           170.4  117.1   81.1
+   ENDVALUES
+   INTERPOLATE ALL
+  ENDLOOKUP3
+  ############ ############ ############}
+  ############ ############ ############{
+  SETSUM       GNG          NEG_N_EVAP
+   SETWITHDRAW  GNG          DIVERSION
+   LOOKUP3      GNG          EVAP
+  ENDSETSUM
+  ############ ############ ############}
+  ############ ############ ############{
+  LOOKUP3      GNG          NORMAL
+   ROWVAR GNG.STARTINGPOOL
+   COLUMNVAR GNG_INDEX.STARTINGDISCHARGE
+   TABLEVAR RELEASE
+   VALUES
+             85    95   100   110   125
+    504.0     4     4     4     4     4
+    505.0   350   700   750  1500  2000
+    505.5  1000  1000  1000  2000  2500
+    508.0  2000  2000  2500  3000  3000
+    515.0  2500  3000  3500  3500  3500
+    527.5  3500  4000  4000  4000  4000
+    528.7     0     0     0     0     0
+   ENDVALUES
+   INTERPOLATE ALL
+  ENDLOOKUP3
+  ############ ############ ############}
+  ############ ############ ############{
+  LOOKUP3      GNG          CMN_CAPACITY
+   # Belton has 52.9% of the storage space that contributes to CMNT2 gage
+   # Stillhouse has 32.3%, Granger has 14.8%. This method allocates channel capa
+   TSINDEX COLUMNS CMNLRIRMA
+   COLUMNVAR INPUT_TS CFS
+   ROWVAR GNG_INDEX_3.STARTINGDISCHARGE
+   TABLEVAR RELEASE
+   VALUES
+              0 5000 10000
+     75.0  2000 1000     0
+     95.0  2000 1000     0
+    100.0  2500 1250     0
+    110.0  6000 3500     0
+    #110.0  5000 2000     0
+   ENDVALUES
+   INTERPOLATE ALL
+  ENDLOOKUP3
+  ############ ############ ############}
+  ############ ############ ############{
+  LOOKUP3      GNG          REL_AND_REAL
+   COLUMNVAR GNG_INDEX_3.STARTINGDISCHARGE
+   ROWVAR    GNG.STARTINGPOOL
+   TABLEVAR RELEASE
+   VALUES
+            75   95  100  110
+     504  2000 2000 2000 2000
+     510  2000 2000 2000 2500 #maybe this last value down
+     515  2000 2000 3500 4500
+     520  2000 2500 4500 5500
+   ENDVALUES
+   INTERPOLATE ALL
+  ENDLOOKUP3
+  ############ ############ ############}
+  ############ ############ ############{
+  LOOKUP3      GNG          TOT_CAPACITY
+   # Look at the summed local flows plus Somerville
+   ROWVAR GNG.STARTINGPOOL
+   COLUMNVAR SHUT_OFF.STARTINGDISCHARGE
+   TABLEVAR RELEASE
+   VALUES
+              0   920  1000
+    504.0 99999  1000     0
+    515.0 99999  2000     0
+    528.0 99999  2000     0
+   ENDVALUES
+   INTERPOLATE ALL
+  ENDLOOKUP3
+  ############ ############ ############}
+  ############ ############ ############{
+  LOOKUP3      GNG          START_UP
+   COLUMNVAR INPUT_TS CFS
+   TSINDEX COLUMNS TOTAL_LOCAL
+   ROWVAR GNG.STARTINGPOOL
+   TABLEVAR RELEASE
+   VALUES
+             0  30000
+    504.0 9999      0
+    504.5 9999      0
+    505.0 9999      0
+   ENDVALUES
+  ENDLOOKUP3
+  ############ ############ ############}
+  ############ ########### #############{
+  SETELEVATION GNG         GUIDE_CURVE
+   VALUES
+     01/01    500.0
+     02/01    500.0
+     03/01    500.0
+     04/01    500.0
+     05/01    500.0
+     06/01    500.0
+     07/01    500.0
+     07/15    522.0
+     08/01    523.0
+     09/01    517.0
+     09/30    500.0
+     10/01    500.0
+     11/01    500.0
+     12/01    500.0
+     12/31    500.0
+   ENDVALUES
+   INTERPOLATE
+   BLENDTBL 0
+   BLENDTS  0
+  ENDSETELEVATION
+  ############ ############ ############}
+  ############ ############ ############{
+  SETMIN       GNG          CAPACITIES
+   LOOKUP3      GNG          START_UP
+   LOOKUP3      GNG          NORMAL
+   LOOKUP3      GNG          CMN_CAPACITY
+   LOOKUP3      GNG          TOT_CAPACITY
+   LOOKUP3      GNG          REL_AND_REAL
+   SETELEVATION GNG          GUIDE_CURVE
+  ENDSETMIN
+  ############ ############ ############}
+  ############ ########### #############{
+  SPILLWAY     GNG          SPILL
+   TABLE       ELEV_SPILL
+    527.5         0
+    528.0       100
+    528.5       800
+    529.0      1500
+    529.5      2500
+    530.0      7000
+    570.0     25000
+   ENDTABLE
+   INTERVALS    12
+INITIALSPILL  0.000000
+  ENDSPILLWAY
+  ############ ############ ############}
+  ############ ############ ############{
+  SETMAX       GNG          FINAL
+   SETMIN       GNG          CAPACITIES
+   SPILLWAY     GNG          SPILL
+  ENDSETMAX
+  ############ ############ ############}
+  ############ ########### #############{
+  ADJUST       GNG          SET_TO_OBS
+   #TSINPUT OBSERVEDRELEASE GNG_RELEASE
+   TSINPUT OBSERVEDPOOL    GNG_POOL
+   ADJSIM  OFF
+  ENDADJUST
+  ############ ############ ############}
+  ### End RESERVOIR GNG ###}
+  ### Begin NODE GNG_FSTORAGE ###{
+  ############ ############{
+  NODE         GNG_FSTORAGE
+   TSINPUT  INFLOW   ZEROS
+   TSOUTPUT OUTFLOW GNG_FSTORAGE
+   PREVIOUSDISCHARGE 0.000000
+   DISCHARGE 0.000000
+   INITIALINFLOW 0.000000
+   PREVIOUSINFLOW 0.000000
+   INITIALDIVERSION -0.000000
+   PREVIOUSDIVERSION -0.000000
+  ENDNODE
+  ############ ############}
+  ############ ############ ############{
+  LOOKUP3      GNG_FSTORAGE FLOOD_STORAG
+   # Total flood storage between 504 and 528 is 180502.0 ac-ft
+   ROWVAR GNG.ENDINGPOOL
+   COLUMNVAR 1
+   TABLEVAR AUGMENTATION
+   VALUES
+             0
+    504      0
+    505   5283
+    510  30988
+    515  62852
+    520 101599
+    525 147880
+    530 202250
+    535 265094
+    540 337237
+    545 418730
+    550 509580
+    552 548580
+    554 589030
+    556 630980
+    558 674330
+    560 718980
+    562 765130
+    564 812730
+    566 861730
+    568 912130
+    570 964130
+   ENDVALUES
+   INTERPOLATE ALL
+  ENDLOOKUP3
+  ############ ############ ############}
+  ### End NODE GNG_FSTORAGE ###}
+  ### Begin NODE GNG_PERCENTF ###{
+  ############ ############{
+  NODE         GNG_PERCENTF
+   TSINPUT  INFLOW   ZEROS
+   TSOUTPUT OUTFLOW GNG_PERCENTF
+   PREVIOUSDISCHARGE 0.000000
+   DISCHARGE 0.000000
+   INITIALINFLOW 0.000000
+   PREVIOUSINFLOW 0.000000
+   INITIALDIVERSION -0.000000
+   PREVIOUSDIVERSION -0.000000
+  ENDNODE
+  ############ ############}
+  ############ ############ ############{
+  LOOKUP3      GNG_PERCENTF PERCENT_FULL
+   # Total flood storage between 504 and 528 is 180502.0 ac-ft
+   ROWVAR GNG.ENDINGPOOL
+   COLUMNVAR 1
+   TABLEVAR AUGMENTATION
+   VALUES
+             0
+    504   0.00
+    505   2.93
+    510  17.17
+    515  34.82
+    520  56.29
+    525  81.93
+    530 112.05
+   ENDVALUES
+   INTERPOLATE ALL
+  ENDLOOKUP3
+  ############ ############ ############}
+  ### End NODE GNG_PERCENTF ###}
+  ### Begin NODE SYS_PERCENTF ###{
+  ############ ############{
+  NODE         SYS_PERCENTF
+   TSINPUT  INFLOW   ZEROS
+   TSOUTPUT OUTFLOW SYS_PERCENTF
+   PREVIOUSDISCHARGE 0.000000
+   DISCHARGE 0.000000
+   INITIALINFLOW 0.000000
+   PREVIOUSINFLOW 0.000000
+   INITIALDIVERSION -0.000000
+   PREVIOUSDIVERSION -0.000000
+  ENDNODE
+  ############ ############}
+  ############ ############ ############{
+  LOOKUP3      SYS_PERCENTF PERCENT_FULL
+   # Total flood storage between for the system is 1630205 ac-ft
+   ROWVAR PCT_FSTORAGE.ENDINGDISCHARGE + BLN_FSTORAGE.ENDINGDISCHARGE \
+     + STI_FSTORAGE.ENDINGDISCHARGE + GGL_FSTORAGE.ENDINGDISCHARGE + \
+     GNG_FSTORAGE.ENDINGDISCHARGE
+   COLUMNVAR 1
+   TABLEVAR AUGMENTATION
+   VALUES
+              0
+          0   0
+    1630205 100
+   ENDVALUES
+   INTERPOLATE ALL
+  ENDLOOKUP3
+  ############ ############ ############}
+  ### End NODE SYS_PERCENTF ###}
+  ### Begin NODE PCT_INDEX ###{
+  ############ ############{
+  NODE         PCT_INDEX
+   TSINPUT  INFLOW   ZEROS
+   TSOUTPUT OUTFLOW PCT_INDEX
+   PREVIOUSDISCHARGE 100.000000
+   DISCHARGE 100.000000
+   INITIALINFLOW 0.000000
+   PREVIOUSINFLOW 0.000000
+   INITIALDIVERSION -100.000000
+   PREVIOUSDIVERSION -100.000000
+  ENDNODE
+  ############ ############}
+  ############ ############ ############{
+  LOOKUP3      PCT_INDEX    PCT_INDEX
+   ROWVAR PCT_PERCENTF.ENDINGDISCHARGE
+   COLUMNVAR SYS_PERCENTF.ENDINGDISCHARGE
+   TABLEVAR AUGMENTATION
+   VALUES
+            0.0  100.0
+      0.0 100.0    0.0
+    100.0 200.0  100.0
+   ENDVALUES
+   INTERPOLATE ALL
+  ENDLOOKUP3
+  ############ ############ ############}
+  ### End NODE PCT_INDEX ###}
+  ### Begin NODE BLN_INDEX ###{
+  ############ ############{
+  NODE         BLN_INDEX
+   TSINPUT INFLOW ZEROS
+   TSOUTPUT OUTFLOW BLN_INDEX
+   PREVIOUSDISCHARGE 100.000000
+   DISCHARGE 100.000000
+   INITIALINFLOW 0.000000
+   PREVIOUSINFLOW 0.000000
+   INITIALDIVERSION -100.000000
+   PREVIOUSDIVERSION -100.000000
+  ENDNODE
+  ############ ############}
+  ############ ############ ############{
+  LOOKUP3      BLN_INDEX    BLN_INDEX
+   ROWVAR BLN_PERCENTF.ENDINGDISCHARGE
+   COLUMNVAR SYS_PERCENTF.ENDINGDISCHARGE
+   TABLEVAR AUGMENTATION
+   VALUES
+            0.0  100.0
+      0.0 100.0    0.0
+    100.0 200.0  100.0
+   ENDVALUES
+   INTERPOLATE ALL
+  ENDLOOKUP3
+  ############ ############ ############}
+  ### End NODE BLN_INDEX ###}
+  ### Begin NODE BLN_INDEX_2 ###{
+  ############ ############{
+  NODE         BLN_INDEX_2
+   TSINPUT INFLOW ZEROS
+   TSOUTPUT OUTFLOW BLN_INDEX_2
+   PREVIOUSDISCHARGE 100.000000
+   DISCHARGE 100.000000
+   INITIALINFLOW 0.000000
+   PREVIOUSINFLOW 0.000000
+   INITIALDIVERSION -100.000000
+   PREVIOUSDIVERSION -100.000000
+  ENDNODE
+  ############ ############}
+  ############ ############ ############{
+  LOOKUP3      BLN_INDEX_2  INDEX_AT_LRI
+   # Total flood storage in BLN and STI is 1040862.2 ac-ft
+   # These two reservoir releases combine at LRIT2
+   ROWVAR BLN_PERCENTF.ENDINGDISCHARGE
+   COLUMNVAR BLN_FSTORAGE.ENDINGDISCHARGE + STI_FSTORAGE.ENDINGDISCHARGE
+   TABLEVAR AUGMENTATION
+   VALUES
+            0.0 1040862.2
+      0.0 100.0       0.0
+    100.0 200.0     100.0
+   ENDVALUES
+   INTERPOLATE ALL
+  ENDLOOKUP3
+  ############ ############ ############}
+  ### End NODE BLN_INDEX_2 ###}
+  ### Begin NODE BLN_INDEX_3 ###{
+  ############ ############{
+  NODE         BLN_INDEX_3
+   TSINPUT INFLOW ZEROS
+   TSOUTPUT OUTFLOW BLN_INDEX_3
+   PREVIOUSDISCHARGE 100.000000
+   DISCHARGE 100.000000
+   INITIALINFLOW 0.000000
+   PREVIOUSINFLOW 0.000000
+   INITIALDIVERSION -100.000000
+   PREVIOUSDIVERSION -100.000000
+  ENDNODE
+  ############ ############}
+  ############ ############ ############{
+  LOOKUP3      BLN_INDEX_3  INDEX_AT_CMN
+   # Total flood storage in BLN, STI and GNG is 1221364.2 ac-ft
+   # These three reservoir releases combine at CMNT2,
+   #  with LRIT2 and RSAT2
+   ROWVAR BLN_PERCENTF.ENDINGDISCHARGE
+   COLUMNVAR BLN_FSTORAGE.ENDINGDISCHARGE + STI_FSTORAGE.ENDINGDISCHARGE + \
+             GNG_FSTORAGE.ENDINGDISCHARGE
+   TABLEVAR AUGMENTATION
+   VALUES
+            0.0 1221364.2
+      0.0 100.0       0.0
+    100.0 200.0     100.0
+   ENDVALUES
+   INTERPOLATE ALL
+  ENDLOOKUP3
+  ############ ############ ############}
+  ### End NODE BLN_INDEX_3 ###}
+  ### Begin NODE STI_INDEX ###{
+  ############ ############{
+  NODE         STI_INDEX
+   TSINPUT INFLOW ZEROS
+   TSOUTPUT OUTFLOW STI_INDEX
+   PREVIOUSDISCHARGE 100.000000
+   DISCHARGE 100.000000
+   INITIALINFLOW 0.000000
+   PREVIOUSINFLOW 0.000000
+   INITIALDIVERSION -100.000000
+   PREVIOUSDIVERSION -100.000000
+  ENDNODE
+  ############ ############}
+  ############ ############ ############{
+  LOOKUP3      STI_INDEX    STI_INDEX
+   ROWVAR STI_PERCENTF.ENDINGDISCHARGE
+   COLUMNVAR SYS_PERCENTF.ENDINGDISCHARGE
+   TABLEVAR AUGMENTATION
+   VALUES
+            0.0  100.0
+      0.0 100.0    0.0
+    100.0 200.0  100.0
+   ENDVALUES
+   INTERPOLATE ALL
+  ENDLOOKUP3
+  ############ ############ ############}
+  ### End NODE STI_INDEX ###}
+  ### Begin NODE STI_INDEX_2 ###{
+  ############ ############{
+  NODE         STI_INDEX_2
+   TSINPUT INFLOW ZEROS
+   TSOUTPUT OUTFLOW STI_INDEX_2
+   PREVIOUSDISCHARGE 100.000000
+   DISCHARGE 100.000000
+   INITIALINFLOW 0.000000
+   PREVIOUSINFLOW 0.000000
+   INITIALDIVERSION -100.000000
+   PREVIOUSDIVERSION -100.000000
+  ENDNODE
+  ############ ############}
+  ############ ############ ############{
+  LOOKUP3      STI_INDEX_2  INDEX_AT_LRI
+   # Total flood storage in BLN and STI is 1040862.2 ac-ft
+   # These two reservoir releases combine at LRIT2
+   ROWVAR STI_PERCENTF.ENDINGDISCHARGE
+   COLUMNVAR BLN_FSTORAGE.ENDINGDISCHARGE + STI_FSTORAGE.ENDINGDISCHARGE
+   TABLEVAR AUGMENTATION
+   VALUES
+            0.0 1040862.2
+      0.0 100.0       0.0
+    100.0 200.0     100.0
+   ENDVALUES
+   INTERPOLATE ALL
+  ENDLOOKUP3
+  ############ ############ ############}
+  ### End NODE STI_INDEX_2 ###}
+  ### Begin NODE STI_INDEX_3 ###{
+  ############ ############{
+  NODE         STI_INDEX_3
+   TSINPUT INFLOW ZEROS
+   TSOUTPUT OUTFLOW STI_INDEX_3
+   PREVIOUSDISCHARGE 100.000000
+   DISCHARGE 100.000000
+   INITIALINFLOW 0.000000
+   PREVIOUSINFLOW 0.000000
+   INITIALDIVERSION -100.000000
+   PREVIOUSDIVERSION -100.000000
+  ENDNODE
+  ############ ############}
+  ############ ############ ############{
+  LOOKUP3      STI_INDEX_3  INDEX_AT_CMN
+   # Total flood storage in BLN, STI and GNG is 1221364.2 ac-ft
+   # These three reservoir releases combine at CMNT2,
+   #  with LRIT2 and RSAT2
+   ROWVAR STI_PERCENTF.ENDINGDISCHARGE
+   COLUMNVAR BLN_FSTORAGE.ENDINGDISCHARGE + STI_FSTORAGE.ENDINGDISCHARGE + \
+             GNG_FSTORAGE.ENDINGDISCHARGE
+   TABLEVAR AUGMENTATION
+   VALUES
+            0.0 1221364.2
+      0.0 100.0       0.0
+    100.0 200.0     100.0
+   ENDVALUES
+   INTERPOLATE ALL
+  ENDLOOKUP3
+  ############ ############ ############}
+  ### End NODE STI_INDEX_3 ###}
+  ### Begin NODE GGL_INDEX ###{
+  ############ ############{
+  NODE         GGL_INDEX
+   TSINPUT INFLOW ZEROS
+   TSOUTPUT OUTFLOW GGL_INDEX
+   PREVIOUSDISCHARGE 100.000000
+   DISCHARGE 100.000000
+   INITIALINFLOW 0.000000
+   PREVIOUSINFLOW 0.000000
+   INITIALDIVERSION -100.000000
+   PREVIOUSDIVERSION -100.000000
+  ENDNODE
+  ############ ############}
+  ############ ############ ############{
+  LOOKUP3      GGL_INDEX    GGL_INDEX
+   ROWVAR GGL_PERCENTF.ENDINGDISCHARGE
+   COLUMNVAR SYS_PERCENTF.ENDINGDISCHARGE
+   TABLEVAR AUGMENTATION
+   VALUES
+            0.0  100.0
+      0.0 100.0    0.0
+    100.0 200.0  100.0
+   ENDVALUES
+   INTERPOLATE ALL
+  ENDLOOKUP3
+  ############ ############ ############}
+  ### End NODE GGL_INDEX ###}
+  ### Begin NODE GGL_DELAY ###{
+  ############ ############{
+# NODE         GGL_DELAY
+#  TSINPUT INFLOW GGL_RELEASE
+#  PREVIOUSDISCHARGE 100.000000
+#  DISCHARGE 100.000000
+#  INITIALINFLOW 100.000000
+#  PREVIOUSINFLOW 100.000000
+#  INITIALDIVERSION 0.000000
+#  PREVIOUSDIVERSION 0.000000
+# ENDNODE
+  ############ ############}
+  ### End NODE GGL_DELAY ###}
+  ### Begin NODE GNG_INDEX ###{
+  ############ ############{
+  NODE         GNG_INDEX
+   TSINPUT INFLOW ZEROS
+   TSOUTPUT OUTFLOW GNG_INDEX
+   PREVIOUSDISCHARGE 100.000000
+   DISCHARGE 100.000000
+   INITIALINFLOW 0.000000
+   PREVIOUSINFLOW 0.000000
+   INITIALDIVERSION -100.000000
+   PREVIOUSDIVERSION -100.000000
+  ENDNODE
+  ############ ############}
+  ############ ############ ############{
+  LOOKUP3      GNG_INDEX    GNG_INDEX
+   ROWVAR GNG_PERCENTF.ENDINGDISCHARGE
+   COLUMNVAR SYS_PERCENTF.ENDINGDISCHARGE
+   TABLEVAR AUGMENTATION
+   VALUES
+            0.0  100.0
+      0.0 100.0    0.0
+    100.0 200.0  100.0
+   ENDVALUES
+   INTERPOLATE ALL
+  ENDLOOKUP3
+  ############ ############ ############}
+  ### End NODE GNG_INDEX ###}
+  ### Begin NODE GNG_INDEX_3 ###{
+  ############ ############{
+  NODE         GNG_INDEX_3
+   TSINPUT INFLOW ZEROS
+   TSOUTPUT OUTFLOW GNG_INDEX_3
+   PREVIOUSDISCHARGE 100.000000
+   DISCHARGE 100.000000
+   INITIALINFLOW 0.000000
+   PREVIOUSINFLOW 0.000000
+   INITIALDIVERSION -100.000000
+   PREVIOUSDIVERSION -100.000000
+  ENDNODE
+  ############ ############}
+  ############ ############ ############{
+  LOOKUP3      GNG_INDEX_3  INDEX_AT_CMN
+   # Total flood storage in BLN, STI and GNG is 1221364.2 ac-ft
+   # These three reservoir releases combine at CMNT2,
+   #  with LRIT2 and RSAT2
+   ROWVAR GNG_PERCENTF.ENDINGDISCHARGE
+   COLUMNVAR BLN_FSTORAGE.ENDINGDISCHARGE + STI_FSTORAGE.ENDINGDISCHARGE + \
+             GNG_FSTORAGE.ENDINGDISCHARGE
+   TABLEVAR AUGMENTATION
+   VALUES
+            0.0 1221364.2
+      0.0 100.0       0.0
+    100.0 200.0     100.0
+   ENDVALUES
+   INTERPOLATE ALL
+  ENDLOOKUP3
+  ############ ############ ############}
+  ### End NODE GNG_INDEX_3 ###}
+  ### Begin NODE ROOT ###{
+  ############ ############
+  NODE         ROOT
+   DISCHARGE 4061.878024
+   PREVIOUSDISCHARGE 4061.881555
+   INITIALINFLOW 4061.878024
+   PREVIOUSINFLOW 4061.881555
+   INITIALDIVERSION 0.000000
+   PREVIOUSDIVERSION 0.000000
+  ENDNODE
+  ############ ############
+  ### End NODE ROOT ###}
+    RAINEVAP     PCT     PCT_EVAP
+      TSINPUT  OBSERVEDPRECIP  PCT_RAIN
+      EVAP
+      TSINPUT OBSERVEDEVAP    PCT_EVAP
+      VALUES
+      01/01  0
+      12/31  0
+      ENDVALUES
+      ENDEVAP
+    ENDRAINEVAP
+    RAINEVAP     BLN     BLN_EVAP
+      TSINPUT  OBSERVEDPRECIP  BLN_RAIN
+      EVAP
+      TSINPUT OBSERVEDEVAP    BLN_EVAP
+      VALUES
+      01/01  0
+      12/31  0
+      ENDVALUES
+      ENDEVAP
+    ENDRAINEVAP
+    RAINEVAP     STI     STI_EVAP
+      TSINPUT  OBSERVEDPRECIP  STI_RAIN
+      EVAP
+      TSINPUT OBSERVEDEVAP    STI_EVAP
+      VALUES
+      01/01  0
+      12/31  0
+      ENDVALUES
+      ENDEVAP
+    ENDRAINEVAP
+    RAINEVAP     GGL     GGL_EVAP
+      TSINPUT  OBSERVEDPRECIP  GGL_RAIN
+      EVAP
+      TSINPUT OBSERVEDEVAP    GGL_EVAP
+      VALUES
+      01/01  0
+      12/31  0
+      ENDVALUES
+      ENDEVAP
+    ENDRAINEVAP
+    RAINEVAP     GNG     GNG_EVAP
+      TSINPUT  OBSERVEDPRECIP  GNG_RAIN
+      EVAP
+      TSINPUT OBSERVEDEVAP    GNG_EVAP
+      VALUES
+      01/01  0
+      12/31  0
+      ENDVALUES
+      ENDEVAP
+    ENDRAINEVAP
+
+
+
+PERFORMANCE_METRIC PCT 90_PERCENTILE
+TSOUTPUT SQIN PCTSIMRL
+ENDPERFORMANCE_METRIC
+
+PERFORMANCE_METRIC PCT 10_PERCENTILE
+TSOUTPUT SQIN PCTSIMRL
+ENDPERFORMANCE_METRIC
+
+PERFORMANCE_METRIC PCT MAX
+TSOUTPUT SQIN PCTSIMRL
+ENDPERFORMANCE_METRIC
+ 
+PERFORMANCE_METRIC PCT MIN
+TSOUTPUT SQIN PCTSIMRL
+ENDPERFORMANCE_METRIC
+
+PERFORMANCE_METRIC BLN 90_PERCENTILE
+TSOUTPUT SQIN BLNSIMRL
+ENDPERFORMANCE_METRIC
+
+
+PERFORMANCE_METRIC BLN 10_PERCENTILE
+TSOUTPUT SQIN BLNSIMRL
+ENDPERFORMANCE_METRIC
+
+PERFORMANCE_METRIC BLN MAX
+TSOUTPUT SQIN BLNSIMRL
+ENDPERFORMANCE_METRIC
+
+PERFORMANCE_METRIC BLN MIN
+TSOUTPUT SQIN BLNSIMRL
+ENDPERFORMANCE_METRIC
+
+PERFORMANCE_METRIC GGL 90_PERCENTILE
+TSOUTPUT SQIN GGLSIMRL
+ENDPERFORMANCE_METRIC
+
+
+PERFORMANCE_METRIC GGL 10_PERCENTILE
+TSOUTPUT SQIN GGLSIMRL
+ENDPERFORMANCE_METRIC
+
+PERFORMANCE_METRIC GGL MAX
+TSOUTPUT SQIN GGLSIMRL
+ENDPERFORMANCE_METRIC
+
+PERFORMANCE_METRIC GGL MIN
+TSOUTPUT SQIN GGLSIMRL
+ENDPERFORMANCE_METRIC
+
+PERFORMANCE_METRIC GNG 90_PERCENTILE
+TSOUTPUT SQIN GNGSIMRL
+ENDPERFORMANCE_METRIC
+
+
+PERFORMANCE_METRIC GNG 10_PERCENTILE
+TSOUTPUT SQIN GNGSIMRL
+ENDPERFORMANCE_METRIC
+
+PERFORMANCE_METRIC GNG MAX
+TSOUTPUT SQIN GNGSIMRL
+ENDPERFORMANCE_METRIC
+
+PERFORMANCE_METRIC GNG MIN
+TSOUTPUT SQIN GNGSIMRL
+ENDPERFORMANCE_METRIC
+
+PERFORMANCE_METRIC STI 90_PERCENTILE
+TSOUTPUT SQIN STISIMRL
+ENDPERFORMANCE_METRIC
+
+
+PERFORMANCE_METRIC STI 10_PERCENTILE
+TSOUTPUT SQIN STISIMRL
+ENDPERFORMANCE_METRIC
+
+PERFORMANCE_METRIC STI MAX
+TSOUTPUT SQIN STISIMRL
+ENDPERFORMANCE_METRIC
+
+PERFORMANCE_METRIC STI MIN
+TSOUTPUT SQIN STISIMRL
+ENDPERFORMANCE_METRIC
+
+ENDPARAMETERS
+ ################################################################}
+ ################################################################{
+ RULES
+  [TRUE]
+    ::RAINEVAP     PCT          PCT_EVAP
+    ::RAINEVAP     BLN          BLN_EVAP
+    ::RAINEVAP     STI          STI_EVAP
+    ::RAINEVAP     GGL          GGL_EVAP
+    ::RAINEVAP     GNG          GNG_EVAP
+  [TRUE]
+    ::LOOKUP3      SHUT_OFF     TRACKTREND
+  [TRUE]
+    ::SETMAX       PCT          FINAL
+      #::SETMIN       PCT          CAPACITIESA
+         #LOOKUP3      PCT          NORMAL
+         #LOOKUP3      PCT          CAPACITY
+         #SETELEVATION PCT          GUIDE_CURVE
+      #::SPILLWAY     PCT          SPILL
+  [TRUE]
+    ::ADJUST       PCT          SET_TO_OBS
+  [TRUE]
+    ::LOOKUP3      PCT_FSTORAGE FLOOD_STORAG
+    ::LOOKUP3      PCT_PERCENTF PERCENT_FULL
+  [TRUE]
+    ::LAGK         PCT_TO_HML   HMLT2_LAGK
+    ::LAGK         HML_TO_GAS   GAST2_LAGK
+    ::LAGK         GAS_TO_BLN   BLNT2_LAGK
+    ::LAGK         PIC_TO_BLN   BLNT2_LAGK
+  [TRUE]
+    ::SETMAX       BLN          FINAL
+      #::SETMIN       BLN          CAPACITIESB
+         #LOOKUP3      BLN          NORMAL
+         #LOOKUP3      BLN          LRI_CAPACITY
+         #LOOKUP3      BLN          CMN_CAPACITY
+         #LOOKUP3      BLN          TOT_CAPACITY
+         #SETELEVATION BLN          GUIDE_CURVE
+      #::SPILLWAY     BLN          SPILL
+  [TRUE]
+    ::ADJUST       BLN          SET_TO_OBS
+  [TRUE]
+    ::LOOKUP3      BLN_FSTORAGE FLOOD_STORAG
+    ::LOOKUP3      BLN_PERCENTF PERCENT_FULL
+  [TRUE]
+    ::SETMAX       STI          FINAL
+      #::SETMIN       STI          CAPACITIESC
+         #LOOKUP3      STI          LRI_CAPACITY
+         #LOOKUP3      STI          CMN_CAPACITY
+         #LOOKUP3      STI          NORMAL
+         #SETELEVATION STI          GUIDE_CURVE
+      #::SPILLWAY     STI          SPILL
+  [TRUE]
+    ::ADJUST       STI          SET_TO_OBS
+  [TRUE]
+    ::LOOKUP3      STI_FSTORAGE FLOOD_STORAG
+    ::LOOKUP3      STI_PERCENTF PERCENT_FULL
+  [TRUE]
+    ::SETMIN       LRIT2_CAPAC  TAKE_LARGEST
+    ::SETMAX       GGL          FINAL
+      #::SETMIN       GGL          CAPACITIES
+          #LOOKUP3      GGL          NORMAL
+          #LOOKUP3      GGL          TOT_CAPACITY
+          #SETELEVATION GGL          GUIDE_CURVE
+      #::SPILLWAY     GGL          SPILL
+  [TRUE]
+    ::ADJUST       GGL          SET_TO_OBS
+  [TRUE]
+    ::LOOKUP3      GGL_FSTORAGE FLOOD_STORAG
+    ::LOOKUP3      GGL_PERCENTF PERCENT_FULL
+  [TRUE]
+    ::LAGK         GGL_TO_GNG   GNGT2_LAGK
+  [TRUE]
+    ::SETWITHDRAW  GNG          DIVERSION
+  [TRUE]
+    ::SETMAX       GNG          FINAL
+    #::SETMIN       GNG          CAPACITIES
+      #LOOKUP3      GNG          START_UP
+      #LOOKUP3      GNG          NORMAL
+      #LOOKUP3      GNG          CMN_CAPACITY
+      #LOOKUP3      GNG          TOT_CAPACITY
+      #SETELEVATION GNG          GUIDE_CURVE
+    #::SPILLWAY     GNG          SPILL
+  [TRUE]
+    ::ADJUST       GNG          SET_TO_OBS
+  [TRUE]
+    ::LOOKUP3      GNG_FSTORAGE FLOOD_STORAG
+    ::LOOKUP3      GNG_PERCENTF PERCENT_FULL
+  [TRUE]
+    ::LOOKUP3      SYS_PERCENTF PERCENT_FULL
+    ::LOOKUP3      PCT_INDEX    PCT_INDEX
+    ::LOOKUP3      BLN_INDEX    BLN_INDEX
+    ::LOOKUP3      BLN_INDEX_2  INDEX_AT_LRI
+    ::LOOKUP3      BLN_INDEX_3  INDEX_AT_CMN
+    ::LOOKUP3      STI_INDEX    STI_INDEX
+    ::LOOKUP3      STI_INDEX_2  INDEX_AT_LRI
+    ::LOOKUP3      STI_INDEX_3  INDEX_AT_CMN
+    ::LOOKUP3      GGL_INDEX    GGL_INDEX
+    ::LOOKUP3      GNG_INDEX    GNG_INDEX
+    ::LOOKUP3      GNG_INDEX_3  INDEX_AT_CMN
+ ENDRULES
+ ################################################################}
+ENDRES-J

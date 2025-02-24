@@ -1,0 +1,263 @@
+
+# Robel: Alternative testing of the code need changes to the model such as 
+# questions? 
+# 1, how do the setelevation and setrelease interact
+# 
+# Changes needed
+# 1, remove the observed elevation and release timeseries for testing the behaviou of the code
+# 2, remove the RBF_ELEV and make sure the elevation value read into the rbfrelease function is the water surface elevation of the reservoir at a previous time step
+# 3, combine 1 and 2 where the output elevation and release time series are compared with the observed elevation and release timeseries
+#
+# 4, advanced studies to apply the FIRO will require and additional timeseries types (similar to the INFLOW) but with cummulative values of inflows 
+#       a, (e.g., forecatted average/expected inflow, highest and lowest forecasts for inflow, etc.)
+#       b, (historical average/expected inflow, highest and lowest forecasts for inflow, etc.)
+# 5, among many alternative to applying FIRO base release rules is 
+#       a,  where thresholds for forecasts are optimized along with adjustiment ratios to the release amounts
+#       e.g., the first threshold would be between 0 to 100 % of historical average expected in the future at at point in time. the second threshold value will be a factor between##         0.1 and 0.5 above the first etc. this alternative will require the least amount of parameters to be optimized and is the most explainable
+#       b,  where different rbf rules are optimized for a fixed threshold values (e.g., 0.8, 1, and 2 of expected cummulative future inflows from historical observation
+#       c, combine  a and b above to ensure the best outcome but this will require more exploration to ensure optimal release rule
+RES-J       MMDN6GRL
+ ################################################################{
+ TIMESERIES
+  TIMESTEP   6
+  ###### ######## #### ## ############
+  INPUT  INFLOW   SQIN  6 MMD_INFL
+#  INPUT  CMMDIN_N SQIN  6 MMD_INFL_NEG
+  INPUT  MMDN6SIX PELV  6 MMD_ELEV    #Observed elevation
+  INPUT  MMRN6SIX RQOT  6 MMD_OUTF    #Observed release
+  INPUT  LIMIT5   SQIN  6 LIMIT5
+  INPUT  LIMIT6   SQIN  6 LIMIT6
+  INPUT  LIMIT7   SQIN  6 LIMIT7
+  INPUT  RBFTS    PELV  6 RBF_ELEV   #RBF elevation
+  OUTPUT MMDN6GRL SQIN  6 MMD_SIMRL
+  OUTPUT MMDN6GRL SSTG  6 MMD_SIMEL
+  OUTPUT MMDN6ST SRSO  6 MMDN_6ST
+  OUTPUT MMDN6WD SQIN  6 SIM_WITHDRAW # Simulated withdrawal
+ ENDTIMESERIES
+ #################################################################
+ TOPOLOGY
+  ############ ############ ##### ############ ##### ############
+  RESERVOIR    MMD
+ ENDTOPOLOGY
+ #################################################################
+ #################################################################
+ PARAMETERS
+  UNITS   ENGLISH
+  ############ ############
+  RESERVOIR    MMD
+   ######## ######## ############
+   TSINPUT  INFLOW   MMD_INFL
+   TSOUTPUT RELEASE  MMD_SIMRL
+   TSOUTPUT POOL     MMD_SIMEL
+   TSOUTPUT STORAGE    MMDN_6ST
+   TSOUTPUT WITHDRAW SIM_WITHDRAW
+   TABLE   ELEV_STOR
+    #584.       173.
+    #585.       346.
+    #586.       519.
+    #587.       692.
+    #588.       865.
+    #589.      1038.
+    #590.      1211.
+    #592.      1557.
+    #596.      2249.
+    #600.      2941.
+    #604.      3633.
+    #608.      4325.
+    #612.      5017.
+    #616.      5709.
+    #620.      6748.
+    584.5        0
+    588.         1.
+    592.         8.
+    596.        68.
+    600.       253.
+    604.       673.
+    608.      1447.
+    612.      2774.
+    616.      4478.
+    620.      6748.
+    624.      9566.
+    628.     12900.
+    632.     16786.
+    636.     21164.
+    640.     26070.
+    644.     31593.
+    648.     37662.
+    652.     44183.
+    656.     51055.
+    660.     58215.
+    664.     65627.
+    668.     73268.
+    672.     81161.
+    676.     89304.
+    680.     97667.
+    684.    106231.
+    688.    114974.
+    692.    123889.
+    696.    132971.
+    700.    142208.
+    704.    151592.
+    708.    161120.
+    712.    170796.
+    716.    180626.
+    720.    190618.
+    724.    200786.
+    728.    211153.
+    732.    221715.
+    736.    232470.
+    740.    243460.
+    744.    254697.
+    748.    266169.
+    752.    277884.
+    756.    289828.
+    760.    301986.
+    764.    314378.
+    768.    327005.
+    772.    339844.
+    776.    352891.
+    780.    366158.
+    784.    379661.
+    788.    393404.
+    792.    407376.
+    796.    421582.
+    800.    436128.
+   ENDTABLE
+INITIALPOOL  655.169948
+INITIALRELEASE  3893.322033
+PREVIOUSPOOL  654.699803
+PREVIOUSRELEASE  4222.954409
+   #INITIALRELEASE    0.00
+   MINPOOL         584.5
+   #MINPOOL         588.00
+   MINRELEASE        0.00
+INITIALWITHDRAW  0.000000
+INITIALINFLOW  7733.817142
+PREVIOUSWITHDRAW  0.000000
+PREVIOUSINFLOW  7406.723876
+  ENDRESERVOIR
+  SPILLWAY     MMD          UNCTRLD
+   TABLE   ELEV_SPILL
+    760.0       0.
+    762.0    5000.
+    763.0   10000.
+    765.0   20000.
+    766.0   26000.
+    768.0   42000.
+    769.0   50000.
+    770.0   60000.
+    771.0   70000.
+    772.0   80000.
+    773.0   94000.
+    775.0  116000.
+    778.0  160000.
+    780.0  190000.
+    781.0  205000.
+    782.0  222000.
+    784.0  260000.
+    785.0  278000.
+    786.0  296000.
+    788.0  340000.
+    789.0  360000.
+    790.0  386000.
+   ENDTABLE
+   INTERVALS 6
+INITIALSPILL  0.000000
+
+  ENDSPILLWAY
+  ############ ############ ############
+  SETFIRORBFREL MMD     Firo_rbf
+    TSINPUT RBFELEVATION     RBF_ELEV    #RBF elevation
+    RMIN     100
+    StartVolume     200
+    StartPool       209.7
+    StartRelease    374.0
+    StartWithdrawal 440
+    StartInflow     100
+    RBF_Release_Params
+     100 0.6 0.2 0.11 0.5 0.7 0.2 0.11 0.5 0.6 0.2\
+      0.11 0.9
+     150 0.3 0.15 0.115 0.4 0.7 0.15 0.115 0.4 0.3 0.15\
+      0.115 0.9
+     200 0.9 0.3 0.105 0.6 0.9 0.3 0.105 0.6 0.9 0.3\
+      0.105 0.6
+     75 0.12 0.25 0.12 0.35 0.12 0.25 0.12 0.35 0.12 0.25\
+      0.12 0.35
+    ENDRBF_Release_Params
+  ENDSETFIRORBFREL
+  SETRELEASE   MMD          DEFAULT
+   VALUES
+    ELEV   588  600  610  625  650  700  740 ENDELEV
+    01/01 {var1} {var2} {var3} {var4} {var5} {var6} {var7}
+    04/01 {var8} {var9} {var10} {var11} {var12} {var13} {var14}
+    04/11 {var16} {var17} {var18} {var19} {var20} {var21} {var22}
+    04/15 {var23} {var24} {var25} {var26} {var27} {var28} {var29}
+    12/01 {var30} {var31} {var32} {var33} {var34} {var35} {var36}
+   ENDVALUES
+   INTERPOLATE ALL
+  ENDSETRELEASE
+  SETELEVATION   MMD          CHECK_MB
+#   TSINPUT OBSERVEDPOOL     MMD_ELEV    #Observed elevation
+   VALUES
+    01/01    585.
+    04/01    710.
+    04/08    715.
+    04/11    715.
+    04/15    710.
+    08/15    725.
+    12/31    685.
+   ENDVALUES
+  ENDSETELEVATION
+  SETWITHDRAW  MMD          NEG_INFLOWS  #{
+#   TSINPUT   OBSERVEDWITHDRAW  PCT_WITHDRAW
+   VALUES
+    ELEV   585.0  740.0     ENDELEV
+    01_01    119.17    999.17
+    02_01    118.68    228.68
+    03_01   1.90   2.90
+    04_01   1.33   2.33
+    04_05   10.33   20.33
+    04_11   10.33   20.33
+    05_01   6.29   6.29
+    07_01   338.96   338.96
+    08_01   340.66   340.66
+    09_01   327.91   327.91
+    10_01   523.26   623.26
+    11_01   815.33   615.33
+    12_01   712.08   612.08
+   ENDVALUES
+   #BLEND             0
+   #BLENDTS           0
+   INTERPOLATE     ALL
+INITIALTRANSFER 9.170004
+  ENDSETWITHDRAW  
+
+PERFORMANCE_METRIC MMD RMSE
+TSINPUT SQIN MMDN6GRL # Simulated release
+TSINPUT RQOT MMRN6SIX # Observed release
+ENDPERFORMANCE_METRIC
+
+PERFORMANCE_METRIC MMD AGG_MAX
+TSINPUT SQIN MMDN6GRL
+ENDPERFORMANCE_METRIC
+# 
+PERFORMANCE_METRIC MMD MIN
+TSINPUT SQIN MMDN6GRL
+ENDPERFORMANCE_METRIC
+
+
+
+  ############ ############ ############
+ ENDPARAMETERS
+ #################################################################
+ 
+ RULES
+  [TRUE]
+   ::SETWITHDRAW  MMD          NEG_INFLOWS
+  [TRUE]
+   ::SETELEVATION   MMD          CHECK_MB
+  [TRUE]
+   ::SETRELEASE   MMD          DEFAULT
+ ENDRULES
+################################################################}
+ENDRES-J

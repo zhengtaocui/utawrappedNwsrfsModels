@@ -1,0 +1,6 @@
+Root Mean Square Error (RMSE): 869.124
+Max: 1.10411
+Min: 0.881981
+Root Mean Square Error (RMSE): 869.124
+Max: 1.10411
+Min: 0.881981

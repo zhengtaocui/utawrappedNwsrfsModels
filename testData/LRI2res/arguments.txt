@@ -1,0 +1,22 @@
+#Mon Sep 02 19:53:28 GMT 2024
+tsFileName=./testData/LRI2res/ts.txt
+paramFileName=./testData/LRI2res/params.txt
+#paramFileName=./testData/LRI2res/params_without_adjust.txt
+julianDayForLastObsDate=43464
+outputTsFileName=./testData/LRI2res/outputs.txt
+julianDayForStartOfDriverTsData=43100
+julianDayForEndOfRun=43478
+julianHourForOfEndOfRun=24
+dataTypeFileName=./testData/LRI2res/nwsrfs_datatype_mapping_file.txt
+dataUnitFileName=./testData/LRI2res/nwsrfs_dataunit_file.txt
+startOfDay=12
+stateFileName=./testData/LRI2res/statesI.txt
+outputStateFileName=./testData/LRI2res/statesO.txt
+julianHourForLastObsDate=24
+localHourOffset=0
+julianHourForStartOfRun=24
+julianDayForStartOfRun=43099
+debugFlag=10
+julianHourForStartOfDriverTsData=6
+prevParamsInfo=./testData/LRI2res/params_saved.txt
+diagFileName=./testData/LRI2res/diag.txt

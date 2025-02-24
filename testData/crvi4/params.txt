@@ -1,0 +1,482 @@
+TIMESERIES                                                              
+TIMESTEP   6                                                            
+INPUT   CRVI4ROR   MAP     6   corvill_rain                             
+INPUT   CRVI4G     PELV    6   corvill_obsp                             
+INPUT   CRVI4      RQOT    6   corvill_obsq                             
+INPUT   CRVI4INQ   SQIN    6   corvill_inf                              
+INPUT   IOWI4      SQIN    6   iowacity                                 
+INPUT   LNTI4      SQIN    6   lonetree                                 
+INPUT   WAPI4      SQIN    6   wapello                                  
+INPUT   SETQ       RQOT    6   SETQ       # Override outflow simulation 
+OUTPUT CRVI4       SQIN    6   corvill_outf                             
+OUTPUT CRVI4       SPEL    6   corvill_pool                             
+ENDTIMESERIES                                                           
+TOPOLOGY                                                                
+RESERVOIR CRVI4                                                         
+REACH CRV2IOW BELOW CRVI4                                               
+NODE IOWI4 BELOW CRV2IOW                                                
+REACH IOW2LNT BELOW IOWI4                                               
+NODE LNTI4 BELOW IOW2LNT                                                
+REACH LNT2WAP BELOW LNTI4                                               
+NODE WAPI4 BELOW LNT2WAP                                                
+ENDTOPOLOGY                                                             
+PARAMETERS                                                              
+UNITS  ENGLISH                                                          
+RESERVOIR CRVI4                                                         
+TSINPUT INFLOW    corvill_inf                                           
+TSOUTPUT RELEASE  corvill_outf                                          
+TSOUTPUT POOL     corvill_pool                                          
+TABLE  ELEV_STOR                                                        
+      650.00       0.00                                                 
+      655.00      55.00                                                 
+      660.00     621.00                                                 
+      665.00    2770.00                                                 
+      670.00    7230.00                                                 
+      675.00   15100.00                                                 
+      680.00   29600.00                                                 
+      684.00   52800.00                                                 
+      688.00   81200.00                                                 
+      692.00  115000.00                                                 
+      696.00  160000.00                                                 
+      700.00  215000.00                                                 
+      702.00  251000.00                                                 
+      704.00  287000.00                                                 
+      706.00  327000.00                                                 
+      708.00  370000.00                                                 
+      710.00  413999.00                                                 
+      712.00  461000.00                                                 
+      714.00  512000.00                                                 
+      716.00  566000.00                                                 
+      718.00  622000.00                                                 
+      720.00  680000.00                                                 
+      722.00  740000.00                                                 
+ENDTABLE                                                                
+INITIALPOOL  691.770013                                                 
+INITIALRELEASE  9043.048346                                             
+MINPOOL  660.0                                                          
+MINRELEASE   15.0                                                       
+PREVIOUSPOOL  692.049869                                                
+PREVIOUSRELEASE  9505.999929                                            
+INITIALWITHDRAW  0.000000                                               
+INITIALINFLOW  5285.955433                                              
+PREVIOUSWITHDRAW  0.000000                                              
+PREVIOUSINFLOW  5379.507010                                             
+ENDRESERVOIR                                                            
+RAINEVAP  CRVI4  corvill_re                                             
+TSINPUT  OBSERVEDPRECIP  corvill_rain                                   
+EVAP                                                                    
+VALUES                                                                  
+   01/15      .010     .25     .50     .20     .05                      
+   03/15      .020                                                      
+   04/15      .050                                                      
+   05/15      .080                                                      
+   06/15      .130                                                      
+   07/15      .160                                                      
+   09/15      .130                                                      
+   10/15      .100                                                      
+   11/15      .050                                                      
+   12/15      .020                                                      
+   ENDVALUES                                                            
+ENDEVAP                                                                 
+ENDRAINEVAP                                                             
+#                                                                       
+ADJUST CRVI4 CRVI4_ADJUST                                               
+  TSINPUT OBSERVEDRELEASE SETQ                                          
+BLEND  4  1                                                             
+ENDADJUST                                                               
+#                                                                       
+ADJUST   CRVI4  corvill_adj                                             
+TSINPUT  OBSERVEDPOOL  corvill_obsp                                     
+ADJSIM   OFF                                                            
+ENDADJUST                                                               
+#                                                                       
+# NORMAL FLOOD CONTROL OPERATION.  THE SEASONAL CONSERVATION            
+# POOL LEVEL OF 683 FT WILL BE MAINTAINED, INSOFAR AS POSSIBLE          
+# EXCEPT AS DESCRIBED IN SECTION 7 OF THIS REGULATION MANUAL            
+# WHICH ALLOWS A SEASONAL CONSERVATION LEVEL TO BE MAINTAINED           
+# UP TO 3 FT ABOVE THE AUTHORIZED CONSERVATION POOL IN THE FALL         
+# FOR WATERFOWL MIGRATION AND UP TO 4 FT BELOW THE AUTHORIZED           
+# CONSERVATION LEVEL IN THE SPRING TO PROVIDE ADDITIONAL FLOOD          
+# STORAGE CAPACITY.                                                     
+# LARGE MAGNITUDE FLOOD OPERATION.  WHEN A LARGE MAGNITUDE FLOOD        
+# IS IN PROGRESS AND THE POOL LEVEL IS FORECAST TO GO ABOVE             
+# 707 FT, THE MAJOR FLOOD SCHEDULE WILL BE FOLLOWED.                    
+#                                                                       
+SETELEVATION  CRVI4  corvill_rule                                       
+# TSINPUT  OBSERVEDPOOL  corvill_obsp                                   
+VALUES                                                                  
+  01/01    683.3                                                        
+  02/15    683.3                                                        
+  03/15    679.3                                                        
+  05/03    679.3                                                        
+  05/20    683.3                                                        
+  09/15    683.3                                                        
+  10/05    684.4                                                        
+  10/16    684.4                                                        
+  10/20    685.4                                                        
+  11/15    685.4                                                        
+  12/05    685.4                                                        
+  12/15    685.4                                                        
+  12/31    683.3                                                        
+ENDVALUES                                                               
+INTERPOLATE                                                             
+BLENDTS  30  31                                                         
+ENDSETELEVATION                                                         
+#                                                                       
+# FOR ALL INFLOWS BELOW 150 CFS, A MINIMUM RELEASE OF 150 CFS           
+# WILL BE MADE FROM THE CONSERVATION STORAGE AT CORALVILLE LAKE.        
+# THIS RELEASE RATE WILL CONTINUE UNTIL THE POOL IS AT OR               
+# FORECAST TO BE BELOW 678.0 FT, AT WHICH TIME RELEASE RATES            
+# WILL BE MADE IN ACCORDANCE WITH THE DROUGHT SCHEDULE.                 
+#                                                                       
+SETRELEASE CRVI4 crvdroutrel                                            
+VALUES                                                                  
+ELEV   660     677     678     679   683.0    686.0  ENDELEV            
+01/01 75.0   100.0   150.0    150.0    150.0   8000.0                   
+02/15 75.0   100.0   150.0    150.0   4000.0   8000.0                   
+05/20 75.0   100.0   150.0    150.0    150.0   6000.0                   
+11/15 75.0   100.0   150.0    150.0    150.0    150.0                   
+12/16 75.0   100.0   150.0    150.0    150.0   8000.0                   
+ENDVALUES                                                               
+BLEND  4  1                                                             
+BLENDTS  4  5                                                           
+INTERPOLATE ELEV                                                        
+ENDSETRELEASE                                                           
+# MAINTAIN CONSERVATION POOL ACCORDING TO SCHEDULE WITHOUT              
+# EXCEEDING RELEASE OF 6,000 CFS BETWEEN MAY 1 THRU DECEMBER 15,        
+# OR 10,000 CFS BETWEEN DECEMBER 15 THRU MAY 1, EXCEPT AS LIMITED       
+# BY MAXSTAGE OPERATIONS BELOW (PLUS REDUCE RELEASE TO NOT LESS         
+# THAN 1,000 CFS DURING 7 DAYS CORRESPONDING TO CREST FLOW OF           
+# 18 FT OR MORE ON THE MISSISSIPPI RIVER AT BURLINGTON).                
+# LARGE MAGNITUDE FLOOD OPERATION.  WHEN A LARGE MAGNITUDE FLOOD        
+# IS IN PROGRESS AND THE POOL LEVEL IS FORECAST TO GO ABOVE             
+# 707 FT, THE MAJOR FLOOD SCHEDULE WILL BE FOLLOWED.                    
+#                                                                       
+SETRELEASE CRVI4 corvill_rel                                            
+VALUES                                                                  
+ELEV 679.0    680.0   683.0   683.6   686.5   706.9    707.0 \          
+    708.0     709.0   710.0   711.0   711.1   711.2    711.3 \          
+    711.4     711.5   711.6   711.7   711.8   711.9    712.0 \          
+    713.0     714.0   715.0  716.0   717.0   718.0   ENDELEV            
+01/01 150.    150.   4000.    6000.    6000.   6000.  10000. \          
+   10000.   10000.  10000.   11000.   12000.  13000.  14000. \          
+   15000.   16000.  17000.   18000.   19000.  20000.  20200. \          
+   21500.   24400.  27600.   33000.   38400.  44700.                    
+02/15 150.  10000.  10000.   10000.   10000.  10000.  10000. \          
+   10000.   10000.  10000.   11000.   12000.  13000.  14000. \          
+   15000.   16000.  17000.   18000.   19000.  20000.  20200. \          
+   21500.   24400.  27600.   33000.   38400.  44700.                    
+05/20 150.    150.   4000.    6000.    6000.   6000.   8000. \          
+    8000.    9000.  10000.   11000.   12000.  13000.  14000. \          
+   15000.   16000.  17000.   18000.   19000.  20000.  20200. \          
+   21500.   24400.  27600.   33000.   38400.  44700.                    
+11/05 150.    150.    150.     150.    6000.   6000.  10000. \          
+   10000.   10000.  10000.   11000.   12000.  13000.  14000. \          
+   15000.   16000.  17000.   18000.   19000.  20000.  20200. \          
+   21500.   24400.  27600.   33000.   38400.  44700.                    
+12/05 150.    150.   4000.    6000.    6000.   6000.  10000. \          
+   10000.   10000.  10000.   11000.   12000.  13000.  14000. \          
+   15000.   16000.  17000.   18000.   19000.  20000.  20200. \          
+   21500.   24400.  27600.   33000.   38400.  44700.                    
+ENDVALUES                                                               
+BLEND  4  1                                                             
+BLENDTS  4  5                                                           
+INTERPOLATE ELEV                                                        
+ENDSETRELEASE                                                           
+# RELEASE NOT LESS THAN 1,000 CFS WHEN LONE TREE STAGE FORECAST         
+# AT OR ABOVE 16.0 FEET BETWEEN 15 DECEMBER AND 1 MAY AND               
+# CORALVILLE POOL LESS THAN OR FORECAST TO BE LESS THAN                 
+# ELEVATION 707 FT                                                      
+MAXSTAGE  CRVI4  crvl_stpq_lw                                           
+TABLE  rating_curve                                                     
+     3.60     169.00                                                    
+     3.70     198.00                                                    
+     5.00     735.00                                                    
+     7.50    2540.00                                                    
+    10.00    5240.00                                                    
+    12.50    8770.00                                                    
+    14.50   12100.00                                                    
+    16.50   16000.00                                                    
+    19.00   31000.00                                                    
+    21.50   43200.00                                                    
+    22.92   56900.00                                                    
+    23.50   61500.00                                                    
+ENDTABLE                                                                
+MAXIMUMSTAGE  16.0                                                      
+MINRELEASE  1000.0                                                      
+CRITERION      0.5                                                      
+DSCONTROL   LNTI4                                                       
+MAXITERATIONS  35                                                       
+ENDMAXSTAGE                                                             
+# RELEASE NOT LESS THAN 1,000 CFS WHEN WAPELLO STAGE FORECAST           
+# AT OR ABOVE 22.0 FEET BETWEEN 15 DECEMBER AND 1 MAY AND               
+# CORALVILLE POOL LESS THAN OR FORECAST TO BE LESS THAN                 
+# ELEVATION 707 FT                                                      
+MAXSTAGE  CRVI4  crvl_stpq_ww                                           
+TABLE  rating_curve                                                     
+     9.80     950.00                                                    
+    10.50    1723.00                                                    
+    12.00    4036.00                                                    
+    14.00    8413.00                                                    
+    16.00   14170.00                                                    
+    18.00   21230.00                                                    
+    20.00   29530.00                                                    
+    22.00   39050.00                                                    
+    24.00   49740.00                                                    
+    25.50   58500.00                                                    
+    27.00   67900.00                                                    
+    29.50  111000.00                                                    
+ENDTABLE                                                                
+MAXIMUMSTAGE  22.0                                                      
+MINRELEASE  1000.0                                                      
+CRITERION      0.5                                                      
+DSCONTROL   WAPI4                                                       
+MAXITERATIONS  35                                                       
+ENDMAXSTAGE                                                             
+# RELEASE NOT LESS THAN 1,000 CFS WHEN LONE TREE STAGE FORECAST         
+# AT OR ABOVE 14.0 FEET BETWEEN 1 MAY AND 15 DECEMBER AND               
+# CORALVILLE POOL LESS THAN OR FORECAST TO BE LESS THAN                 
+# ELEVATION 707 FT                                                      
+MAXSTAGE  CRVI4  crvl_stpq_ls                                           
+TABLE  rating_curve                                                     
+     3.60     169.00                                                    
+     3.70     198.00                                                    
+     5.00     735.00                                                    
+     7.50    2540.00                                                    
+    10.00    5240.00                                                    
+    12.50    8770.00                                                    
+    14.50   12100.00                                                    
+    16.50   16000.00                                                    
+    19.00   31000.00                                                    
+    21.50   43200.00                                                    
+    22.92   56900.00                                                    
+    23.50   61500.00                                                    
+ENDTABLE                                                                
+MAXIMUMSTAGE  14.0                                                      
+MINRELEASE  1000.0                                                      
+CRITERION      0.5                                                      
+DSCONTROL   LNTI4                                                       
+MAXITERATIONS  35                                                       
+ENDMAXSTAGE                                                             
+# RELEASE NOT LESS THAN 1,000 CFS WHEN WAPELLO STAGE FORECAST           
+# AT OR ABOVE 21.0 FEET BETWEEN 1 MAY AND 15 DECEMBER AND               
+# CORALVILLE POOL LESS THAN OR FORECAST TO BE LESS THAN                 
+# ELEVATION 707 FT                                                      
+MAXSTAGE  CRVI4  crvl_stpq_ws                                           
+TABLE  rating_curve                                                     
+     9.80     950.00                                                    
+    10.50    1723.00                                                    
+    12.00    4036.00                                                    
+    14.00    8413.00                                                    
+    16.00   14170.00                                                    
+    18.00   21230.00                                                    
+    20.00   29530.00                                                    
+    22.00   39050.00                                                    
+    24.00   49740.00                                                    
+    25.50   58500.00                                                    
+    27.00   67900.00                                                    
+    29.50  111000.00                                                    
+ENDTABLE                                                                
+MAXIMUMSTAGE  21.0                                                      
+MINRELEASE  1000.0                                                      
+CRITERION      0.5                                                      
+DSCONTROL   WAPI4                                                       
+MAXITERATIONS  35                                                       
+ENDMAXSTAGE                                                             
+# RELEASE NOT LESS THAN 1,000 CFS WHEN IOWA CITY FLOW FORECAST          
+# AT OR ABOVE 16,000 CFS AND CORALVILLE POOL LESS THAN OR               
+# FORECAST TO BE LESS THAN ELEVATION 707 FT                             
+# MAXSTAGE  CRVI4  crvl_stpq_ic                                         
+# TABLE  rating_curve                                                   
+#      9.00     117.00                                                  
+#     11.00    1180.00                                                  
+#     11.20    1360.00                                                  
+#     11.30    1430.00                                                  
+#     11.40    1520.00                                                  
+#     12.00    2000.00                                                  
+#     12.40    2340.00                                                  
+#     14.00    3680.00                                                  
+#     16.00    5600.00                                                  
+#     18.00    7760.00                                                  
+#     20.00   10100.00                                                  
+#     22.00   12700.00                                                  
+#     24.00   15400.00                                                  
+#     25.00   17400.00                                                  
+#     26.00   19700.00                                                  
+#     27.00   22500.00                                                  
+#     28.00   26000.00                                                  
+#     29.00   30400.00                                                  
+#     30.00   37500.00                                                  
+#     31.00   50000.00                                                  
+# ENDTABLE                                                              
+# MAXIMUMSTAGE  24.3                                                    
+# MINRELEASE  1000.0                                                    
+# CRITERION      0.5                                                    
+# DSCONTROL   IOWI4                                                     
+# MAXITERATIONS  35                                                     
+# ENDMAXSTAGE                                                           
+REACH  CRV2IOW                                                          
+ENDREACH                                                                
+LAGK  CRV2IOW  CRV2IOW                                                  
+LAG    6                                                                
+K      0                                                                
+COINFLOW                                                                
+VALUES                                                                  
+9505.999929                                                             
+9043.048346                                                             
+ENDVALUES                                                               
+ENDCOINFLOW                                                             
+INITIALOUTFLOW  9505.999929                                             
+INITIALSTORAGE  0.000000                                                
+INITIALLAGGEDINFLOW  9505.999929                                        
+ENDLAGK                                                                 
+NODE  IOWI4                                                             
+TSINPUT INFLOW  iowacity                                                
+   DISCHARGE 9663.498958                                                
+   PREVIOUSDISCHARGE 9700.925239                                        
+   INITIALINFLOW 9663.498958                                            
+   PREVIOUSINFLOW 9700.925239                                           
+   INITIALDIVERSION 0.000000                                            
+   PREVIOUSDIVERSION 0.000000                                           
+ENDNODE                                                                 
+REACH  IOW2LNT                                                          
+ENDREACH                                                                
+LAGK  IOW2LNT  IOW2LNT                                                  
+LAG    6                                                                
+K      0                                                                
+COINFLOW                                                                
+VALUES                                                                  
+9700.925239                                                             
+9663.498958                                                             
+ENDVALUES                                                               
+ENDCOINFLOW                                                             
+INITIALOUTFLOW  9700.925239                                             
+INITIALSTORAGE  11808.019917                                            
+INITIALLAGGEDINFLOW  9700.925239                                        
+ENDLAGK                                                                 
+NODE  LNTI4                                                             
+TSINPUT INFLOW  lonetree                                                
+   DISCHARGE 10704.972278                                               
+   PREVIOUSDISCHARGE 10786.139068                                       
+   INITIALINFLOW 10704.972278                                           
+   PREVIOUSINFLOW 10786.139068                                          
+   INITIALDIVERSION 0.000000                                            
+   PREVIOUSDIVERSION 0.000000                                           
+ENDNODE                                                                 
+REACH  LNT2WAP                                                          
+ENDREACH                                                                
+LAGK  LNT2WAP  LNT2WAP                                                  
+LAG   54                                                                
+K      0                                                                
+COINFLOW                                                                
+VALUES                                                                  
+12435.385104                                                            
+12050.125366                                                            
+11642.387965                                                            
+11370.957375                                                            
+11136.013702                                                            
+11015.919766                                                            
+10922.124519                                                            
+10851.460254                                                            
+10786.139068                                                            
+10704.972278                                                            
+ENDVALUES                                                               
+ENDCOINFLOW                                                             
+INITIALOUTFLOW  12435.385104                                            
+INITIALSTORAGE  11677.614154                                            
+INITIALLAGGEDINFLOW  12435.385104                                       
+ENDLAGK                                                                 
+NODE  WAPI4                                                             
+TSINPUT INFLOW  wapello                                                 
+   DISCHARGE 31395.034785                                               
+   PREVIOUSDISCHARGE 32182.413391                                       
+   INITIALINFLOW 31395.034785                                           
+   PREVIOUSINFLOW 32182.413391                                          
+   INITIALDIVERSION 0.000000                                            
+   PREVIOUSDIVERSION 0.000000                                           
+ENDNODE                                                                 
+# FOR NORMAL OPERATIONS - WINTER                                        
+SETMIN  CRVI4  corvill_nrmw                                             
+SETRELEASE CRVI4 corvill_rel                                            
+SETELEVATION  CRVI4  corvill_rule                                       
+ENDSETMIN                                                               
+# FOR FLOOD OPERATIONS - WINTER                                         
+SETMIN  CRVI4  corvill_fldw                                             
+SETRELEASE CRVI4 corvill_rel                                            
+SETELEVATION  CRVI4  corvill_rule                                       
+MAXSTAGE  CRVI4  crvl_stpq_lw                                           
+MAXSTAGE  CRVI4  crvl_stpq_ww                                           
+# MAXSTAGE  CRVI4  crvl_stpq_ic                                         
+ENDSETMIN                                                               
+# FOR FLOOD OPERATIONS - WINTER - POOL ABOVE 707                        
+SETMIN  CRVI4  crvi4_fldwhp                                             
+SETRELEASE CRVI4 corvill_rel                                            
+SETELEVATION  CRVI4  corvill_rule                                       
+# MAXSTAGE  CRVI4  crvl_stpq_lw                                         
+# MAXSTAGE  CRVI4  crvl_stpq_ww                                         
+# MAXSTAGE  CRVI4  crvl_stpq_ic                                         
+ENDSETMIN                                                               
+#                                                                       
+SETMAX  CRVI4  corvill_maxw                                             
+SETMIN  CRVI4  corvill_fldw                                             
+SETRELEASE CRVI4 corvill_rel                                            
+ENDSETMAX                                                               
+# FOR NORMAL OPERATIONS - SUMMER                                        
+SETMIN  CRVI4  corvill_nrms                                             
+SETRELEASE CRVI4 corvill_rel                                            
+SETELEVATION  CRVI4  corvill_rule                                       
+ENDSETMIN                                                               
+# FOR FLOOD OPERATIONS - SUMMER                                         
+SETMIN  CRVI4  corvill_flds                                             
+SETRELEASE CRVI4 corvill_rel                                            
+SETELEVATION  CRVI4  corvill_rule                                       
+MAXSTAGE  CRVI4  crvl_stpq_ls                                           
+MAXSTAGE  CRVI4  crvl_stpq_ws                                           
+# MAXSTAGE  CRVI4  crvl_stpq_ic                                         
+ENDSETMIN                                                               
+#                                                                       
+# FOR FLOOD OPERATIONS - SUMMER - POOL ABOVE 707                        
+SETMIN  CRVI4  crvi4_fldshp                                             
+SETRELEASE CRVI4 corvill_rel                                            
+SETELEVATION  CRVI4  corvill_rule                                       
+# MAXSTAGE  CRVI4  crvl_stpq_ls                                         
+# MAXSTAGE  CRVI4  crvl_stpq_ws                                         
+# MAXSTAGE  CRVI4  crvl_stpq_ic                                         
+ENDSETMIN                                                               
+#                                                                       
+SETMAX  CRVI4  corvill_maxs                                             
+SETMIN  CRVI4  corvill_flds                                             
+SETRELEASE CRVI4 corvill_rel                                            
+ENDSETMAX                                                               
+#                                                                       
+ENDPARAMETERS                                                           
+#                                                                       
+RULES                                                                   
+[TRUE]                                                                  
+::RAINEVAP  CRVI4  corvill_re                                           
+::ADJUST   CRVI4  corvill_adj                                           
+::LAGK  CRV2IOW  CRV2IOW                                                
+::LAGK  IOW2LNT  IOW2LNT                                                
+::LAGK  LNT2WAP  LNT2WAP                                                
+[CRVI4.STARTINGINFLOW < 150]                                            
+::SETRELEASE CRVI4 crvdroutrel                                          
+[CRVI4.STARTINGRELEASE < 1000.0 && [DATE >= 12/16 || DATE < 05/01]]     
+::SETMIN  CRVI4  corvill_nrmw                                           
+[CRVI4.STARTINGRELEASE >= 1000.0 && CRVI4.STARTINGPOOL < 707.0 && \     
+[DATE >= 12/16 || DATE < 05/01]]                                        
+::SETMIN  CRVI4  corvill_fldw                                           
+[CRVI4.STARTINGRELEASE >= 1000.0 && CRVI4.STARTINGPOOL >= 707.0 && \    
+[DATE >= 12/16 || DATE < 05/01]]                                        
+::SETMIN  CRVI4  crvi4_fldwhp                                           
+[CRVI4.STARTINGRELEASE < 1000.0 && DATE >= 05/01 && DATE < 12/16]       
+::SETMIN  CRVI4  corvill_nrms                                           
+[CRVI4.STARTINGRELEASE >= 1000.0 && CRVI4.STARTINGPOOL < 707.0 && \     
+DATE >= 05/01 && DATE < 12/16]                                          
+::SETMIN  CRVI4  corvill_flds                                           
+[CRVI4.STARTINGRELEASE >= 1000.0 && CRVI4.STARTINGPOOL >= 707.0 && \    
+DATE >= 05/01 && DATE < 12/16]                                          
+::SETMIN  CRVI4  crvi4_fldshp                                           
+[TRUE]                                                                  
+::ADJUST        CRVI4      CRVI4_ADJUST                                 
+ENDRULES                                                                
+ENDRES-J                                                                
