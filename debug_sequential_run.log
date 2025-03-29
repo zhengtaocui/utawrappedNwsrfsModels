@@ -1,69 +1,146 @@
-2025-02-20 12:09:16 [DEBUG] Starting sequential_run
-2025-02-20 12:09:16 [INFO] Creating run folder: ./archive_sequential/run_1
-2025-02-20 12:09:16 [DEBUG] Successfully copied ./testData/mmdn6grl_sequential/ts_original.txt to ./archive_sequential/run_1/ts_original.txt
-2025-02-20 12:09:16 [ERROR] Error copying ./testData/mmdn6grl_sequential/original_arguments.txt to ./archive_sequential/run_1/arguments.txt: [Errno 2] No such file or directory: './testData/mmdn6grl_sequential/original_arguments.txt'
-2025-02-20 12:09:16 [DEBUG] Incrementing Julian days by 2 from ./archive_sequential/run_1/arguments.txt to ./archive_sequential/run_1/arguments.txt
-2025-02-20 12:22:16 [DEBUG] Starting sequential_run
-2025-02-20 12:22:16 [INFO] Creating run folder: ./archive_sequential/run_1
-2025-02-20 12:22:16 [INFO] Copied base folder to ./archive_sequential/run_1
-2025-02-20 12:22:16 [ERROR] Error copying arguments file in ./archive_sequential/run_1: './archive_sequential/run_1/arguments.txt' and './archive_sequential/run_1/arguments.txt' are the same file
-2025-02-20 12:22:16 [INFO] Creating run folder: ./archive_sequential/run_2
-2025-02-20 12:22:16 [INFO] Copied base folder to ./archive_sequential/run_2
-2025-02-20 12:22:16 [ERROR] Error copying arguments file in ./archive_sequential/run_2: './archive_sequential/run_2/arguments.txt' and './archive_sequential/run_2/arguments.txt' are the same file
-2025-02-20 12:22:16 [INFO] Sequential run completed.
-2025-02-20 12:25:07 [DEBUG] Starting sequential_run
-2025-02-20 12:25:07 [INFO] Creating run folder: ./archive_sequential/run_1
-2025-02-20 12:25:07 [INFO] Copied base folder to ./archive_sequential/run_1
-2025-02-20 12:25:07 [ERROR] Error copying arguments file in ./archive_sequential/run_1: './archive_sequential/run_1/arguments.txt' and './archive_sequential/run_1/arguments.txt' are the same file
-2025-02-20 12:25:07 [INFO] Creating run folder: ./archive_sequential/run_2
-2025-02-20 12:25:07 [INFO] Copied base folder to ./archive_sequential/run_2
-2025-02-20 12:25:07 [ERROR] Error copying arguments file in ./archive_sequential/run_2: './archive_sequential/run_2/arguments.txt' and './archive_sequential/run_2/arguments.txt' are the same file
-2025-02-20 12:25:07 [INFO] Sequential run completed.
-2025-02-20 12:25:27 [DEBUG] Starting sequential_run
-2025-02-20 12:25:27 [INFO] Creating run folder: ./archive_sequential/run_1
-2025-02-20 12:25:27 [INFO] Copied base folder to ./archive_sequential/run_1
-2025-02-20 12:25:27 [ERROR] Error copying arguments file in ./archive_sequential/run_1: './archive_sequential/run_1/arguments.txt' and './archive_sequential/run_1/arguments.txt' are the same file
-2025-02-20 12:25:27 [INFO] Creating run folder: ./archive_sequential/run_2
-2025-02-20 12:25:27 [INFO] Copied base folder to ./archive_sequential/run_2
-2025-02-20 12:25:27 [ERROR] Error copying arguments file in ./archive_sequential/run_2: './archive_sequential/run_2/arguments.txt' and './archive_sequential/run_2/arguments.txt' are the same file
-2025-02-20 12:25:27 [INFO] Sequential run completed.
-2025-02-20 12:25:35 [DEBUG] Starting sequential_run
-2025-02-20 12:25:35 [INFO] Creating run folder: ./archive_sequential/run_1
-2025-02-20 12:25:35 [INFO] Copied base folder to ./archive_sequential/run_1
-2025-02-20 12:25:35 [ERROR] Error copying arguments file in ./archive_sequential/run_1: './archive_sequential/run_1/arguments.txt' and './archive_sequential/run_1/arguments.txt' are the same file
-2025-02-20 12:25:35 [INFO] Creating run folder: ./archive_sequential/run_2
-2025-02-20 12:25:35 [INFO] Copied base folder to ./archive_sequential/run_2
-2025-02-20 12:25:35 [ERROR] Error copying arguments file in ./archive_sequential/run_2: './archive_sequential/run_2/arguments.txt' and './archive_sequential/run_2/arguments.txt' are the same file
-2025-02-20 12:25:35 [INFO] Sequential run completed.
-2025-02-20 12:25:43 [DEBUG] Starting sequential_run
-2025-02-20 12:25:43 [INFO] Creating run folder: ./archive_sequential/run_1
-2025-02-20 12:25:43 [INFO] Copied base folder to ./archive_sequential/run_1
-2025-02-20 12:25:43 [ERROR] Error copying arguments file in ./archive_sequential/run_1: './archive_sequential/run_1/arguments.txt' and './archive_sequential/run_1/arguments.txt' are the same file
-2025-02-20 12:25:43 [INFO] Creating run folder: ./archive_sequential/run_2
-2025-02-20 12:25:43 [INFO] Copied base folder to ./archive_sequential/run_2
-2025-02-20 12:25:43 [ERROR] Error copying arguments file in ./archive_sequential/run_2: './archive_sequential/run_2/arguments.txt' and './archive_sequential/run_2/arguments.txt' are the same file
-2025-02-20 12:25:43 [INFO] Sequential run completed.
-2025-02-20 12:26:23 [DEBUG] Starting sequential_run
-2025-02-20 12:26:23 [INFO] Creating run folder: ./archive_sequential/run_1
-2025-02-20 12:26:23 [INFO] Copied base folder to ./archive_sequential/run_1
-2025-02-20 12:26:23 [ERROR] Error copying arguments file in ./archive_sequential/run_1: './archive_sequential/run_1/arguments.txt' and './archive_sequential/run_1/arguments.txt' are the same file
-2025-02-20 12:26:23 [INFO] Creating run folder: ./archive_sequential/run_2
-2025-02-20 12:26:23 [INFO] Copied base folder to ./archive_sequential/run_2
-2025-02-20 12:26:23 [ERROR] Error copying arguments file in ./archive_sequential/run_2: './archive_sequential/run_2/arguments.txt' and './archive_sequential/run_2/arguments.txt' are the same file
-2025-02-20 12:26:23 [INFO] Sequential run completed.
-2025-02-20 12:26:41 [DEBUG] Starting sequential_run
-2025-02-20 12:26:41 [INFO] Creating run folder: ./archive_sequential/run_1
-2025-02-20 12:26:41 [INFO] Copied base folder to ./archive_sequential/run_1
-2025-02-20 12:26:41 [ERROR] Error copying arguments file in ./archive_sequential/run_1: './archive_sequential/run_1/arguments.txt' and './archive_sequential/run_1/arguments.txt' are the same file
-2025-02-20 12:26:41 [INFO] Creating run folder: ./archive_sequential/run_2
-2025-02-20 12:26:42 [INFO] Copied base folder to ./archive_sequential/run_2
-2025-02-20 12:26:42 [ERROR] Error copying arguments file in ./archive_sequential/run_2: './archive_sequential/run_2/arguments.txt' and './archive_sequential/run_2/arguments.txt' are the same file
-2025-02-20 12:26:42 [INFO] Sequential run completed.
-2025-02-20 12:26:53 [DEBUG] Starting sequential_run
-2025-02-20 12:26:53 [INFO] Creating run folder: ./archive_sequential/run_1
-2025-02-20 12:26:53 [INFO] Copied base folder to ./archive_sequential/run_1
-2025-02-20 12:26:53 [ERROR] Error copying arguments file in ./archive_sequential/run_1: './archive_sequential/run_1/arguments.txt' and './archive_sequential/run_1/arguments.txt' are the same file
-2025-02-20 12:26:53 [INFO] Creating run folder: ./archive_sequential/run_2
-2025-02-20 12:26:53 [INFO] Copied base folder to ./archive_sequential/run_2
-2025-02-20 12:26:53 [ERROR] Error copying arguments file in ./archive_sequential/run_2: './archive_sequential/run_2/arguments.txt' and './archive_sequential/run_2/arguments.txt' are the same file
-2025-02-20 12:26:53 [INFO] Sequential run completed.
+2025-02-23 20:35:23 [DEBUG] sequential_run.py:214 - setup_logging() - Logging setup completed
+2025-02-23 20:35:23 [INFO] sequential_run.py:503 - sequential_run() - Starting sequential run for basin mmdn6grl
+2025-02-23 20:35:23 [INFO] sequential_run.py:532 - sequential_run() - Copied base folder to ./archive_mmdn6grl_sequential/run_0
+2025-02-23 20:35:23 [DEBUG] sequential_run.py:350 - increment_julian_days() - Starting increment_julian_days: input_file='./testData/mmdn6grl_sequential/arguments.txt', output_file='./archive_mmdn6grl_sequential/run_0/arguments.txt', start_date='39541', end_date='39542'
+2025-02-23 20:35:23 [DEBUG] sequential_run.py:366 - increment_julian_days() - Completed increment_julian_days: updated content written to './archive_mmdn6grl_sequential/run_0/arguments.txt'.
+2025-02-23 20:35:23 [DEBUG] sequential_run.py:227 - recreate_file_with_time_limits() - === Starting file recreation ===
+2025-02-23 20:35:23 [DEBUG] sequential_run.py:228 - recreate_file_with_time_limits() - Input file: ./testData/mmdn6grl_sequential/ts_original.txt
+2025-02-23 20:35:23 [DEBUG] sequential_run.py:229 - recreate_file_with_time_limits() - Output file: ./archive_mmdn6grl_sequential/run_0/ts.txt
+2025-02-23 20:35:23 [DEBUG] sequential_run.py:230 - recreate_file_with_time_limits() - Time range: 2008040600 to 2008040700
+2025-02-23 20:35:23 [DEBUG] sequential_run.py:234 - recreate_file_with_time_limits() - Read 297 lines from input file
+2025-02-23 20:35:23 [DEBUG] sequential_run.py:239 - recreate_file_with_time_limits() - First line (header): 8
+2025-02-23 20:35:23 [DEBUG] sequential_run.py:249 - recreate_file_with_time_limits() - 
+Processing block #1
+2025-02-23 20:35:23 [DEBUG] sequential_run.py:250 - recreate_file_with_time_limits() - Block header:   INFLOW_NEG RQIN  6   36 L3/T CMS
+2025-02-23 20:35:23 [DEBUG] sequential_run.py:249 - recreate_file_with_time_limits() - 
+Processing block #2
+2025-02-23 20:35:23 [DEBUG] sequential_run.py:250 - recreate_file_with_time_limits() - Block header:   INFLOW SQIN  6   36 L3/T CMS
+2025-02-23 20:35:23 [DEBUG] sequential_run.py:249 - recreate_file_with_time_limits() - 
+Processing block #3
+2025-02-23 20:35:23 [DEBUG] sequential_run.py:250 - recreate_file_with_time_limits() - Block header:   MMDN6SIX PELV  6   36 L M
+2025-02-23 20:35:23 [DEBUG] sequential_run.py:249 - recreate_file_with_time_limits() - 
+Processing block #4
+2025-02-23 20:35:23 [DEBUG] sequential_run.py:250 - recreate_file_with_time_limits() - Block header:   MMRN6SIX RQOT  6   36 L3/T CMS
+2025-02-23 20:35:23 [DEBUG] sequential_run.py:249 - recreate_file_with_time_limits() - 
+Processing block #5
+2025-02-23 20:35:23 [DEBUG] sequential_run.py:250 - recreate_file_with_time_limits() - Block header:   LIMIT5 SQIN  6   36 L3/T CMS
+2025-02-23 20:35:23 [DEBUG] sequential_run.py:249 - recreate_file_with_time_limits() - 
+Processing block #6
+2025-02-23 20:35:23 [DEBUG] sequential_run.py:250 - recreate_file_with_time_limits() - Block header:   LIMIT6 SQIN  6   36 L3/T CMS
+2025-02-23 20:35:23 [DEBUG] sequential_run.py:249 - recreate_file_with_time_limits() - 
+Processing block #7
+2025-02-23 20:35:23 [DEBUG] sequential_run.py:250 - recreate_file_with_time_limits() - Block header:  LIMIT7 SQIN  6   36 L3/T CMS
+2025-02-23 20:35:23 [DEBUG] sequential_run.py:249 - recreate_file_with_time_limits() - 
+Processing block #8
+2025-02-23 20:35:23 [DEBUG] sequential_run.py:250 - recreate_file_with_time_limits() - Block header:   RBFTS PELV  6   36 L M
+2025-02-23 20:35:23 [DEBUG] sequential_run.py:291 - recreate_file_with_time_limits() - File with time limits saved to ./archive_mmdn6grl_sequential/run_0/ts.txt
+2025-02-23 20:35:23 [DEBUG] sequential_run.py:557 - sequential_run() - Copied initial statesI from ./testData/mmdn6grl_sequential/statesI.txt to ./archive_mmdn6grl_sequential/run_0/statesI.txt
+2025-02-23 20:35:23 [DEBUG] sequential_run.py:580 - sequential_run() - Copied resj executable to ./archive_mmdn6grl_sequential/run_0/resj
+2025-02-23 20:35:23 [DEBUG] sequential_run.py:425 - update_arguments_file() - Arguments file './archive_mmdn6grl_sequential/run_0/arguments.txt' updated: replaced '$' with './archive_mmdn6grl_sequential/run_0'.
+2025-02-23 20:35:23 [INFO] sequential_run.py:604 - sequential_run() - Completed iteration 1/5
+2025-02-23 20:35:23 [INFO] sequential_run.py:532 - sequential_run() - Copied base folder to ./archive_mmdn6grl_sequential/run_1
+2025-02-23 20:35:23 [DEBUG] sequential_run.py:350 - increment_julian_days() - Starting increment_julian_days: input_file='./testData/mmdn6grl_sequential/arguments.txt', output_file='./archive_mmdn6grl_sequential/run_1/arguments.txt', start_date='39543', end_date='39544'
+2025-02-23 20:35:23 [DEBUG] sequential_run.py:366 - increment_julian_days() - Completed increment_julian_days: updated content written to './archive_mmdn6grl_sequential/run_1/arguments.txt'.
+2025-02-23 20:35:23 [DEBUG] sequential_run.py:227 - recreate_file_with_time_limits() - === Starting file recreation ===
+2025-02-23 20:35:23 [DEBUG] sequential_run.py:228 - recreate_file_with_time_limits() - Input file: ./testData/mmdn6grl_sequential/ts_original.txt
+2025-02-23 20:35:23 [DEBUG] sequential_run.py:229 - recreate_file_with_time_limits() - Output file: ./archive_mmdn6grl_sequential/run_1/ts.txt
+2025-02-23 20:35:23 [DEBUG] sequential_run.py:230 - recreate_file_with_time_limits() - Time range: 2008040800 to 2008040900
+2025-02-23 20:35:23 [DEBUG] sequential_run.py:234 - recreate_file_with_time_limits() - Read 297 lines from input file
+2025-02-23 20:35:23 [DEBUG] sequential_run.py:239 - recreate_file_with_time_limits() - First line (header): 8
+2025-02-23 20:35:23 [DEBUG] sequential_run.py:249 - recreate_file_with_time_limits() - 
+Processing block #1
+2025-02-23 20:35:23 [DEBUG] sequential_run.py:250 - recreate_file_with_time_limits() - Block header:   INFLOW_NEG RQIN  6   36 L3/T CMS
+2025-02-23 20:35:23 [DEBUG] sequential_run.py:249 - recreate_file_with_time_limits() - 
+Processing block #2
+2025-02-23 20:35:23 [DEBUG] sequential_run.py:250 - recreate_file_with_time_limits() - Block header:   INFLOW SQIN  6   36 L3/T CMS
+2025-02-23 20:35:23 [DEBUG] sequential_run.py:249 - recreate_file_with_time_limits() - 
+Processing block #3
+2025-02-23 20:35:23 [DEBUG] sequential_run.py:250 - recreate_file_with_time_limits() - Block header:   MMDN6SIX PELV  6   36 L M
+2025-02-23 20:35:23 [DEBUG] sequential_run.py:249 - recreate_file_with_time_limits() - 
+Processing block #4
+2025-02-23 20:35:23 [DEBUG] sequential_run.py:250 - recreate_file_with_time_limits() - Block header:   MMRN6SIX RQOT  6   36 L3/T CMS
+2025-02-23 20:35:23 [DEBUG] sequential_run.py:249 - recreate_file_with_time_limits() - 
+Processing block #5
+2025-02-23 20:35:23 [DEBUG] sequential_run.py:250 - recreate_file_with_time_limits() - Block header:   LIMIT5 SQIN  6   36 L3/T CMS
+2025-02-23 20:35:23 [DEBUG] sequential_run.py:249 - recreate_file_with_time_limits() - 
+Processing block #6
+2025-02-23 20:35:23 [DEBUG] sequential_run.py:250 - recreate_file_with_time_limits() - Block header:   LIMIT6 SQIN  6   36 L3/T CMS
+2025-02-23 20:35:23 [DEBUG] sequential_run.py:249 - recreate_file_with_time_limits() - 
+Processing block #7
+2025-02-23 20:35:23 [DEBUG] sequential_run.py:250 - recreate_file_with_time_limits() - Block header:  LIMIT7 SQIN  6   36 L3/T CMS
+2025-02-23 20:35:23 [DEBUG] sequential_run.py:249 - recreate_file_with_time_limits() - 
+Processing block #8
+2025-02-23 20:35:23 [DEBUG] sequential_run.py:250 - recreate_file_with_time_limits() - Block header:   RBFTS PELV  6   36 L M
+2025-02-23 20:35:23 [DEBUG] sequential_run.py:291 - recreate_file_with_time_limits() - File with time limits saved to ./archive_mmdn6grl_sequential/run_1/ts.txt
+2025-02-23 20:35:23 [DEBUG] sequential_run.py:295 - compare_and_update_states() - Comparing and updating states from ./testData/mmdn6grl_sequential/statesI.txt with ./archive_mmdn6grl_sequential/run_0/statesO.txt
+2025-02-23 20:35:23 [DEBUG] sequential_run.py:315 - read_states_file() - Read UNIT = METRIC (<class 'str'>)
+2025-02-23 20:35:23 [DEBUG] sequential_run.py:315 - read_states_file() - Read RESERVOIR_MMD_INITIALRELEASE = 123.810557 (<class 'float'>)
+2025-02-23 20:35:23 [DEBUG] sequential_run.py:315 - read_states_file() - Read RESERVOIR_MMD_INITIALPOOL = 213.448669 (<class 'float'>)
+2025-02-23 20:35:23 [DEBUG] sequential_run.py:315 - read_states_file() - Read RESERVOIR_MMD_INITIALWITHDRAW = 5.119487 (<class 'float'>)
+2025-02-23 20:35:23 [DEBUG] sequential_run.py:315 - read_states_file() - Read RESERVOIR_MMD_INITIALINFLOW = 211.10556 (<class 'float'>)
+2025-02-23 20:35:23 [DEBUG] sequential_run.py:315 - read_states_file() - Read RESERVOIR_MMD_PREVIOUSRELEASE = 130.50032 (<class 'float'>)
+2025-02-23 20:35:23 [DEBUG] sequential_run.py:315 - read_states_file() - Read RESERVOIR_MMD_PREVIOUSPOOL = 212.83018 (<class 'float'>)
+2025-02-23 20:35:23 [DEBUG] sequential_run.py:315 - read_states_file() - Read RESERVOIR_MMD_PREVIOUSWITHDRAW = 5.205593 (<class 'float'>)
+2025-02-23 20:35:23 [DEBUG] sequential_run.py:315 - read_states_file() - Read RESERVOIR_MMD_PREVIOUSINFLOW = 201.356945 (<class 'float'>)
+2025-02-23 20:35:23 [DEBUG] sequential_run.py:315 - read_states_file() - Read SETRELEASE_CHECK_MB_MMD_BLENDTS = 1 (<class 'int'>)
+2025-02-23 20:35:23 [DEBUG] sequential_run.py:315 - read_states_file() - Read SETRELEASE_CHECK_MB_MMD_BLENDTBL = 1 (<class 'int'>)
+2025-02-23 20:35:23 [DEBUG] sequential_run.py:315 - read_states_file() - Read SETELEVATION_CHECK_MB_MMD_BLENDTS = 1 (<class 'int'>)
+2025-02-23 20:35:23 [DEBUG] sequential_run.py:315 - read_states_file() - Read SETELEVATION_CHECK_MB_MMD_BLENDTBL = 1 (<class 'int'>)
+2025-02-23 20:35:23 [DEBUG] sequential_run.py:315 - read_states_file() - Read SETRELEASE_DEFAULT_MMD_BLENDTS = 1 (<class 'int'>)
+2025-02-23 20:35:23 [DEBUG] sequential_run.py:315 - read_states_file() - Read SETRELEASE_DEFAULT_MMD_BLENDTBL = 1 (<class 'int'>)
+2025-02-23 20:35:23 [DEBUG] sequential_run.py:315 - read_states_file() - Read SETRELEASE_MAXDOWN5_MMD_BLENDTS = 1 (<class 'int'>)
+2025-02-23 20:35:23 [DEBUG] sequential_run.py:315 - read_states_file() - Read SETRELEASE_MAXDOWN5_MMD_BLENDTBL = 1 (<class 'int'>)
+2025-02-23 20:35:23 [DEBUG] sequential_run.py:315 - read_states_file() - Read SETRELEASE_MAXDOWN6_MMD_BLENDTS = 1 (<class 'int'>)
+2025-02-23 20:35:23 [DEBUG] sequential_run.py:315 - read_states_file() - Read SETRELEASE_MAXDOWN6_MMD_BLENDTBL = 1 (<class 'int'>)
+2025-02-23 20:35:23 [DEBUG] sequential_run.py:315 - read_states_file() - Read SETRELEASE_MAXDOWN7_MMD_BLENDTS = 1 (<class 'int'>)
+2025-02-23 20:35:23 [DEBUG] sequential_run.py:315 - read_states_file() - Read SETRELEASE_MAXDOWN7_MMD_BLENDTBL = 1 (<class 'int'>)
+2025-02-23 20:35:23 [DEBUG] sequential_run.py:315 - read_states_file() - Read SETELEVATION_UPPER_MMD_BLENDTS = 1 (<class 'int'>)
+2025-02-23 20:35:23 [DEBUG] sequential_run.py:315 - read_states_file() - Read SETELEVATION_UPPER_MMD_BLENDTBL = 1 (<class 'int'>)
+2025-02-23 20:35:23 [DEBUG] sequential_run.py:315 - read_states_file() - Read SPILLWAY_UNCTRLD_MMD_INITIALSPILL = 5.469685 (<class 'float'>)
+2025-02-23 20:35:23 [DEBUG] sequential_run.py:315 - read_states_file() - Read SETRELEASE_TOO-LOW_MMD_BLENDTS = 1 (<class 'int'>)
+2025-02-23 20:35:23 [DEBUG] sequential_run.py:315 - read_states_file() - Read SETRELEASE_TOO-LOW_MMD_BLENDTBL = 1 (<class 'int'>)
+2025-02-23 20:35:23 [DEBUG] sequential_run.py:315 - read_states_file() - Read ADJUST_FIXIT_MMD_BLENDTS = 1 (<class 'int'>)
+2025-02-23 20:35:23 [DEBUG] sequential_run.py:315 - read_states_file() - Read SETWITHDRAW_NEG_INFLOWS_MMD_BLENDTS = 1 (<class 'int'>)
+2025-02-23 20:35:23 [DEBUG] sequential_run.py:315 - read_states_file() - Read SETWITHDRAW_NEG_INFLOWS_MMD_BLENDTBL = 1 (<class 'int'>)
+2025-02-23 20:35:23 [DEBUG] sequential_run.py:315 - read_states_file() - Read SETWITHDRAW_NEG_INFLOWS_MMD_INITIALTRANSFER = 4.847621 (<class 'float'>)
+2025-02-23 20:35:23 [DEBUG] sequential_run.py:315 - read_states_file() - Read UNIT = METRIC (<class 'str'>)
+2025-02-23 20:35:23 [DEBUG] sequential_run.py:315 - read_states_file() - Read RESERVOIR_MMD_INITIALRELEASE = 2.139395 (<class 'float'>)
+2025-02-23 20:35:23 [DEBUG] sequential_run.py:315 - read_states_file() - Read RESERVOIR_MMD_INITIALPOOL = 215.104706 (<class 'float'>)
+2025-02-23 20:35:23 [DEBUG] sequential_run.py:315 - read_states_file() - Read RESERVOIR_MMD_INITIALWITHDRAW = 0.510551 (<class 'float'>)
+2025-02-23 20:35:23 [DEBUG] sequential_run.py:315 - read_states_file() - Read RESERVOIR_MMD_INITIALINFLOW = 185.073502 (<class 'float'>)
+2025-02-23 20:35:23 [DEBUG] sequential_run.py:315 - read_states_file() - Read RESERVOIR_MMD_PREVIOUSRELEASE = 2.126228 (<class 'float'>)
+2025-02-23 20:35:23 [DEBUG] sequential_run.py:315 - read_states_file() - Read RESERVOIR_MMD_PREVIOUSPOOL = 214.685104 (<class 'float'>)
+2025-02-23 20:35:23 [DEBUG] sequential_run.py:315 - read_states_file() - Read RESERVOIR_MMD_PREVIOUSWITHDRAW = 0.507916 (<class 'float'>)
+2025-02-23 20:35:23 [DEBUG] sequential_run.py:315 - read_states_file() - Read RESERVOIR_MMD_PREVIOUSINFLOW = 194.682098 (<class 'float'>)
+2025-02-23 20:35:23 [DEBUG] sequential_run.py:315 - read_states_file() - Read SETWITHDRAW_NEG_INFLOWS_MMD_BLENDTS = 1 (<class 'int'>)
+2025-02-23 20:35:23 [DEBUG] sequential_run.py:315 - read_states_file() - Read SETWITHDRAW_NEG_INFLOWS_MMD_BLENDTBL = 1 (<class 'int'>)
+2025-02-23 20:35:23 [DEBUG] sequential_run.py:315 - read_states_file() - Read SETWITHDRAW_NEG_INFLOWS_MMD_INITIALTRANSFER = 0.510551 (<class 'float'>)
+2025-02-23 20:35:23 [DEBUG] sequential_run.py:315 - read_states_file() - Read SETRELEASE_DEFAULT_MMD_BLENDTS = 1 (<class 'int'>)
+2025-02-23 20:35:23 [DEBUG] sequential_run.py:315 - read_states_file() - Read SETRELEASE_DEFAULT_MMD_BLENDTBL = 1 (<class 'int'>)
+2025-02-23 20:35:23 [DEBUG] sequential_run.py:315 - read_states_file() - Read SETELEVATION_CHECK_MB_MMD_BLENDTS = 1 (<class 'int'>)
+2025-02-23 20:35:23 [DEBUG] sequential_run.py:315 - read_states_file() - Read SETELEVATION_CHECK_MB_MMD_BLENDTBL = 1 (<class 'int'>)
+2025-02-23 20:35:23 [DEBUG] sequential_run.py:315 - read_states_file() - Read SPILLWAY_UNCTRLD_MMD_INITIALSPILL = 5.469685 (<class 'float'>)
+2025-02-23 20:35:23 [DEBUG] sequential_run.py:336 - compare_and_update_states() - Updating UNIT to METRIC (<class 'str'>)
+2025-02-23 20:35:23 [DEBUG] sequential_run.py:336 - compare_and_update_states() - Updating RESERVOIR_MMD_INITIALRELEASE to 2.139395 (<class 'float'>)
+2025-02-23 20:35:23 [DEBUG] sequential_run.py:336 - compare_and_update_states() - Updating RESERVOIR_MMD_INITIALPOOL to 215.104706 (<class 'float'>)
+2025-02-23 20:35:23 [DEBUG] sequential_run.py:336 - compare_and_update_states() - Updating RESERVOIR_MMD_INITIALWITHDRAW to 0.510551 (<class 'float'>)
+2025-02-23 20:35:23 [DEBUG] sequential_run.py:336 - compare_and_update_states() - Updating RESERVOIR_MMD_INITIALINFLOW to 185.073502 (<class 'float'>)
+2025-02-23 20:35:23 [DEBUG] sequential_run.py:336 - compare_and_update_states() - Updating RESERVOIR_MMD_PREVIOUSRELEASE to 2.126228 (<class 'float'>)
+2025-02-23 20:35:23 [DEBUG] sequential_run.py:336 - compare_and_update_states() - Updating RESERVOIR_MMD_PREVIOUSPOOL to 214.685104 (<class 'float'>)
+2025-02-23 20:35:23 [DEBUG] sequential_run.py:336 - compare_and_update_states() - Updating RESERVOIR_MMD_PREVIOUSWITHDRAW to 0.507916 (<class 'float'>)
+2025-02-23 20:35:23 [DEBUG] sequential_run.py:336 - compare_and_update_states() - Updating RESERVOIR_MMD_PREVIOUSINFLOW to 194.682098 (<class 'float'>)
+2025-02-23 20:35:23 [DEBUG] sequential_run.py:336 - compare_and_update_states() - Updating SETELEVATION_CHECK_MB_MMD_BLENDTS to 1 (<class 'int'>)
+2025-02-23 20:35:23 [DEBUG] sequential_run.py:336 - compare_and_update_states() - Updating SETELEVATION_CHECK_MB_MMD_BLENDTBL to 1 (<class 'int'>)
+2025-02-23 20:35:23 [DEBUG] sequential_run.py:336 - compare_and_update_states() - Updating SETRELEASE_DEFAULT_MMD_BLENDTS to 1 (<class 'int'>)
+2025-02-23 20:35:23 [DEBUG] sequential_run.py:336 - compare_and_update_states() - Updating SETRELEASE_DEFAULT_MMD_BLENDTBL to 1 (<class 'int'>)
+2025-02-23 20:35:23 [DEBUG] sequential_run.py:336 - compare_and_update_states() - Updating SPILLWAY_UNCTRLD_MMD_INITIALSPILL to 5.469685 (<class 'float'>)
+2025-02-23 20:35:23 [DEBUG] sequential_run.py:336 - compare_and_update_states() - Updating SETWITHDRAW_NEG_INFLOWS_MMD_BLENDTS to 1 (<class 'int'>)
+2025-02-23 20:35:23 [DEBUG] sequential_run.py:336 - compare_and_update_states() - Updating SETWITHDRAW_NEG_INFLOWS_MMD_BLENDTBL to 1 (<class 'int'>)
+2025-02-23 20:35:23 [DEBUG] sequential_run.py:336 - compare_and_update_states() - Updating SETWITHDRAW_NEG_INFLOWS_MMD_INITIALTRANSFER to 0.510551 (<class 'float'>)
+2025-02-23 20:35:23 [DEBUG] sequential_run.py:343 - compare_and_update_states() - New states file created: ./archive_mmdn6grl_sequential/run_1/statesI.txt
+2025-02-23 20:35:23 [DEBUG] sequential_run.py:580 - sequential_run() - Copied resj executable to ./archive_mmdn6grl_sequential/run_1/resj
+2025-02-23 20:35:23 [DEBUG] sequential_run.py:425 - update_arguments_file() - Arguments file './archive_mmdn6grl_sequential/run_1/arguments.txt' updated: replaced '$' with './archive_mmdn6grl_sequential/run_1'.
+2025-02-23 20:35:23 [ERROR] sequential_run.py:610 - sequential_run() - Error in iteration 2: Process failed: free(): invalid next size (normal)
+
+2025-02-23 20:35:23 [ERROR] sequential_run.py:705 - <module>() - Sequential run failed: Process failed: free(): invalid next size (normal)
+

@@ -6,6 +6,152 @@ import logging
 import json
 from datetime import datetime,timedelta
 import csv
+import sys
+import time
+def extract_timeseries(file_path):
+    # Dummy extraction implementation.
+    logging.debug(f"Extracting timeseries from {file_path}")
+    # In a real implementation, this would parse the file.
+    return 1, [{"name": "ts", "type": "dummy", "interval": 1, "num_points": 10, "data": [("dummy", "date")]}]
+
+def recreate_file_with_time_limits(input_file_path, output_file_path, start_datetime, end_datetime):
+    logging.debug(f"=== Starting file recreation ===")
+    logging.debug(f"Input file: {input_file_path}")
+    logging.debug(f"Output file: {output_file_path}")
+    logging.debug(f"Time range: {start_datetime} to {end_datetime}")
+    
+    with open(input_file_path, 'r') as infile:
+        lines = infile.readlines()
+        logging.debug(f"Read {len(lines)} lines from input file")
+    
+    out_lines = []
+    if lines:
+        out_lines.append(lines[0].strip())
+        logging.debug(f"First line (header): {lines[0].strip()}")
+    
+    i = 1
+    block_count = 0
+    while i < len(lines):
+        line = lines[i].rstrip('\n')
+        tokens = line.split()
+        
+        if tokens and not tokens[0].replace('.', '', 1).isdigit():
+            block_count += 1
+            logging.debug(f"\nProcessing block #{block_count}")
+            logging.debug(f"Block header: {line}")
+            
+            block_header = line
+            i += 1
+            filtered_data = []
+            data_count = 0
+            filtered_count = 0
+            
+            while i < len(lines):
+                cur_line = lines[i].rstrip('\n')
+                cur_tokens = cur_line.split()
+                if len(cur_tokens) < 2 or not (cur_tokens[1].isdigit() and len(cur_tokens[1]) == 10):
+                    break
+                
+                data_count += 1
+                timestamp = cur_tokens[1]
+                if start_datetime <= timestamp < end_datetime:
+                    print('selected timestamp for timeseries ',timestamp ,'cur_line ',cur_line)
+                    filtered_data.append(cur_line)
+                    filtered_count += 1
+                    logging.debug(f"Keeping data point: {cur_line}")
+                else:
+                    logging.debug(f"Filtering out data point: {cur_line}")
+                i += 1
+            
+            logging.debug(f"Block stats: {data_count} total points, {filtered_count} kept")
+            
+            header_tokens = block_header.split()
+            if len(header_tokens) >= 4:
+                old_count = header_tokens[3]
+                header_tokens[3] = str(len(filtered_data))
+                logging.debug(f"Updated point count in header from {old_count} to {header_tokens[3]}")
+            
+            for n,m in enumerate(header_tokens):
+                if n == 0:
+                    new_header = "  " + m
+                elif n== 2:
+                    new_header = new_header+ "  " + m
+                elif n== 3:
+                    new_header = new_header + "   " + m           
+                else:
+                    new_header = new_header + " " + m
+            
+            out_lines.append(new_header)
+            out_lines.extend(filtered_data)
+        else:
+            out_lines.append(line)
+            i += 1
+
+    with open(output_file_path, 'w') as outfile:
+        outfile.write("\n".join(out_lines) + "\n")
+    logging.debug(f"Wrote {len(out_lines)} lines to output file")
+    logging.debug(f"=== File recreation completed ===\n")
+
+# def compare_and_update_states(statesI_path, statesO_path, new_statesI_path):
+#     logging.debug(f"\n=== Starting state comparison and update ===")
+#     logging.debug(f"Original statesI: {statesI_path}")
+#     logging.debug(f"statesO: {statesO_path}")
+#     logging.debug(f"New statesI: {new_statesI_path}")
+    
+#     def read_states_file(file_path):
+#         data = {}
+#         logging.debug(f"Reading states from: {file_path}")
+#         with open(file_path, 'r') as file:
+#             for line in file:
+#                 if '=' not in line:
+#                     continue
+#                 key, value = line.strip().split('=')
+#                 try:
+#                     float_val = float(value)
+#                     if float_val.is_integer():
+#                         data[key] = [int(float_val), int]
+#                     else:
+#                         data[key] = [float_val, float]
+#                 except ValueError:
+#                     data[key] = [value, str]
+#                 logging.debug(f"Read state: {key} = {data[key][0]} ({data[key][1]})")
+#         return data
+
+    # def write_value(value, value_type):
+    #     if value_type == int:
+    #         return str(int(value))
+    #     elif value_type == float:
+    #         return f"{float(value):.6f}"
+    #     return str(value)
+
+    # try:
+    #     statesI = read_states_file(statesI_path)
+    #     statesO = read_states_file(statesO_path)
+        
+    #     logging.debug(f"\nComparing states:")
+    #     updated_states = statesI.copy()
+        
+    #     for key in statesI.keys():
+    #         if key in statesO:
+    #             old_val = updated_states[key][0]
+    #             updated_states[key] = statesO[key]
+    #             logging.debug(f"State {key}: {old_val} -> {statesO[key][0]}")
+    #         else:
+    #             logging.debug(f"State {key} not found in statesO, keeping original value: {updated_states[key][0]}")
+        
+    #     logging.debug(f"\nWriting new states file: {new_statesI_path}")
+    #     with open(new_statesI_path, 'w') as file:
+    #         for key, (value, value_type) in sorted(updated_states.items()):
+    #             written_value = write_value(value, value_type)
+    #             file.write(f"{key}={written_value}\n")
+    #             logging.debug(f"Wrote: {key}={written_value}")
+        
+    #     logging.debug("=== State comparison and update completed ===\n")
+        
+    # except Exception as e:
+    #     logging.error(f"Error in compare_and_update_states: {str(e)}")
+    #     logging.error(f"Stack trace:", exc_info=True)
+    #     raise
 
 # Define the epoch (starting point) for the custom system
 EPOCH = datetime(1900, 1, 1)
@@ -18,7 +164,10 @@ def gregorian_to_custom(gregorian_dt):
     :return: A tuple of (days, hours) in the custom system
     """
     if isinstance(gregorian_dt, str):
-        gregorian_dt = datetime.strptime(gregorian_dt, '%Y%m%d%H')
+        try:
+            gregorian_dt = datetime.strptime(gregorian_dt, '%Y%m%d%H')
+        except ValueError:
+            raise ValueError("Invalid datetime format. Expected 'YYYYMMDDHH'")
     
     delta = gregorian_dt - EPOCH
     total_hours = int(delta.total_seconds() / 3600)
@@ -38,12 +187,36 @@ def custom_to_gregorian(days, hours=0):
     total_hours = days * 24 + hours
     return EPOCH + timedelta(hours=total_hours)
 
-logging.basicConfig(
-    level=logging.DEBUG,
-    format="%(asctime)s [%(levelname)s] %(message)s",
-    filename=os.path.join('./archive_sequential', "debug_sequential_run.log"),
-    datefmt='%Y-%m-%d %H:%M:%S'
-)
+def setup_logging(archive_folder):
+    """Setup detailed logging configuration"""
+    try:
+        os.makedirs(archive_folder, exist_ok=True)
+        logger = logging.getLogger()
+        logger.setLevel(logging.DEBUG)
+        logger.handlers = []
+        
+        # Detailed file handler
+        file_handler = logging.FileHandler(os.path.join(archive_folder, "debug_sequential_run.log"))
+        file_handler.setLevel(logging.DEBUG)
+        file_formatter = logging.Formatter(
+            '%(asctime)s [%(levelname)s] %(filename)s:%(lineno)d - %(funcName)s() - %(message)s',
+            datefmt='%Y-%m-%d %H:%M:%S'
+        )
+        file_handler.setFormatter(file_formatter)
+        
+        # Console handler (less verbose)
+        console_handler = logging.StreamHandler()
+        console_handler.setLevel(logging.INFO)
+        console_formatter = logging.Formatter('%(levelname)s: %(message)s')
+        console_handler.setFormatter(console_formatter)
+        
+        logger.addHandler(file_handler)
+        logger.addHandler(console_handler)
+        logging.debug("Logging setup completed")
+        
+    except Exception as e:
+        print(f"Failed to setup logging: {e}", file=sys.stderr)
+        raise
 
 def extract_timeseries(file_path):
     # Dummy extraction implementation.
@@ -51,120 +224,154 @@ def extract_timeseries(file_path):
     # In a real implementation, this would parse the file.
     return 1, [{"name": "ts", "type": "dummy", "interval": 1, "num_points": 10, "data": [("dummy", "date")]}]
 
-def recreate_file_with_time_limits(input_file_path, output_file_path, start_datetime, end_datetime):
-    logging.debug(f"Recreating file with time limits from {start_datetime} to {end_datetime}")
+# def recreate_file_with_time_limits(input_file_path, output_file_path, start_datetime, end_datetime):
+#     logging.debug(f"=== Starting file recreation ===")
+#     logging.debug(f"Input file: {input_file_path}")
+#     logging.debug(f"Output file: {output_file_path}")
+#     logging.debug(f"Time range: {start_datetime} to {end_datetime}")
     
-    with open(input_file_path, 'r') as infile:
-        lines = infile.readlines()
+#     with open(input_file_path, 'r') as infile:
+#         lines = infile.readlines()
+#         logging.debug(f"Read {len(lines)} lines from input file")
     
-    out_lines = []
-    # First line is typically the overall number of timeseries.
-    if lines:
-        out_lines.append(lines[0].strip())
+#     out_lines = []
+#     if lines:
+#         out_lines.append(lines[0].strip())
+#         logging.debug(f"First line (header): {lines[0].strip()}")
     
-    i = 1
-    while i < len(lines):
-        line = lines[i].rstrip('\n')
-        tokens = line.split()
-        # Heuristic: if the first token is not purely numeric, treat it as a header.
-        if tokens and not tokens[0].replace('.', '', 1).isdigit():
-            block_header = line
-            i += 1
-            filtered_data = []
-            # Process data lines until a new header is detected.
-            while i < len(lines):
-                cur_line = lines[i].rstrip('\n')
-                cur_tokens = cur_line.split()
-                # Expect at least 2 tokens and a 10-character timestamp as the second token.
-                if len(cur_tokens) < 2 or not (cur_tokens[1].isdigit() and len(cur_tokens[1]) == 10):
-                    break
-                timestamp = cur_tokens[1]
-                if start_datetime <= timestamp <= end_datetime:
-                    filtered_data.append(cur_line)
-                i += 1
-            # Update the header’s 4th token with count of filtered data.
-            header_tokens = block_header.split()
-            if len(header_tokens) >= 4:
-                header_tokens[3] = str(len(filtered_data))
-            # new_header = "  " + " ".join(header_tokens)  # Preserving a two-space indent.
-            for n,m in enumerate(header_tokens):
-                if n == 0:
-                    new_header = "  " + m
-                elif n== 2:
-                    new_header = new_header+ "  " + m
-                elif n== 3:
-                    new_header = new_header + "   " + m           
-                else:
-                    new_header = new_header + " " + m
-            out_lines.append(new_header)
-            out_lines.extend(filtered_data)
-        else:
-            out_lines.append(line)
-            i += 1
+#     i = 1
+#     block_count = 0
+#     while i < len(lines):
+#         line = lines[i].rstrip('\n')
+#         tokens = line.split()
+        
+#         if tokens and not tokens[0].replace('.', '', 1).isdigit():
+#             block_count += 1
+#             logging.debug(f"\nProcessing block #{block_count}")
+#             logging.debug(f"Block header: {line}")
+            
+#             block_header = line
+#             i += 1
+#             filtered_data = []
+#             data_count = 0
+#             filtered_count = 0
+            
+#             while i < len(lines):
+#                 cur_line = lines[i].rstrip('\n')
+#                 cur_tokens = cur_line.split()
+#                 if len(cur_tokens) < 2 or not (cur_tokens[1].isdigit() and len(cur_tokens[1]) == 10):
+#                     break
+                
+#                 data_count += 1
+#                 timestamp = cur_tokens[1]
+#                 if start_datetime <= timestamp <= end_datetime:
+#                     filtered_data.append(cur_line)
+#                 i += 1
+#             # Update the header’s 4th token with count of filtered data.
+#             header_tokens = block_header.split()
+#             if len(header_tokens) >= 4:
+#                 header_tokens[3] = str(len(filtered_data))
+#             # new_header = "  " + " ".join(header_tokens)  # Preserving a two-space indent.
+#             for n,m in enumerate(header_tokens):
+#                 if n == 0:
+#                     new_header = "  " + m
+#                 elif n== 2:
+#                     new_header = new_header+ "  " + m
+#                 elif n== 3:
+#                     new_header = new_header + "   " + m           
+#                 else:
+#                     new_header = new_header + " " + m
+#             out_lines.append(new_header)
+#             out_lines.extend(filtered_data)
+#         else:
+#             out_lines.append(line)
+#             i += 1
 
-    with open(output_file_path, 'w') as outfile:
-        outfile.write("\n".join(out_lines) + "\n")
-    logging.debug(f"File with time limits saved to {output_file_path}")
+#     with open(output_file_path, 'w') as outfile:
+#         outfile.write("\n".join(out_lines) + "\n")
+#     logging.debug(f"File with time limits saved to {output_file_path}")
 
 def compare_and_update_states(statesI_path, statesO_path, new_statesI_path):
+    """Update states from statesO to a new statesI file."""
     logging.debug(f"Comparing and updating states from {statesI_path} with {statesO_path}")
+    
     def read_states_file(file_path):
         data = {}
         with open(file_path, 'r') as file:
             for line in file:
+                if '=' not in line:
+                    continue
                 key, value = line.strip().split('=')
-                data[key] = [value, type(value)]
-                logging.debug(f"Read {key} = {value} ({type(value)})")
+                try:
+                    # Try to convert to float first
+                    float_val = float(value)
+                    # If it's a whole number, convert to int
+                    if float_val.is_integer():
+                        data[key] = [int(float_val), int]
+                    else:
+                        data[key] = [float_val, float]
+                except ValueError:
+                    # If conversion fails, keep as string
+                    data[key] = [value, str]
+                logging.debug(f"Read {key} = {data[key][0]} ({data[key][1]})")
         return data
 
-    def write_value(data, key):
-        if data[key][1] == int:
-            return int(data[key][0])
-        elif data[key][1] == float:
-            return str(float(data[key][0]))
-        elif data[key][1] == str:
-            return str(data[key][0])
+    def write_value(value, value_type):
+        if value_type == int:
+            return str(int(value))
+        elif value_type == float:
+            return f"{float(value):.6f}"
+        return str(value)
 
-    statesI = read_states_file(statesI_path)
-    statesO = read_states_file(statesO_path)
-    for key in statesI.keys():
-        if key in statesO:
-            statesI[key] = statesO[key]
-            logging.debug(f"Updating {key} to {statesO[key]}")
-    with open(new_statesI_path, 'w') as file:
-        for key, value in statesI.items():
-            file.write(f"{key}={write_value(statesI, key)}\n")
-    logging.debug(f"New states file created: {new_statesI_path}")
+    try:
+        statesI = read_states_file(statesI_path)
+        statesO = read_states_file(statesO_path)
+        
+        # Create a new dictionary for updated values
+        updated_states = statesI.copy()
+        
+        # Update values from statesO
+        for key in statesI.keys():
+            if key in statesO:
+                updated_states[key] = statesO[key]
+                logging.debug(f"Updating {key} to {statesO[key][0]} ({statesO[key][1]})")
+        
+        # Write to a new file
+        with open(new_statesI_path, 'w') as file:
+            for key, (value, value_type) in sorted(updated_states.items()):
+                file.write(f"{key}={write_value(value, value_type)}\n")
+        
+        logging.debug(f"New states file created: {new_statesI_path}")
+        
+    except Exception as e:
+        logging.error(f"Error in compare_and_update_states: {e}")
+        raise
 
-def increment_julian_days(input_file, output_file, start_date, start_hour,end_date,end_hour):
-    
+def increment_julian_days(input_file, output_file, start_date, start_hour, end_date, end_hour):
     logging.debug(f"Starting increment_julian_days: input_file='{input_file}', output_file='{output_file}', start_date='{start_date}', end_date='{end_date}'")
     with open(input_file, 'r') as file:
         content = file.read()
     
     patternstartdate = r'(julianDayForStartOfRun=)(\d+)'
+
+    patternjulianDayForStartOfDriverTsData = r'(julianDayForStartOfDriverTsData=)(\d+)'
+    patternjulianHourForStartOfDriverTsData = r'(julianHourForStartOfDriverTsData=)(\d+)'
+
     patternstarttime = r'(julianHourForStartOfRun=)(\d+)'
     patternenddate = r'(julianDayForEndOfRun=)(\d+)'
-    patternendtime = r'(julianHourForOfEndOfRun=)(\d+)'
 
-    patternstartdate = r'(julianDayForStartOfRun=)(\d+)'
-    updated_content = re.sub(patternstartdate,
-                            lambda m: f"{m.group(1)}{start_date}",
-                            content)
-    updated_content = re.sub(patternstarttime,
-                            lambda m: f"{m.group(1)}{start_hour}",
-                            updated_content)
-    updated_content = re.sub(patternenddate,
-                            lambda m: f"{m.group(1)}{end_date}",
-                            updated_content)
-    updated_content = re.sub(patternendtime,
-                            lambda m: f"{m.group(1)}{end_hour}",
-                            updated_content)
-    # updated_content = re.sub(patternstartdate, start_date, content)
-    # updated_content = re.sub(patternenddate, end_date, updated_content)
-    # Optionally, add more substitutions for time values if needed:
-    # updated_content = re.sub(patternstarttime, some_time_value, updated_content)
-    # updated_content = re.sub(patternendtime, some_end_time_value, updated_content)
+    patternenddate = r'(julianDayForEndOfRun=)(\d+)'
+
+    patternendtime = r'(julianHourForEndOfRun=)(\d+)'
+
+    updated_content = re.sub(patternstartdate, lambda m: f"{m.group(1)}{start_date}", content)
+    updated_content = re.sub(patternstarttime, lambda m: f"{m.group(1)}{start_hour}", updated_content)
+
+    updated_content = re.sub(patternjulianDayForStartOfDriverTsData, lambda m: f"{m.group(1)}{start_date}", updated_content)
+    updated_content = re.sub(patternjulianHourForStartOfDriverTsData, lambda m: f"{m.group(1)}{start_hour}", updated_content)
+
+    updated_content = re.sub(patternenddate, lambda m: f"{m.group(1)}{end_date}", updated_content)
+    updated_content = re.sub(patternendtime, lambda m: f"{m.group(1)}{end_hour}", updated_content)
     
     with open(output_file, 'w') as file:
         file.write(updated_content)
@@ -268,157 +475,440 @@ def write_to_csv(file_path, data, iteration):
         writer.writerow(row_data)
     logging.debug("CSV file updated.")
 
-def sequential_run(basin, days_interval, base_folder, archive_folder):
-    logging.debug("Starting sequential_run")
+def validate_input_files(base_folder):
+    if not os.access(base_folder, os.R_OK):
+        raise PermissionError(f"No read permission for folder: {base_folder}")
+    
+    required_files = ['ts_original.txt', 'arguments.txt', 'statesI.txt']
+    for file in required_files:
+        path = os.path.join(base_folder, file)
+        if not os.path.isfile(path):
+            raise FileNotFoundError(f"Required file not found: {path}")
+        if not os.access(path, os.R_OK):
+            raise PermissionError(f"No read permission for file: {path}")
+
+def cleanup_archive(archive_folder):
+    """Clean up old run folders before starting new sequential run."""
+    try:
+        if os.path.exists(archive_folder):
+            shutil.rmtree(archive_folder)
+        os.makedirs(archive_folder)
+        logging.info(f"Cleaned up archive folder: {archive_folder}")
+    except PermissionError:
+        raise PermissionError(f"No permission to modify folder: {archive_folder}")
+    except OSError as e:
+        raise OSError(f"Failed to cleanup archive folder: {e}")
+
+def verify_run_results(run_folder):
+    """Verify that all expected output files exist and are non-empty."""
+    required_outputs = ['statesO.txt']  # Add other required output files
+    for file in required_outputs:
+        path = os.path.join(run_folder, file)
+        if not os.path.isfile(path):
+            raise RuntimeError(f"Missing output file: {path}")
+        if os.path.getsize(path) == 0:
+            raise RuntimeError(f"Empty output file: {path}")
+def run_resj_process(run_folder):
+    """Wrapper for running resj with proper cleanup"""
+    logging.debug(f"Starting resj process in {run_folder}")
+    
+    # Ensure clean environment for each run
+    env = os.environ.copy()
+    
+    try:
+        result = subprocess.run(
+            ['./resj'],
+            cwd=run_folder,
+            env=env,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
+            text=True,
+            check=True
+        )
+        logging.debug("resj output:")
+        logging.debug(result.stdout)
+        if result.stderr:
+            logging.warning("resj stderr:")
+            logging.warning(result.stderr)
+            
+    except subprocess.CalledProcessError as e:
+        logging.error(f"resj process failed with return code {e.returncode}")
+        logging.error("stdout:")
+        logging.error(e.stdout)
+        logging.error("stderr:")
+        logging.error(e.stderr)
+        raise
+    finally:
+        # Ensure cleanup
+        logging.debug("Cleaning up after resj process")
+def validate_run_outputs(run_folder):
+    """Validate the integrity of run outputs"""
+    required_files = ['statesO.txt', 'ts.txt']
+    for file in required_files:
+        path = os.path.join(run_folder, file)
+        if not os.path.exists(path):
+            raise RuntimeError(f"Required output file missing: {path}")
         
-    # Get paths for timeseries and arguments files within the run folder.
-    ts_file = os.path.join(base_folder, 'ts_original.txt')
-    args_file = os.path.join(base_folder, 'arguments.txt')
-    # Define the base start and end datetimes.
-    # base_start = datetime.strptime("2008040518", "%Y%m%d%H")
-    # base_end   = datetime.strptime("2008041412", "%Y%m%d%H")
-    start, end = extract_julianDays(args_file)
-
-    base_start = custom_to_gregorian(start, 24)
-    base_end   = custom_to_gregorian(end, 24)
-        # Convert Gregorian to custom
-    # print(gregorian_to_custom("2008071518"))  # Should print (39642, 24)
-    # print(gregorian_to_custom("2008080812"))  # Should print (39667, 6)
-    
-    # # Convert custom to Gregorian
-    # print(custom_to_gregorian(39642, 24).strftime('%Y%m%d%H'))  # Should print 2008071518
-    # print(custom_to_gregorian(39667, 6).strftime('%Y%m%d%H'))   # Should print 2008080812
-    base_start_custom = gregorian_to_custom(base_start)
-
-    # print('base_start', base_start,base_start_custom) 
-    # print('base_end', base_end, gregorian_to_custom(base_end))  
-    # print('difference in days', (base_end - base_start).days)
-    # print('difference in hours', (base_end - base_start).seconds//3600)
-    number_of_intervals = ((end - start))//days_interval
-    print('number_of_intervals', number_of_intervals)
-    print('days_interval', days_interval)
- 
-    # print('base_start', gregorian_to_custom(base_start)) 
-    # print('base_end', gregorian_to_custom(base_end))  
-    
-
-    os.makedirs(archive_folder, exist_ok=True)
-    
-    for i in range(number_of_intervals):
-        print(i)
-        run_folder = os.path.join(archive_folder, f'run_{i+1}')
+        # Validate file contents
         try:
+            with open(path, 'r') as f:
+                content = f.read()
+                if not content.strip():
+                    raise RuntimeError(f"Output file is empty: {path}")
+                logging.debug(f"Validated {path}: {len(content)} bytes")
+        except Exception as e:
+            logging.error(f"Error validating {path}: {str(e)}")
+            raise      
+
+# def sequential_run(basin, days_interval, base_folder, archive_folder):
+#     # Setup logging first
+#     setup_logging(archive_folder)
+#     logging.info(f"Starting sequential run for basin {basin}")
+    
+#     if not isinstance(days_interval, int) or days_interval <= 0:
+#         raise ValueError("days_interval must be a positive integer")
+    
+#     # Validate input files
+#     validate_input_files(base_folder)
+    
+#     # Get paths
+#     ts_file = os.path.join(base_folder, 'ts_original.txt')
+#     args_file = os.path.join(base_folder, 'arguments.txt')
+#     statesI_file_original = os.path.join(base_folder, 'statesI_original.txt')
+    
+#     start, end = extract_julianDays(args_file)
+#     base_start = custom_to_gregorian(start, 24)
+#     base_end = custom_to_gregorian(end, 24)
+#     base_start_custom = gregorian_to_custom(base_start)
+    
+#     number_of_intervals = (end - start + 1)//days_interval
+    
+#     # Add the actual execution loop
+#     for i in range(number_of_intervals):
+#         try:
+#             start_hour = 24
+#             end_hour = 24
+#             run_folder = os.path.join(archive_folder, f'run_{i}')
+#             os.makedirs(run_folder, exist_ok=True)
+
+#             shutil.copytree(base_folder, run_folder, dirs_exist_ok=True)
+#             logging.info(f"Copied base folder to {run_folder}")
+
+#             # Calculate current iteration's start and end dates
+#             current_start_day = start + (i * days_interval)
+#             current_end_day = min(current_start_day + days_interval - 1, end)
+#             '''
+#             start_datetime_str = current_start_day.strftime("%Y%m%d%H")
+#             end_datetime_str   = current_end_day.strftime("%Y%m%d%H")
+#             '''
+#             start_datetime_str = custom_to_gregorian(current_start_day, start_hour).strftime('%Y%m%d%H')
+#             end_datetime_str =  custom_to_gregorian(current_end_day, end_hour).strftime('%Y%m%d%H')
+#             # Update arguments file
+#             increment_julian_days(args_file, 
+#                                os.path.join(run_folder, 'arguments.txt'),
+#                                current_start_day, 24,
+#                                current_end_day, 24)
+#             # Recreate the timeseries file with time limits using the updated dates.
+#             output_ts_file = os.path.join(run_folder, 'ts.txt')
+#             recreate_file_with_time_limits(ts_file, output_ts_file, start_datetime_str, end_datetime_str)
+#             # Handle state files
+#             if i == 0:
+#                 # For first run, use original statesI
+#                 statesI_src = os.path.join(base_folder, 'statesI.txt')
+#                 statesI_dst = os.path.join(run_folder, 'statesI.txt')
+#                 shutil.copy2(statesI_src, statesI_dst)
+#                 logging.debug(f"Copied initial statesI from {statesI_src} to {statesI_dst}")
+#             else:
+#                 # For subsequent runs, use previous run's statesO
+#                 prev_run = os.path.join(archive_folder, f'run_{i-1}')
+#                 statesI_src = os.path.join(base_folder, 'statesI.txt')  # Original as template
+#                 statesO_src = os.path.join(prev_run, 'statesO.txt')     # Previous run's output
+#                 statesI_dst = os.path.join(run_folder, 'statesI.txt')   # New run's input
+                
+#                 # Verify previous run's output exists
+#                 if not os.path.exists(statesO_src):
+#                     raise FileNotFoundError(f"Previous run's statesO.txt not found: {statesO_src}")
+                
+#                 # Update states
+#                 compare_and_update_states(statesI_src, statesO_src, statesI_dst)
+#             # Copy necessary files and run simulation
+#             # shutil.copy2(statesI_file, os.path.join(run_folder, 'statesI.txt'))
+            
+#             # Copy resj executable to run folder
+#             resj_src = './bin/resj'
+#             resj_dst = os.path.join(run_folder, 'resj')
+#             try:
+#                 shutil.copy(resj_src, resj_dst)
+#                 os.chmod(resj_dst, 0o755)  # Make executable
+#                 logging.debug(f"Copied resj executable to {resj_dst}")
+#             except Exception as e:
+#                 logging.error(f"Error copying resj executable: {e}")
+#                 raise
+
+#             # Update arguments file paths
+#             arguments_file = os.path.join(run_folder, 'arguments.txt')
+#             old_path = "$"  
+#             new_path = run_folder
+#             new_text = "./"
+#             updated_content = update_arguments_file(arguments_file, old_path, new_path, new_text)
+#             with open(arguments_file, 'w') as f:
+#                 f.write(updated_content)
+
+#             # Now execute the process with local resj
+#             process = subprocess.Popen(['./resj', './arguments.txt'],
+#                                     cwd=run_folder,
+#                                     stdout=subprocess.PIPE,
+#                                     stderr=subprocess.PIPE)
+#             stdout, stderr = process.communicate(timeout=3600)
+            
+#             if process.returncode != 0:
+#                 raise RuntimeError(f"Process failed: {stderr.decode()}")
+                
+#             logging.info(f"Completed iteration {i+1}/{number_of_intervals}")
+            
+#             # Verify run results before continuing
+#             verify_run_results(run_folder)
+            
+#         except Exception as e:
+#             logging.error(f"Error in iteration {i+1}: {e}")
+#             raise
+def sequential_run(basin, days_interval, base_folder, archive_folder):
+    # Setup logging first
+    setup_logging(archive_folder)
+    logging.debug("Starting sequential_run")
+    
+    if not isinstance(days_interval, int) or days_interval <= 0:
+        raise ValueError("days_interval must be a positive integer")
+    
+    # Validate input files
+    validate_input_files(base_folder)
+    
+        # Get paths
+    args_original_file = os.path.join(base_folder, 'arguments.txt')
+    statesI_file_original = os.path.join(base_folder, 'statesI_original.txt')
+    
+    start, end = extract_julianDays(args_original_file)
+    base_start = custom_to_gregorian(start, 24)
+    # base_end = custom_to_gregorian(end, 24)
+    # base_start_custom = gregorian_to_custom(base_start)
+        
+    number_of_intervals = (end - start + 1)//days_interval
+    
+    # Add the actual execution loop
+    for i in range(number_of_intervals):
+        try:
+            start_hour = 24
+            end_hour = 24
+            run_folder = os.path.join(archive_folder, f'run_{i}')
+            os.makedirs(run_folder, exist_ok=True)
+
+            # Copy base folder contents to run folder
             shutil.copytree(base_folder, run_folder, dirs_exist_ok=True)
             logging.info(f"Copied base folder to {run_folder}")
-        except Exception as e:
-            logging.error(f"Error copying base folder to {run_folder}: {e}")
-            continue
-        
-        # Copy the resj executable into the run folder.
-        resj_src = './bin/resj'
-        resj_dst = os.path.join(run_folder, 'resj')
-        try:
-            shutil.copy2(resj_src, resj_dst)
-            os.chmod(resj_dst, 0o755)
-            logging.debug(f"Copied resj executable to {resj_dst}")
-        except Exception as e:
-            logging.error(f"Error copying resj executable to {run_folder}: {e}")
-            continue
-        
-        args_file = os.path.join(run_folder, 'arguments.txt')
-        
-        # Update the arguments file to fix path references.
-        old_path = "$"
-        new_path = run_folder  # Use run folder as new base.
-        new_text = "./"         # And replace with a relative path.
-        updated_content = update_arguments_file(args_file, old_path, new_path, new_text)
-        if updated_content is not None:
-            with open(args_file, 'w') as f:
-                f.write(updated_content)
-            # Calculate new start and end "custom" days as strings for re.sub replacement:
-        start_day = base_start_custom[0] + i * days_interval
-        start_hour = base_start_custom[1]
-        end_day   = base_start_custom[0] + (i + 1) * days_interval
-        end_hour = base_start_custom[1]
-        # Optionally, if you need the hour too (keeping the same hour as base_start_custom[1]):
-        start_date_str = f"{start_day}"  # or, if needed, format it further
-        end_date_str   = f"{end_day}"
-        # Increment Julian days in the arguments file.
-        # increment_julian_days(args_file, args_file,base_start_custom+(i)*days_interval, base_start_custom +(i + 1)*days_interval)
-        increment_julian_days(args_file, args_file, start_date_str, start_hour, end_date_str,end_hour)
-        # Compute start and end datetimes for this iteration.
-        current_start = base_start + timedelta(days=i * days_interval)
-        current_end   = base_end + timedelta(days=i * days_interval)
-        start_datetime_str = current_start.strftime("%Y%m%d%H")
-        end_datetime_str   = current_end.strftime("%Y%m%d%H")
- 
-        # print('current_start', current_start)
-        # print('current_end', current_end)
- 
 
-        print('-----------------------------------')
-        start_datetime_str = custom_to_gregorian(start_day, start_hour).strftime('%Y%m%d%H')
-        end_datetime_str =  custom_to_gregorian(end_day, end_hour).strftime('%Y%m%d%H')
-        print('start_datetime_str', start_datetime_str)
-        print('end_datetime_str', end_datetime_str)
-        # Recreate the timeseries file with time limits using the updated dates.
-        output_ts_file = os.path.join(run_folder, 'ts.txt')
-        recreate_file_with_time_limits(ts_file, output_ts_file, start_datetime_str, end_datetime_str)
-        
-        # Run the external process (resj) in the current run folder.
-        logging.debug(f"Starting external process resj in {run_folder} ...")
+            # Calculate current iteration's start and end dates
+            current_start_day = start +  i*days_interval
+            current_end_day = current_start_day + days_interval
+            # current_end_day = min(current_start_day + days_interval - 2, end)
+            start_datetime_str = custom_to_gregorian(current_start_day, start_hour).strftime('%Y%m%d%H')
+            end_datetime_str = custom_to_gregorian(current_end_day, end_hour).strftime('%Y%m%d%H')
+            print (i, start_datetime_str, end_datetime_str)
+            ts_file = os.path.join(run_folder, 'ts_original.txt')
+            args_file = os.path.join(run_folder, 'arguments.txt')
+            # Update arguments file
+            increment_julian_days(args_file, 
+                               os.path.join(run_folder, 'arguments.txt'),
+                               current_start_day, 24,
+                               current_end_day, 24)
+            
+            # Recreate the timeseries file with time limits
+            output_ts_file = os.path.join(run_folder, 'ts.txt')
+            logging.debug(f"Recreating file with time limits from {start_datetime_str} to {end_datetime_str}")
 
-        if i == 0:
-            statesI_file_original = base_folder + 'statesI_original.txt'
-            statesI_file = base_folder + 'statesI.txt'
-            statesO_file = base_folder + 'statesO.txt'
-            # output_ts_file_path = base_folder + 'output.txt'
-            # csv_output_file = base_folder + 'modified_data.csv'
-        else:
-            prev_run_folder = os.path.join(archive_folder, f'run_{i}/')
-            statesI_file_original = base_folder + 'statesI_original.txt'
-            statesI_file = prev_run_folder + 'statesI.txt'
-            statesO_file = prev_run_folder + 'statesO.txt'
-            # output_ts_file_path = prev_run_folder + 'output.txt'
-            # csv_output_file = base_folder + 'modified_data.csv'
-
-            original_statesI_data = read_statesI(statesI_file_original)
-            compare_and_update_states(statesI_file, statesO_file, statesI_file)
-            logging.info(f"Modified statesI.txt for iteration {i+1}")
-
-            # write_to_csv(csv_output_file, statesI_file, i+1)
-            # logging.info(f"Saved modified data for iteration {i+1} to {csv_output_file}")
-        try:
-            process = subprocess.Popen(['./resj', 'arguments.txt'],
-                                       cwd=run_folder,
-                                       stdout=subprocess.PIPE,
-                                       stderr=subprocess.PIPE)
-            stdout, stderr = process.communicate()
-            if process.returncode == 0:
-                logging.info(f"Process for sequential run iteration {i+1} completed successfully.")
+            # recalculate the end date for the purpose of recreating the time series
+            # current_end_day = min(current_start_day + days_interval - 1, end)
+            # current_end_day = min(current_start_day + days_interval - 1, end)
+            end_datetime_str = custom_to_gregorian(current_end_day, end_hour).strftime('%Y%m%d%H')
+            recreate_file_with_time_limits(ts_file, output_ts_file, start_datetime_str, end_datetime_str)
+            
+            # Handle state files
+            if i == 0:
+                # For first run, use original statesI
+                statesI_src = os.path.join(run_folder, 'statesI_original.txt')
+                statesI_dst = os.path.join(run_folder, 'statesI.txt')
+                shutil.copy2(statesI_src, statesI_dst)
+                logging.debug(f"Copied initial statesI from {statesI_src} to {statesI_dst}")
             else:
-                logging.error(f"Process failed in sequential run iteration {i+1}")
-                logging.error(stderr.decode().strip())
+                # For subsequent runs, use previous run's statesO
+                prev_run = os.path.join(archive_folder, f'run_{i-1}')
+                statesI_src = os.path.join(run_folder, 'statesI.txt')  # Original as template
+                statesO_src = os.path.join(prev_run, 'statesO.txt')     # Previous run's output
+                statesI_dst = os.path.join(run_folder, 'statesI.txt')   # New run's input
+                
+                # Verify previous run's output exists
+                if not os.path.exists(statesO_src):
+                    raise FileNotFoundError(f"Previous run's statesO.txt not found: {statesO_src}")
+                
+                # Update states
+                compare_and_update_states(statesI_src, statesO_src, statesI_dst)
+            
+            # Copy resj executable to run folder
+            resj_src = './bin/resj'
+            resj_dst = os.path.join(run_folder, 'resj')
+            try:
+                shutil.copy(resj_src, resj_dst)
+                os.chmod(resj_dst, 0o755)  # Make executable
+                logging.debug(f"Copied resj executable to {resj_dst}")
+            except Exception as e:
+                logging.error(f"Error copying resj executable: {e}")
+                raise
+
+            # Update arguments file paths
+            arguments_file = os.path.join(run_folder, 'arguments.txt')
+            old_path = "$"  
+            new_path = run_folder
+            new_text = "./"
+            updated_content = update_arguments_file(arguments_file, old_path, new_path, new_text)
+            with open(arguments_file, 'w') as f:
+                f.write(updated_content)
+
+            # Execute the process with local resj
+            try:
+                process = subprocess.Popen(
+                    ['./resj', './arguments.txt'],
+                    cwd=run_folder,
+                    stdout=subprocess.PIPE,
+                    stderr=subprocess.PIPE,
+                    text=True
+                )
+                stdout, stderr = process.communicate(timeout=3600)
+                
+                if process.returncode != 0:
+                    error_msg = stderr if stderr else "Unknown error"
+                    raise RuntimeError(f"Process failed: {error_msg}")
+                
+                # Log process output
+                if stdout:
+                    logging.debug("Process stdout:")
+                    logging.debug(stdout)
+                if stderr:
+                    logging.warning("Process stderr:")
+                    logging.warning(stderr)
+                
+            except subprocess.TimeoutExpired:
+                process.kill()
+                raise RuntimeError("Process timed out after 1 hour")
+            except Exception as e:
+                if process:
+                    process.kill()
+                raise RuntimeError(f"Process execution failed: {str(e)}")
+            
+            # Verify run results before continuing
+            verify_run_results(run_folder)
+            validate_run_outputs(run_folder)
+            
+            logging.info(f"Completed iteration {i+1}/{number_of_intervals}")
+            
         except Exception as e:
-            logging.error(f"Error running external process in {run_folder}: {e}")
-    
-    logging.info("Sequential run completed.")
-
-if __name__ == "__main__":
-
-    # basin= 'mmdn6grl'
-    basin= 'LRI2res'
-
-    base_folder = f'./testData/{basin}_sequential/'
-    archive_folder = f'./archive_{basin}_sequential'
+            logging.error(f"Error in iteration {i+1}: {str(e)}")
+            raise
         
-    statesI_file_original = base_folder + 'statesI_original.txt'
-    statesI_file = base_folder + 'statesI.txt'
-    statesO_file = base_folder + 'statesO.txt'
-    output_ts_file_path = base_folder + 'output.txt'
-    csv_output_file = archive_folder + 'modified_data.csv'
-    sequential_run(basin, 60, base_folder, archive_folder)
+        # Optional: Add delay between iterations
+        time.sleep(5)
+    
+    logging.info("Sequential run completed successfully")
+def test_validate_input_files():
+    # Test case 1: All files exist
+    test_folder = "./test_folder"
+    os.makedirs(test_folder, exist_ok=True)
+    
+    # Create test files
+    for file in ['ts_original.txt', 'arguments.txt', 'statesI.txt']:
+        with open(os.path.join(test_folder, file), 'w') as f:
+            f.write('test')
+    
+    try:
+        validate_input_files(test_folder)
+        print("Test 1 passed: All files exist")
+    except FileNotFoundError as e:
+        print(f"Test 1 failed: {e}")
+    
+    # Test case 2: Missing file
+    os.remove(os.path.join(test_folder, 'statesI.txt'))
+    try:
+        validate_input_files(test_folder)
+        print("Test 2 failed: Should have raised FileNotFoundError")
+    except FileNotFoundError:
+        print("Test 2 passed: Correctly detected missing file")
+    
+    # Cleanup
+    shutil.rmtree(test_folder)
 
+def test_cleanup_archive():
+    # Test case 1: New folder
+    test_archive = "./test_archive"
+    try:
+        cleanup_archive(test_archive)
+        if os.path.exists(test_archive):
+            print("Test 1 passed: Created new archive folder")
+        else:
+            print("Test 1 failed: Archive folder not created")
+    except Exception as e:
+        print(f"Test 1 failed with error: {e}")
+    
+    # Test case 2: Existing folder with contents
+    test_file = os.path.join(test_archive, "test.txt")
+    with open(test_file, 'w') as f:
+        f.write('test')
+    
+    try:
+        cleanup_archive(test_archive)
+        if os.path.exists(test_archive) and not os.path.exists(test_file):
+            print("Test 2 passed: Cleaned up existing archive folder")
+        else:
+            print("Test 2 failed: Archive folder not properly cleaned")
+    except Exception as e:
+        print(f"Test 2 failed with error: {e}")
+    
+    # Final cleanup
+    shutil.rmtree(test_archive)
 
-    # print('2008040518 to custom', gregorian_to_custom('2008040518'))
-    # print('39541, 24 to gregorian', custom_to_gregorian(39541, 24).strftime('%Y%m%d%H'))
+# if __name__ == "__main__":
+    # logging.basicConfig(level=logging.INFO)
+    # test_validate_input_files()
+    # test_cleanup_archive()
+if __name__ == "__main__":
+    try:
+        # Define your parameters
+        basin = 'mmdn6grl'  # or any other basin from your testData folder
+        # basin = 'LRI2res'
+        days_interval = 2    # number of days for each interval
+        base_folder = f'./testData/{basin}_sequential/'
+        archive_folder = f'./archive_{basin}_sequential'
+
+        # Setup logging first, before any other operations
+        setup_logging(archive_folder)
+        
+        # Log the start of execution
+        logging.info(f"Starting execution with basin={basin}, days_interval={days_interval}")
+        
+        # Validate input files
+        validate_input_files(base_folder)
+        
+        # Clean up old runs
+        cleanup_archive(archive_folder)
+        
+        # Run the sequential simulation
+        sequential_run(basin, days_interval, base_folder, archive_folder)
+        
+        logging.info("Sequential run completed successfully")
+        
+    except FileNotFoundError as e:
+        logging.error(f"File not found: {e}")
+        sys.exit(1)
+    except PermissionError as e:
+        logging.error(f"Permission error: {e}")
+        sys.exit(1)
+    except Exception as e:
+        logging.error(f"Sequential run failed: {e}")
+        sys.exit(1)

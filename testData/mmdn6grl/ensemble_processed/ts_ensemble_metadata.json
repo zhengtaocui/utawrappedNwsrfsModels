@@ -1,0 +1,66 @@
+{
+    "num_timeseries": 7,
+    "num_ensembles": 10,
+    "random_range": {
+        "min": -0.5,
+        "max": 0.5
+    },
+    "series": [
+        {
+            "name": "INFLOW",
+            "type": "SQIN",
+            "interval": 6,
+            "num_points": 36,
+            "measurement": "L3/T",
+            "unit": "CMS"
+        },
+        {
+            "name": "MMDN6SIX",
+            "type": "PELV",
+            "interval": 6,
+            "num_points": 36,
+            "measurement": "L",
+            "unit": "M"
+        },
+        {
+            "name": "MMRN6SIX",
+            "type": "RQOT",
+            "interval": 6,
+            "num_points": 36,
+            "measurement": "L3/T",
+            "unit": "CMS"
+        },
+        {
+            "name": "LIMIT5",
+            "type": "SQIN",
+            "interval": 6,
+            "num_points": 36,
+            "measurement": "L3/T",
+            "unit": "CMS"
+        },
+        {
+            "name": "LIMIT6",
+            "type": "SQIN",
+            "interval": 6,
+            "num_points": 36,
+            "measurement": "L3/T",
+            "unit": "CMS"
+        },
+        {
+            "name": "LIMIT7",
+            "type": "SQIN",
+            "interval": 6,
+            "num_points": 36,
+            "measurement": "L3/T",
+            "unit": "CMS"
+        },
+        {
+            "name": "RBFTS",
+            "type": "PELV",
+            "interval": 6,
+            "num_points": 36,
+            "measurement": "L",
+            "unit": "M"
+        }
+    ]
+}

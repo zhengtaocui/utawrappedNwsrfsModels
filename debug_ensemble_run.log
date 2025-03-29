@@ -649,3 +649,165 @@
 2025-02-20 11:58:16 [DEBUG] Starting external process resj in ./archive_ensemble/ensemble_39 ...
 2025-02-20 11:58:16 [INFO] Ensemble run iteration 39 completed successfully.
 2025-02-20 11:58:16 [DEBUG] Process stdout: 
+2025-02-24 07:53:08 [DEBUG] Starting ensemble_run for ensemble forecasts
+2025-02-24 07:53:08 [INFO] Creating ensemble folder: ./archive_LRI2res_ensemble/ensemble_0
+2025-02-24 07:53:08 [ERROR] Error copying base folder to ./archive_LRI2res_ensemble/ensemble_0: [Errno 2] No such file or directory: './testData/LRI2res_ensemble_base/'
+2025-02-24 07:53:08 [INFO] Creating ensemble folder: ./archive_LRI2res_ensemble/ensemble_1
+2025-02-24 07:53:08 [ERROR] Error copying base folder to ./archive_LRI2res_ensemble/ensemble_1: [Errno 2] No such file or directory: './testData/LRI2res_ensemble_base/'
+2025-02-24 07:53:08 [INFO] Creating ensemble folder: ./archive_LRI2res_ensemble/ensemble_2
+2025-02-24 07:53:08 [ERROR] Error copying base folder to ./archive_LRI2res_ensemble/ensemble_2: [Errno 2] No such file or directory: './testData/LRI2res_ensemble_base/'
+2025-02-24 07:53:08 [INFO] Creating ensemble folder: ./archive_LRI2res_ensemble/ensemble_3
+2025-02-24 07:53:08 [ERROR] Error copying base folder to ./archive_LRI2res_ensemble/ensemble_3: [Errno 2] No such file or directory: './testData/LRI2res_ensemble_base/'
+2025-02-24 07:53:08 [INFO] Creating ensemble folder: ./archive_LRI2res_ensemble/ensemble_4
+2025-02-24 07:53:08 [ERROR] Error copying base folder to ./archive_LRI2res_ensemble/ensemble_4: [Errno 2] No such file or directory: './testData/LRI2res_ensemble_base/'
+2025-02-24 07:53:08 [INFO] Creating ensemble folder: ./archive_LRI2res_ensemble/ensemble_5
+2025-02-24 07:53:08 [ERROR] Error copying base folder to ./archive_LRI2res_ensemble/ensemble_5: [Errno 2] No such file or directory: './testData/LRI2res_ensemble_base/'
+2025-02-24 07:53:08 [INFO] Creating ensemble folder: ./archive_LRI2res_ensemble/ensemble_6
+2025-02-24 07:53:08 [ERROR] Error copying base folder to ./archive_LRI2res_ensemble/ensemble_6: [Errno 2] No such file or directory: './testData/LRI2res_ensemble_base/'
+2025-02-24 07:53:08 [INFO] Creating ensemble folder: ./archive_LRI2res_ensemble/ensemble_7
+2025-02-24 07:53:08 [ERROR] Error copying base folder to ./archive_LRI2res_ensemble/ensemble_7: [Errno 2] No such file or directory: './testData/LRI2res_ensemble_base/'
+2025-02-24 07:53:08 [INFO] Creating ensemble folder: ./archive_LRI2res_ensemble/ensemble_8
+2025-02-24 07:53:08 [ERROR] Error copying base folder to ./archive_LRI2res_ensemble/ensemble_8: [Errno 2] No such file or directory: './testData/LRI2res_ensemble_base/'
+2025-02-24 07:53:08 [INFO] Creating ensemble folder: ./archive_LRI2res_ensemble/ensemble_9
+2025-02-24 07:53:08 [ERROR] Error copying base folder to ./archive_LRI2res_ensemble/ensemble_9: [Errno 2] No such file or directory: './testData/LRI2res_ensemble_base/'
+2025-02-24 07:53:08 [INFO] Creating ensemble folder: ./archive_LRI2res_ensemble/ensemble_10
+2025-02-24 07:53:08 [ERROR] Error copying base folder to ./archive_LRI2res_ensemble/ensemble_10: [Errno 2] No such file or directory: './testData/LRI2res_ensemble_base/'
+2025-02-24 07:53:08 [INFO] Creating ensemble folder: ./archive_LRI2res_ensemble/ensemble_11
+2025-02-24 07:53:08 [ERROR] Error copying base folder to ./archive_LRI2res_ensemble/ensemble_11: [Errno 2] No such file or directory: './testData/LRI2res_ensemble_base/'
+2025-02-24 07:53:08 [INFO] Creating ensemble folder: ./archive_LRI2res_ensemble/ensemble_12
+2025-02-24 07:53:08 [ERROR] Error copying base folder to ./archive_LRI2res_ensemble/ensemble_12: [Errno 2] No such file or directory: './testData/LRI2res_ensemble_base/'
+2025-02-24 07:53:08 [INFO] Creating ensemble folder: ./archive_LRI2res_ensemble/ensemble_13
+2025-02-24 07:53:08 [ERROR] Error copying base folder to ./archive_LRI2res_ensemble/ensemble_13: [Errno 2] No such file or directory: './testData/LRI2res_ensemble_base/'
+2025-02-24 07:53:08 [INFO] Creating ensemble folder: ./archive_LRI2res_ensemble/ensemble_14
+2025-02-24 07:53:08 [ERROR] Error copying base folder to ./archive_LRI2res_ensemble/ensemble_14: [Errno 2] No such file or directory: './testData/LRI2res_ensemble_base/'
+2025-02-24 07:53:08 [INFO] Creating ensemble folder: ./archive_LRI2res_ensemble/ensemble_15
+2025-02-24 07:53:08 [ERROR] Error copying base folder to ./archive_LRI2res_ensemble/ensemble_15: [Errno 2] No such file or directory: './testData/LRI2res_ensemble_base/'
+2025-02-24 07:53:08 [INFO] Creating ensemble folder: ./archive_LRI2res_ensemble/ensemble_16
+2025-02-24 07:53:08 [ERROR] Error copying base folder to ./archive_LRI2res_ensemble/ensemble_16: [Errno 2] No such file or directory: './testData/LRI2res_ensemble_base/'
+2025-02-24 07:53:08 [INFO] Creating ensemble folder: ./archive_LRI2res_ensemble/ensemble_17
+2025-02-24 07:53:08 [ERROR] Error copying base folder to ./archive_LRI2res_ensemble/ensemble_17: [Errno 2] No such file or directory: './testData/LRI2res_ensemble_base/'
+2025-02-24 07:53:08 [INFO] Creating ensemble folder: ./archive_LRI2res_ensemble/ensemble_18
+2025-02-24 07:53:08 [ERROR] Error copying base folder to ./archive_LRI2res_ensemble/ensemble_18: [Errno 2] No such file or directory: './testData/LRI2res_ensemble_base/'
+2025-02-24 07:53:08 [INFO] Creating ensemble folder: ./archive_LRI2res_ensemble/ensemble_19
+2025-02-24 07:53:08 [ERROR] Error copying base folder to ./archive_LRI2res_ensemble/ensemble_19: [Errno 2] No such file or directory: './testData/LRI2res_ensemble_base/'
+2025-02-24 07:53:08 [INFO] Creating ensemble folder: ./archive_LRI2res_ensemble/ensemble_20
+2025-02-24 07:53:08 [ERROR] Error copying base folder to ./archive_LRI2res_ensemble/ensemble_20: [Errno 2] No such file or directory: './testData/LRI2res_ensemble_base/'
+2025-02-24 07:53:08 [INFO] Creating ensemble folder: ./archive_LRI2res_ensemble/ensemble_21
+2025-02-24 07:53:08 [ERROR] Error copying base folder to ./archive_LRI2res_ensemble/ensemble_21: [Errno 2] No such file or directory: './testData/LRI2res_ensemble_base/'
+2025-02-24 07:53:08 [INFO] Creating ensemble folder: ./archive_LRI2res_ensemble/ensemble_22
+2025-02-24 07:53:08 [ERROR] Error copying base folder to ./archive_LRI2res_ensemble/ensemble_22: [Errno 2] No such file or directory: './testData/LRI2res_ensemble_base/'
+2025-02-24 07:53:08 [INFO] Creating ensemble folder: ./archive_LRI2res_ensemble/ensemble_23
+2025-02-24 07:53:08 [ERROR] Error copying base folder to ./archive_LRI2res_ensemble/ensemble_23: [Errno 2] No such file or directory: './testData/LRI2res_ensemble_base/'
+2025-02-24 07:53:08 [INFO] Creating ensemble folder: ./archive_LRI2res_ensemble/ensemble_24
+2025-02-24 07:53:08 [ERROR] Error copying base folder to ./archive_LRI2res_ensemble/ensemble_24: [Errno 2] No such file or directory: './testData/LRI2res_ensemble_base/'
+2025-02-24 07:53:08 [INFO] Creating ensemble folder: ./archive_LRI2res_ensemble/ensemble_25
+2025-02-24 07:53:08 [ERROR] Error copying base folder to ./archive_LRI2res_ensemble/ensemble_25: [Errno 2] No such file or directory: './testData/LRI2res_ensemble_base/'
+2025-02-24 07:53:08 [INFO] Creating ensemble folder: ./archive_LRI2res_ensemble/ensemble_26
+2025-02-24 07:53:08 [ERROR] Error copying base folder to ./archive_LRI2res_ensemble/ensemble_26: [Errno 2] No such file or directory: './testData/LRI2res_ensemble_base/'
+2025-02-24 07:53:08 [INFO] Creating ensemble folder: ./archive_LRI2res_ensemble/ensemble_27
+2025-02-24 07:53:08 [ERROR] Error copying base folder to ./archive_LRI2res_ensemble/ensemble_27: [Errno 2] No such file or directory: './testData/LRI2res_ensemble_base/'
+2025-02-24 07:53:08 [INFO] Creating ensemble folder: ./archive_LRI2res_ensemble/ensemble_28
+2025-02-24 07:53:08 [ERROR] Error copying base folder to ./archive_LRI2res_ensemble/ensemble_28: [Errno 2] No such file or directory: './testData/LRI2res_ensemble_base/'
+2025-02-24 07:53:08 [INFO] Creating ensemble folder: ./archive_LRI2res_ensemble/ensemble_29
+2025-02-24 07:53:08 [ERROR] Error copying base folder to ./archive_LRI2res_ensemble/ensemble_29: [Errno 2] No such file or directory: './testData/LRI2res_ensemble_base/'
+2025-02-24 07:53:08 [INFO] Creating ensemble folder: ./archive_LRI2res_ensemble/ensemble_30
+2025-02-24 07:53:08 [ERROR] Error copying base folder to ./archive_LRI2res_ensemble/ensemble_30: [Errno 2] No such file or directory: './testData/LRI2res_ensemble_base/'
+2025-02-24 07:53:08 [INFO] Creating ensemble folder: ./archive_LRI2res_ensemble/ensemble_31
+2025-02-24 07:53:08 [ERROR] Error copying base folder to ./archive_LRI2res_ensemble/ensemble_31: [Errno 2] No such file or directory: './testData/LRI2res_ensemble_base/'
+2025-02-24 07:53:08 [INFO] Creating ensemble folder: ./archive_LRI2res_ensemble/ensemble_32
+2025-02-24 07:53:08 [ERROR] Error copying base folder to ./archive_LRI2res_ensemble/ensemble_32: [Errno 2] No such file or directory: './testData/LRI2res_ensemble_base/'
+2025-02-24 07:53:08 [INFO] Creating ensemble folder: ./archive_LRI2res_ensemble/ensemble_33
+2025-02-24 07:53:08 [ERROR] Error copying base folder to ./archive_LRI2res_ensemble/ensemble_33: [Errno 2] No such file or directory: './testData/LRI2res_ensemble_base/'
+2025-02-24 07:53:08 [INFO] Creating ensemble folder: ./archive_LRI2res_ensemble/ensemble_34
+2025-02-24 07:53:08 [ERROR] Error copying base folder to ./archive_LRI2res_ensemble/ensemble_34: [Errno 2] No such file or directory: './testData/LRI2res_ensemble_base/'
+2025-02-24 07:53:08 [INFO] Creating ensemble folder: ./archive_LRI2res_ensemble/ensemble_35
+2025-02-24 07:53:08 [ERROR] Error copying base folder to ./archive_LRI2res_ensemble/ensemble_35: [Errno 2] No such file or directory: './testData/LRI2res_ensemble_base/'
+2025-02-24 07:53:08 [INFO] Creating ensemble folder: ./archive_LRI2res_ensemble/ensemble_36
+2025-02-24 07:53:08 [ERROR] Error copying base folder to ./archive_LRI2res_ensemble/ensemble_36: [Errno 2] No such file or directory: './testData/LRI2res_ensemble_base/'
+2025-02-24 07:53:08 [INFO] Creating ensemble folder: ./archive_LRI2res_ensemble/ensemble_37
+2025-02-24 07:53:08 [ERROR] Error copying base folder to ./archive_LRI2res_ensemble/ensemble_37: [Errno 2] No such file or directory: './testData/LRI2res_ensemble_base/'
+2025-02-24 07:53:08 [INFO] Creating ensemble folder: ./archive_LRI2res_ensemble/ensemble_38
+2025-02-24 07:53:08 [ERROR] Error copying base folder to ./archive_LRI2res_ensemble/ensemble_38: [Errno 2] No such file or directory: './testData/LRI2res_ensemble_base/'
+2025-02-24 07:53:08 [INFO] Creating ensemble folder: ./archive_LRI2res_ensemble/ensemble_39
+2025-02-24 07:53:08 [ERROR] Error copying base folder to ./archive_LRI2res_ensemble/ensemble_39: [Errno 2] No such file or directory: './testData/LRI2res_ensemble_base/'
+2025-02-24 07:55:05 [DEBUG] Starting ensemble_run for ensemble forecasts
+2025-02-24 07:55:05 [INFO] Creating ensemble folder: ./archive_LRI2res_ensemble/ensemble_0
+2025-02-24 07:55:05 [ERROR] Error copying base folder to ./archive_LRI2res_ensemble/ensemble_0: [Errno 2] No such file or directory: './testData/LRI2res_ensemble_base/'
+2025-02-24 07:55:05 [INFO] Creating ensemble folder: ./archive_LRI2res_ensemble/ensemble_1
+2025-02-24 07:55:05 [ERROR] Error copying base folder to ./archive_LRI2res_ensemble/ensemble_1: [Errno 2] No such file or directory: './testData/LRI2res_ensemble_base/'
+2025-02-24 07:55:05 [INFO] Creating ensemble folder: ./archive_LRI2res_ensemble/ensemble_2
+2025-02-24 07:55:05 [ERROR] Error copying base folder to ./archive_LRI2res_ensemble/ensemble_2: [Errno 2] No such file or directory: './testData/LRI2res_ensemble_base/'
+2025-02-24 07:55:05 [INFO] Creating ensemble folder: ./archive_LRI2res_ensemble/ensemble_3
+2025-02-24 07:55:05 [ERROR] Error copying base folder to ./archive_LRI2res_ensemble/ensemble_3: [Errno 2] No such file or directory: './testData/LRI2res_ensemble_base/'
+2025-02-24 07:55:05 [INFO] Creating ensemble folder: ./archive_LRI2res_ensemble/ensemble_4
+2025-02-24 07:55:05 [ERROR] Error copying base folder to ./archive_LRI2res_ensemble/ensemble_4: [Errno 2] No such file or directory: './testData/LRI2res_ensemble_base/'
+2025-02-24 07:55:05 [INFO] Creating ensemble folder: ./archive_LRI2res_ensemble/ensemble_5
+2025-02-24 07:55:05 [ERROR] Error copying base folder to ./archive_LRI2res_ensemble/ensemble_5: [Errno 2] No such file or directory: './testData/LRI2res_ensemble_base/'
+2025-02-24 07:55:05 [INFO] Creating ensemble folder: ./archive_LRI2res_ensemble/ensemble_6
+2025-02-24 07:55:05 [ERROR] Error copying base folder to ./archive_LRI2res_ensemble/ensemble_6: [Errno 2] No such file or directory: './testData/LRI2res_ensemble_base/'
+2025-02-24 07:55:05 [INFO] Creating ensemble folder: ./archive_LRI2res_ensemble/ensemble_7
+2025-02-24 07:55:05 [ERROR] Error copying base folder to ./archive_LRI2res_ensemble/ensemble_7: [Errno 2] No such file or directory: './testData/LRI2res_ensemble_base/'
+2025-02-24 07:55:05 [INFO] Creating ensemble folder: ./archive_LRI2res_ensemble/ensemble_8
+2025-02-24 07:55:05 [ERROR] Error copying base folder to ./archive_LRI2res_ensemble/ensemble_8: [Errno 2] No such file or directory: './testData/LRI2res_ensemble_base/'
+2025-02-24 07:55:05 [INFO] Creating ensemble folder: ./archive_LRI2res_ensemble/ensemble_9
+2025-02-24 07:55:05 [ERROR] Error copying base folder to ./archive_LRI2res_ensemble/ensemble_9: [Errno 2] No such file or directory: './testData/LRI2res_ensemble_base/'
+2025-02-24 07:55:05 [INFO] Creating ensemble folder: ./archive_LRI2res_ensemble/ensemble_10
+2025-02-24 07:55:05 [ERROR] Error copying base folder to ./archive_LRI2res_ensemble/ensemble_10: [Errno 2] No such file or directory: './testData/LRI2res_ensemble_base/'
+2025-02-24 07:55:05 [INFO] Creating ensemble folder: ./archive_LRI2res_ensemble/ensemble_11
+2025-02-24 07:55:05 [ERROR] Error copying base folder to ./archive_LRI2res_ensemble/ensemble_11: [Errno 2] No such file or directory: './testData/LRI2res_ensemble_base/'
+2025-02-24 07:55:05 [INFO] Creating ensemble folder: ./archive_LRI2res_ensemble/ensemble_12
+2025-02-24 07:55:05 [ERROR] Error copying base folder to ./archive_LRI2res_ensemble/ensemble_12: [Errno 2] No such file or directory: './testData/LRI2res_ensemble_base/'
+2025-02-24 07:55:05 [INFO] Creating ensemble folder: ./archive_LRI2res_ensemble/ensemble_13
+2025-02-24 07:55:05 [ERROR] Error copying base folder to ./archive_LRI2res_ensemble/ensemble_13: [Errno 2] No such file or directory: './testData/LRI2res_ensemble_base/'
+2025-02-24 07:55:05 [INFO] Creating ensemble folder: ./archive_LRI2res_ensemble/ensemble_14
+2025-02-24 07:55:05 [ERROR] Error copying base folder to ./archive_LRI2res_ensemble/ensemble_14: [Errno 2] No such file or directory: './testData/LRI2res_ensemble_base/'
+2025-02-24 07:55:05 [INFO] Creating ensemble folder: ./archive_LRI2res_ensemble/ensemble_15
+2025-02-24 07:55:05 [ERROR] Error copying base folder to ./archive_LRI2res_ensemble/ensemble_15: [Errno 2] No such file or directory: './testData/LRI2res_ensemble_base/'
+2025-02-24 07:55:05 [INFO] Creating ensemble folder: ./archive_LRI2res_ensemble/ensemble_16
+2025-02-24 07:55:05 [ERROR] Error copying base folder to ./archive_LRI2res_ensemble/ensemble_16: [Errno 2] No such file or directory: './testData/LRI2res_ensemble_base/'
+2025-02-24 07:55:05 [INFO] Creating ensemble folder: ./archive_LRI2res_ensemble/ensemble_17
+2025-02-24 07:55:05 [ERROR] Error copying base folder to ./archive_LRI2res_ensemble/ensemble_17: [Errno 2] No such file or directory: './testData/LRI2res_ensemble_base/'
+2025-02-24 07:55:05 [INFO] Creating ensemble folder: ./archive_LRI2res_ensemble/ensemble_18
+2025-02-24 07:55:05 [ERROR] Error copying base folder to ./archive_LRI2res_ensemble/ensemble_18: [Errno 2] No such file or directory: './testData/LRI2res_ensemble_base/'
+2025-02-24 07:55:05 [INFO] Creating ensemble folder: ./archive_LRI2res_ensemble/ensemble_19
+2025-02-24 07:55:05 [ERROR] Error copying base folder to ./archive_LRI2res_ensemble/ensemble_19: [Errno 2] No such file or directory: './testData/LRI2res_ensemble_base/'
+2025-02-24 07:55:05 [INFO] Creating ensemble folder: ./archive_LRI2res_ensemble/ensemble_20
+2025-02-24 07:55:05 [ERROR] Error copying base folder to ./archive_LRI2res_ensemble/ensemble_20: [Errno 2] No such file or directory: './testData/LRI2res_ensemble_base/'
+2025-02-24 07:55:05 [INFO] Creating ensemble folder: ./archive_LRI2res_ensemble/ensemble_21
+2025-02-24 07:55:05 [ERROR] Error copying base folder to ./archive_LRI2res_ensemble/ensemble_21: [Errno 2] No such file or directory: './testData/LRI2res_ensemble_base/'
+2025-02-24 07:55:05 [INFO] Creating ensemble folder: ./archive_LRI2res_ensemble/ensemble_22
+2025-02-24 07:55:05 [ERROR] Error copying base folder to ./archive_LRI2res_ensemble/ensemble_22: [Errno 2] No such file or directory: './testData/LRI2res_ensemble_base/'
+2025-02-24 07:55:05 [INFO] Creating ensemble folder: ./archive_LRI2res_ensemble/ensemble_23
+2025-02-24 07:55:05 [ERROR] Error copying base folder to ./archive_LRI2res_ensemble/ensemble_23: [Errno 2] No such file or directory: './testData/LRI2res_ensemble_base/'
+2025-02-24 07:55:05 [INFO] Creating ensemble folder: ./archive_LRI2res_ensemble/ensemble_24
+2025-02-24 07:55:05 [ERROR] Error copying base folder to ./archive_LRI2res_ensemble/ensemble_24: [Errno 2] No such file or directory: './testData/LRI2res_ensemble_base/'
+2025-02-24 07:55:05 [INFO] Creating ensemble folder: ./archive_LRI2res_ensemble/ensemble_25
+2025-02-24 07:55:05 [ERROR] Error copying base folder to ./archive_LRI2res_ensemble/ensemble_25: [Errno 2] No such file or directory: './testData/LRI2res_ensemble_base/'
+2025-02-24 07:55:05 [INFO] Creating ensemble folder: ./archive_LRI2res_ensemble/ensemble_26
+2025-02-24 07:55:05 [ERROR] Error copying base folder to ./archive_LRI2res_ensemble/ensemble_26: [Errno 2] No such file or directory: './testData/LRI2res_ensemble_base/'
+2025-02-24 07:55:05 [INFO] Creating ensemble folder: ./archive_LRI2res_ensemble/ensemble_27
+2025-02-24 07:55:05 [ERROR] Error copying base folder to ./archive_LRI2res_ensemble/ensemble_27: [Errno 2] No such file or directory: './testData/LRI2res_ensemble_base/'
+2025-02-24 07:55:05 [INFO] Creating ensemble folder: ./archive_LRI2res_ensemble/ensemble_28
+2025-02-24 07:55:05 [ERROR] Error copying base folder to ./archive_LRI2res_ensemble/ensemble_28: [Errno 2] No such file or directory: './testData/LRI2res_ensemble_base/'
+2025-02-24 07:55:05 [INFO] Creating ensemble folder: ./archive_LRI2res_ensemble/ensemble_29
+2025-02-24 07:55:05 [ERROR] Error copying base folder to ./archive_LRI2res_ensemble/ensemble_29: [Errno 2] No such file or directory: './testData/LRI2res_ensemble_base/'
+2025-02-24 07:55:05 [INFO] Creating ensemble folder: ./archive_LRI2res_ensemble/ensemble_30
+2025-02-24 07:55:05 [ERROR] Error copying base folder to ./archive_LRI2res_ensemble/ensemble_30: [Errno 2] No such file or directory: './testData/LRI2res_ensemble_base/'
+2025-02-24 07:55:05 [INFO] Creating ensemble folder: ./archive_LRI2res_ensemble/ensemble_31
+2025-02-24 07:55:05 [ERROR] Error copying base folder to ./archive_LRI2res_ensemble/ensemble_31: [Errno 2] No such file or directory: './testData/LRI2res_ensemble_base/'
+2025-02-24 07:55:05 [INFO] Creating ensemble folder: ./archive_LRI2res_ensemble/ensemble_32
+2025-02-24 07:55:05 [ERROR] Error copying base folder to ./archive_LRI2res_ensemble/ensemble_32: [Errno 2] No such file or directory: './testData/LRI2res_ensemble_base/'
+2025-02-24 07:55:05 [INFO] Creating ensemble folder: ./archive_LRI2res_ensemble/ensemble_33
+2025-02-24 07:55:05 [ERROR] Error copying base folder to ./archive_LRI2res_ensemble/ensemble_33: [Errno 2] No such file or directory: './testData/LRI2res_ensemble_base/'
+2025-02-24 07:55:05 [INFO] Creating ensemble folder: ./archive_LRI2res_ensemble/ensemble_34
+2025-02-24 07:55:05 [ERROR] Error copying base folder to ./archive_LRI2res_ensemble/ensemble_34: [Errno 2] No such file or directory: './testData/LRI2res_ensemble_base/'
+2025-02-24 07:55:05 [INFO] Creating ensemble folder: ./archive_LRI2res_ensemble/ensemble_35
+2025-02-24 07:55:05 [ERROR] Error copying base folder to ./archive_LRI2res_ensemble/ensemble_35: [Errno 2] No such file or directory: './testData/LRI2res_ensemble_base/'
+2025-02-24 07:55:05 [INFO] Creating ensemble folder: ./archive_LRI2res_ensemble/ensemble_36
+2025-02-24 07:55:05 [ERROR] Error copying base folder to ./archive_LRI2res_ensemble/ensemble_36: [Errno 2] No such file or directory: './testData/LRI2res_ensemble_base/'
+2025-02-24 07:55:05 [INFO] Creating ensemble folder: ./archive_LRI2res_ensemble/ensemble_37
+2025-02-24 07:55:05 [ERROR] Error copying base folder to ./archive_LRI2res_ensemble/ensemble_37: [Errno 2] No such file or directory: './testData/LRI2res_ensemble_base/'
+2025-02-24 07:55:05 [INFO] Creating ensemble folder: ./archive_LRI2res_ensemble/ensemble_38
+2025-02-24 07:55:05 [ERROR] Error copying base folder to ./archive_LRI2res_ensemble/ensemble_38: [Errno 2] No such file or directory: './testData/LRI2res_ensemble_base/'
+2025-02-24 07:55:05 [INFO] Creating ensemble folder: ./archive_LRI2res_ensemble/ensemble_39
+2025-02-24 07:55:05 [ERROR] Error copying base folder to ./archive_LRI2res_ensemble/ensemble_39: [Errno 2] No such file or directory: './testData/LRI2res_ensemble_base/'

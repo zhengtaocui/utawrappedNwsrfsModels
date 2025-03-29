@@ -42,19 +42,8 @@ def extract_timeseries(file_path):
 
     return num_timeseries, timeseries
 
-# Usage
-file_path = r'./testData/mmdn6grl/ts.txt'
-num_timeseries, timeseries = extract_timeseries(file_path)
 
-print(f"Number of timeseries: {num_timeseries}")
-for ts in timeseries:
-    print(f"\nTimeseries: {ts['name']}")
-    print(f"Type: {ts['type']}")
-    print(f"Interval: {ts['interval']}")
-    print(f"Number of points: {ts['num_points']}")
-    print(f"Measurement: {ts['measurement']}")
-    print(f"Unit: {ts['unit']}")
-    print(f"First 5 data points: {ts['data'][:5]}")
+
 
 def recreate_file_with_time_limits(input_file_path, output_file_path, start_datetime, end_datetime):
     num_timeseries, timeseries = extract_timeseries(input_file_path)
@@ -78,17 +67,6 @@ def recreate_file_with_time_limits(input_file_path, output_file_path, start_date
 
     print(f"File recreated with time limits and saved to {output_file_path}")
 
-# Usage
-input_file_path = r'./testData/mmdn6grl/ts.txt'
-output_file_path = r'./testData/mmdn6grl/ts_filtered.txt'
-start_datetime = "2008040600"  # Example start date and time (YYYYMMDDHH)
-end_datetime = "2008041100"    # Example end date and time (YYYYMMDDHH)
-
-recreate_file_with_time_limits(input_file_path, output_file_path, start_datetime, end_datetime)
-
-# You can still use the original extract_timeseries function if needed
-num_timeseries, timeseries = extract_timeseries(input_file_path)
-print(f"Number of timeseries in original file: {num_timeseries}")
 
 
 def transform_to_reverse_cumulative(timeseries, horizon_days):
@@ -145,9 +123,41 @@ def recreate_file_with_reverse_cumulative(input_file_path, output_file_path, hor
 
     print(f"File recreated with reverse cumulative values and saved to {output_file_path}")
 
-# Example usage
-input_file_path = r'./testData/mmdn6grl/ts.txt'
-output_file_path = r'./testData/mmdn6grl/ts_reverse_cumulative.txt'
-horizon_days = 7  # Set the horizon for reverse cumulative calculation
 
-recreate_file_with_reverse_cumulative(input_file_path, output_file_path, horizon_days)
+if __name__ == "__main__":
+
+    # Usage
+    file_path = r'./testData/LRI2res/ts.txt'
+    num_timeseries, timeseries = extract_timeseries(file_path)
+
+    print(f"Number of timeseries: {num_timeseries}")
+    print('timeseries')
+    print(timeseries)
+
+    print(f"Number of timeseries: {num_timeseries}")
+    for ts in timeseries:
+        print(f"\nTimeseries: {ts['name']}")
+        print(f"Type: {ts['type']}")
+        print(f"Interval: {ts['interval']}")
+        print(f"Number of points: {ts['num_points']}")
+        print(f"Measurement: {ts['measurement']}")
+        print(f"Unit: {ts['unit']}")
+        print(f"First 5 data points: {ts['data'][:5]}")
+    # # Usage
+    # input_file_path = r'./testData/mmdn6grl/ts.txt'
+    # output_file_path = r'./testData/mmdn6grl/ts_filtered.txt'
+    # start_datetime = "2008040600"  # Example start date and time (YYYYMMDDHH)
+    # end_datetime = "2008041100"    # Example end date and time (YYYYMMDDHH)
+
+    # recreate_file_with_time_limits(input_file_path, output_file_path, start_datetime, end_datetime)
+
+    # # You can still use the original extract_timeseries function if needed
+    # num_timeseries, timeseries = extract_timeseries(input_file_path)
+    # print(f"Number of timeseries in original file: {num_timeseries}")
+
+    # # Example usage
+    # input_file_path = r'./testData/mmdn6grl/ts.txt'
+    # output_file_path = r'./testData/mmdn6grl/ts_reverse_cumulative.txt'
+    # horizon_days = 7  # Set the horizon for reverse cumulative calculation
+
+    # recreate_file_with_reverse_cumulative(input_file_path, output_file_path, horizon_days)
