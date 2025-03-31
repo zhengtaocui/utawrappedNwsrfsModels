@@ -39,4 +39,7 @@ Each has specific priority handling:
 4. Only one method in combo method group remains active
 5. Expression conditions can override execution regardless of other priority rules
 
+## Related Documentation
+For specific details about how priorities are handled between reservoir operation methods (SetRelease, SetElevation, SetWithdrawal), see operation_priorities.md.
+
 This priority system allows the model to handle conflicts through well-defined execution order and explicit dominance rules via combo methods.

@@ -99,3 +99,37 @@ The WaterPump class is implemented as a Component class, which means it's a stan
 The flow calculation takes into account pipe characteristics, height difference, and pump efficiency to determine the flow rate based on the power input.
 
 Water balance is carefully maintained through special tie connections between the pump and its source/destination components. The water withdrawn from the source equals the water delivered to the destination, ensuring conservation of mass throughout the system.
+
+## Priority Handling
+
+When operating as part of a reservoir system, WaterPump operations follow a strict priority order:
+
+1. **Source Reservoir Constraints**
+   - Minimum pool elevation must be maintained (highest priority)
+   - Required releases must be met (second priority)
+   - Pump withdrawals are handled last (lowest priority)
+   - When water is limited, pump withdrawals are reduced or stopped
+
+2. **Destination Reservoir Integration**
+   - Pumped water is treated as inflow
+   - Participates in normal water balance equations
+   - Can assist in maintaining destination minimum pool
+
+## Water Balance Integration
+
+The WaterPump maintains water balance through:
+
+1. **Special Tie System**
+   - Source withdrawals tracked with `_source_withdraw_ts`
+   - Destination inflows tracked with `_dest_inflow_ts`
+   - Ensures no water is lost in transfer
+
+2. **Flow Calculations**
+   - Based on pump physical properties and power input
+   - Adjusted if source constraints require reduced withdrawal
+   - Anti-oscillation protection when near constraint boundaries
+
+3. **Time Series Tracking**
+   - All transfers have unique identifiers
+   - Can be exported alongside other model outputs
+   - Enables verification of water balance

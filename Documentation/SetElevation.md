@@ -92,3 +92,31 @@ TSINPUT OBSERVEDPOOL obs.pool.ts
 - Implements efficient water balance calculations
 - Uses anti-oscillation mechanisms to prevent operational instability
 - Optimizes blending calculations for smooth transitions
+
+## Priority Handling
+The SetElevation method must work within the reservoir's physical constraints:
+
+### Minimum Release Handling
+When target elevation cannot be achieved while maintaining minimum release:
+- Release is set to minimum required value
+- Warning message generated about inability to meet target
+- May take multiple timesteps to reach target elevation
+
+### Oscillation Prevention
+To prevent oscillations when adjusting releases:
+```
+if (preRelease != (inflow - withdraw) - inToStore) {
+    release = (preRelease + inflow - withdraw - inToStore) / 2
+}
+```
+- Uses semi-implicit solution for stability
+- Averages release with available water
+- Special handling for filling patterns
+
+### Constraint Resolution
+1. Calculates required release for target elevation
+2. Validates against minimum release requirements
+3. Applies anti-oscillation if needed
+4. Falls back to minimum release if target cannot be met
+
+For more details on how SetElevation interacts with other operation methods, see operation_priorities.md.

@@ -98,3 +98,25 @@ WEEKLYVARIATION 1.0 0.9 1.1 1.0 0.9 1.0 1.1
 - Implements efficient release calculations
 - Uses anti-oscillation mechanisms for stable operations
 - Optimizes blending calculations for smooth transitions
+
+## Priority Handling
+The SetRelease method implements specific priority handling behaviors:
+
+### Minimum Pool Interaction
+- Must respect minimum pool constraints even when they conflict with release targets
+- Release targets are automatically reduced if they would violate minimum pool
+- Uses anti-oscillation algorithm when reducing releases:
+```
+if (maxRelease != (inflow - withdraw)) {
+    release = (maxRelease + inflow - withdraw) / 2
+}
+```
+
+### Release Target Achievement
+When conflicts occur:
+1. Minimum pool requirements take precedence
+2. Release targets are reduced if needed
+3. Anti-oscillation is applied to smooth transitions
+4. Warning messages indicate when targets cannot be met
+
+For detailed information about how SetRelease interacts with SetElevation and SetWithdrawal methods, see operation_priorities.md.

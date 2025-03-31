@@ -4,6 +4,7 @@ Import/
 *.csv
 diag*.txt
 *.log
+*.py
 
 # Data folders
 forecast_data_folder/

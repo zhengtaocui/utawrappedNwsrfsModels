@@ -152,3 +152,31 @@ This water balance implementation provides several benefits:
 ## Conclusion
 
 The WaterPump class implements a robust water balance mechanism that ensures proper accounting of water as it moves between components in the model. This implementation maintains conservation of mass and integrates seamlessly with the existing water balance mechanisms in the model.
+
+## Constraint Handling and Priorities
+
+The water balance mechanism respects reservoir operating constraints according to the following priority order:
+
+1. **Source Reservoir Minimum Pool**
+   - If source reservoir is at minimum pool, pump withdrawal may be reduced or stopped
+   - Handled in Reservoir::finalizeSolution before other water transfers
+   - Will reduce withdrawals to maintain minimum pool level
+   - Cannot be overridden by pump operations
+
+2. **Source Reservoir Required Releases**
+   - After minimum pool is protected, required releases take precedence over pump withdrawals
+   - Pump withdrawal may be reduced if there is insufficient water for both release and withdrawal
+
+3. **Pump Withdrawals**
+   - Lowest priority in the source reservoir's water balance
+   - Only allowed to withdraw remaining available water after higher priority constraints
+   - Formula for maximum withdrawal when other constraints are active:
+     ```
+     maxWithdrawal = 2/timestep * (storage_change + avg_inflow - avg_release) - start_withdraw
+     ```
+
+### Anti-oscillation Protection
+To prevent operational instability when constraints force withdrawal reductions:
+1. Maximum withdrawal is averaged with available inflow when reductions are needed
+2. Uses semi-implicit solution considering storage changes
+3. Special handling when source reservoir is at minimum pool
