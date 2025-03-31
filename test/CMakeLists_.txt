@@ -1,0 +1,7 @@
+cmake_minimum_required(VERSION 3.10)
+
+# Add subdirectories
+add_subdirectory(model_helpers)
+
+# Link against main project libraries
+link_directories(${CMAKE_SOURCE_DIR}/src)

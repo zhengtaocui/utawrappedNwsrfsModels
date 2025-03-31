@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sequential Run Documentation</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .function {
+            background-color: #f8f9fa;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+            border-left: 4px solid #007bff;
+        }
+        .parameter {
+            margin-left: 20px;
+            color: #666;
+        }
+        .return {
+            color: #28a745;
+        }
+        pre {
+            background-color: #f1f1f1;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+        }
+        .warning {
+            background-color: #fff3cd;
+            padding: 10px;
+            border-left: 4px solid #ffc107;
+            margin: 10px 0;
+        }
+    </style>
+</head>
+<body>
+    <h1>Sequential Run Module Documentation</h1>
+    
+    <section>
+        <h2>Overview</h2>
+        <p>
+            The Sequential Run module provides functionality for running sequential simulations with custom datetime handling
+            and state management. It includes utilities for converting between Gregorian and custom datetime systems,
+            managing simulation states, and handling file operations.
+        </p>
+    </section>
+
+    <section>
+        <h2>Constants</h2>
+        <div class="function">
+            <h3>EPOCH</h3>
+            <p>Base datetime for the custom system: January 1, 1900</p>
+            <pre>EPOCH = datetime(1900, 1, 1)</pre>
+        </div>
+    </section>
+
+    <section>
+        <h2>Core Functions</h2>
+        
+        <div class="function">
+            <h3>gregorian_to_custom(gregorian_dt)</h3>
+            <p>Converts a Gregorian datetime to the custom datetime system.</p>
+            <div class="parameter">
+                <strong>Parameters:</strong>
+                <ul>
+                    <li>gregorian_dt (datetime or str): A datetime object or string in format 'YYYYMMDDHH'</li>
+                </ul>
+            </div>
+            <div class="return">
+                <strong>Returns:</strong> Tuple (days, hours) in the custom system
+            </div>
+        </div>
+
+        <div class="function">
+            <h3>custom_to_gregorian(days, hours=0)</h3>
+            <p>Converts custom datetime (days and hours) to Gregorian datetime.</p>
+            <div class="parameter">
+                <strong>Parameters:</strong>
+                <ul>
+                    <li>days (int): Number of days in the custom system</li>
+                    <li>hours (int): Number of hours in the custom system (default: 0)</li>
+                </ul>
+            </div>
+            <div class="return">
+                <strong>Returns:</strong> datetime object
+            </div>
+        </div>
+
+        <div class="function">
+            <h3>sequential_run(basin, days_interval, base_folder, archive_folder)</h3>
+            <p>Executes the sequential simulation run.</p>
+            <div class="parameter">
+                <strong>Parameters:</strong>
+                <ul>
+                    <li>basin (str): Basin identifier</li>
+                    <li>days_interval (int): Interval between runs in days</li>
+                    <li>base_folder (str): Path to the base folder containing input files</li>
+                    <li>archive_folder (str): Path where run results will be stored</li>
+                </ul>
+            </div>
+            <div class="warning">
+                <strong>Note:</strong> Requires 'ts_original.txt', 'arguments.txt', and 'statesI.txt' in the base folder.
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <h2>Utility Functions</h2>
+        
+        <div class="function">
+            <h3>validate_input_files(base_folder)</h3>
+            <p>Validates the existence and permissions of required input files.</p>
+            <div class="parameter">
+                <strong>Parameters:</strong>
+                <ul>
+                    <li>base_folder (str): Path to check for required files</li>
+                </ul>
+            </div>
+            <div class="warning">
+                <strong>Raises:</strong> FileNotFoundError, PermissionError
+            </div>
+        </div>
+
+        <div class="function">
+            <h3>cleanup_archive(archive_folder)</h3>
+            <p>Cleans up the archive folder before starting a new sequential run.</p>
+            <div class="parameter">
+                <strong>Parameters:</strong>
+                <ul>
+                    <li>archive_folder (str): Path to the archive folder</li>
+                </ul>
+            </div>
+            <div class="warning">
+                <strong>Raises:</strong> PermissionError, OSError
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <h2>Usage Example</h2>
+        <pre>
+import logging
+
+if __name__ == "__main__":
+    try:
+        basin = 'LRI2res'
+        base_folder = f'./testData/{basin}_sequential/'
+        archive_folder = f'./archive_{basin}_sequential'
+        
+        # Validate inputs
+        validate_input_files(base_folder)
+        
+        # Clean up old runs
+        cleanup_archive(archive_folder)
+        
+        # Run the sequential simulation
+        sequential_run(basin, 60, base_folder, archive_folder)
+        
+        logging.info("Sequential run completed successfully")
+        
+    except Exception as e:
+        logging.error(f"Sequential run failed: {e}")
+        sys.exit(1)
+        </pre>
+    </section>
+
+    <section>
+        <h2>Dependencies</h2>
+        <ul>
+            <li>Python 3.6+</li>
+            <li>Standard library modules:
+                <ul>
+                    <li>os</li>
+                    <li>re</li>
+                    <li>shutil</li>
+                    <li>subprocess</li>
+                    <li>logging</li>
+                    <li>datetime</li>
+                    <li>csv</li>
+                </ul>
+            </li>
+        </ul>
+    </section>
+</body>
+</html>

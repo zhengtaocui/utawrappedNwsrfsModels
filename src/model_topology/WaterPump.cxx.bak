@@ -1,0 +1,823 @@
+#include "WaterPump.h"
+#include "resj_main.h"
+#include "Node.h"
+#include "Reservoir.h"
+#include <cmath>
+#include <string.h>
+
+WaterPump :: WaterPump() : ReservoirMethod(NULL)
+{
+    initialize();
+}
+
+WaterPump :: WaterPump(Reservoir* owner) : ReservoirMethod(owner)
+{
+    initialize();
+}
+
+WaterPump :: WaterPump(const WaterPump& meth, Reservoir* owner) :
+    ReservoirMethod(meth, owner)
+{
+    initialize();
+
+    // Copy physical properties
+    pumpEfficiency = meth.pumpEfficiency;
+    pipeLength = meth.pipeLength;
+    pipeDiameter = meth.pipeDiameter;
+    pipeRoughness = meth.pipeRoughness;
+    waterDensity = meth.waterDensity;
+    gravity = meth.gravity;
+    heightDifference = meth.heightDifference;
+    powerInput = meth.powerInput;
+
+    // Copy source and destination
+    _source = meth._source;
+    _destination = meth._destination;
+    _sourceType = meth._sourceType;
+    _destinationType = meth._destinationType;
+    strcpy(_sourceID, meth._sourceID);
+    strcpy(_destinationID, meth._destinationID);
+
+    // Copy operation schedule
+    _operationMode = meth._operationMode;
+    _startDate = meth._startDate;
+    _endDate = meth._endDate;
+    _pumpStatus = meth._pumpStatus;
+
+    // Copy rule-based operation parameters
+    _minSourceLevel = meth._minSourceLevel;
+    _maxDestLevel = meth._maxDestLevel;
+    _minPowerAvailable = meth._minPowerAvailable;
+
+    // Copy time series (create new instances)
+    if (meth._flow_ts) {
+        _flow_ts = new HourTS(*meth._flow_ts);
+    }
+    if (meth._power_ts) {
+        _power_ts = new HourTS(*meth._power_ts);
+    }
+    if (meth._status_ts) {
+        _status_ts = new HourTS(*meth._status_ts);
+    }
+}
+
+WaterPump :: ~WaterPump()
+{
+    freeDataSpace();
+}
+
+int WaterPump :: initialize()
+{
+    strcpy(_type, "WATERPUMP");
+    _group_id = PUMP_METHOD;
+
+    // Set default values for physical properties
+    pumpEfficiency = 0.8;
+    pipeLength = 100.0;
+    pipeDiameter = 0.1;
+    pipeRoughness = 0.00015;
+    waterDensity = 997.0;
+    gravity = 9.81;
+    flowRate = 0.0;
+    headLoss = 0.0;
+    pumpHead = 0.0;
+    heightDifference = 0.0;
+    powerInput = 0.0;
+
+    // Initialize source and destination
+    _source = NULL;
+    _destination = NULL;
+    _sourceType = 0;  // Default to Node
+    _destinationType = 0;  // Default to Node
+    strcpy(_sourceID, "");
+    strcpy(_destinationID, "");
+
+    // Initialize operation schedule
+    _operationMode = PUMP_MODE_CONTINUOUS;  // Default to continuous operation
+    _pumpStatus = PUMP_STATUS_OFF;  // Default to off
+
+    // Initialize rule-based operation parameters
+    _minSourceLevel = 0.0;
+    _maxDestLevel = 0.0;
+    _minPowerAvailable = 0.0;
+
+    // Initialize time series
+    _flow_ts = NULL;
+    _power_ts = NULL;
+    _status_ts = NULL;
+
+    _hasStates = 0;
+    return(STATUS_SUCCESS);
+}
+
+int WaterPump :: construct(char** param_list, int n_items)
+{
+    char routine[] = "WaterPump :: construct";
+    char **list = NULL;
+    int nlist = 0;
+    char dateStr[MAXC];
+
+    for(int i = 0; i < n_items; i++) {
+        if(strlen(param_list[i]) == 0 || param_list[i][0] == '#') {
+            continue;
+        }
+
+        list = BreakStringList(param_list[i], " \n\t", DELIM_SKIP_BLANKS, &nlist);
+        if(!list || nlist == 0) {
+            continue;
+        }
+
+        // Physical properties
+        if(!strcasecmp(list[0], "EFFICIENCY")) {
+            pumpEfficiency = atof(list[1]);
+        }
+        else if(!strcasecmp(list[0], "PIPE_LENGTH")) {
+            pipeLength = atof(list[1]);
+        }
+        else if(!strcasecmp(list[0], "PIPE_DIAMETER")) {
+            pipeDiameter = atof(list[1]);
+        }
+        else if(!strcasecmp(list[0], "PIPE_ROUGHNESS")) {
+            pipeRoughness = atof(list[1]);
+        }
+        else if(!strcasecmp(list[0], "HEIGHT_DIFFERENCE")) {
+            heightDifference = atof(list[1]);
+        }
+        else if(!strcasecmp(list[0], "POWER_INPUT")) {
+            powerInput = atof(list[1]);
+        }
+        // Source and destination
+        else if(!strcasecmp(list[0], "SOURCE")) {
+            if(nlist > 2) {
+                strcpy(_sourceID, list[1]);
+                if(!strcasecmp(list[2], "NODE")) {
+                    _sourceType = 0;
+                } else if(!strcasecmp(list[2], "RESERVOIR")) {
+                    _sourceType = 1;
+                } else {
+                    logMessageWithArgsAndExitOnError(FATAL_LEVEL,
+                        "%s %s - Invalid source type %s for WaterPump %s. Must be NODE or RESERVOIR.",
+                        errorStr, routine, list[2], _id);
+                }
+            } else {
+                logMessageWithArgsAndExitOnError(FATAL_LEVEL,
+                    "%s %s - SOURCE parameter requires ID and type for WaterPump %s.",
+                    errorStr, routine, _id);
+            }
+        }
+        else if(!strcasecmp(list[0], "DESTINATION")) {
+            if(nlist > 2) {
+                strcpy(_destinationID, list[1]);
+                if(!strcasecmp(list[2], "NODE")) {
+                    _destinationType = 0;
+                } else if(!strcasecmp(list[2], "RESERVOIR")) {
+                    _destinationType = 1;
+                } else {
+                    logMessageWithArgsAndExitOnError(FATAL_LEVEL,
+                        "%s %s - Invalid destination type %s for WaterPump %s. Must be NODE or RESERVOIR.",
+                        errorStr, routine, list[2], _id);
+                }
+            } else {
+                logMessageWithArgsAndExitOnError(FATAL_LEVEL,
+                    "%s %s - DESTINATION parameter requires ID and type for WaterPump %s.",
+                    errorStr, routine, _id);
+            }
+        }
+        // Operation mode
+        else if(!strcasecmp(list[0], "OPERATION_MODE")) {
+            if(nlist > 1) {
+                if(!strcasecmp(list[1], "CONTINUOUS")) {
+                    _operationMode = PUMP_MODE_CONTINUOUS;
+                } else if(!strcasecmp(list[1], "SCHEDULED")) {
+                    _operationMode = PUMP_MODE_SCHEDULED;
+                } else if(!strcasecmp(list[1], "RULE_BASED")) {
+                    _operationMode = PUMP_MODE_RULE_BASED;
+                } else {
+                    logMessageWithArgsAndExitOnError(FATAL_LEVEL,
+                        "%s %s - Invalid operation mode %s for WaterPump %s. Must be CONTINUOUS, SCHEDULED, or RULE_BASED.",
+                        errorStr, routine, list[1], _id);
+                }
+            }
+        }
+        // Schedule parameters
+        else if(!strcasecmp(list[0], "START_DATE")) {
+            if(nlist > 1) {
+                strcpy(dateStr, list[1]);
+                _startDate = dateStr;
+            }
+        }
+        else if(!strcasecmp(list[0], "END_DATE")) {
+            if(nlist > 1) {
+                strcpy(dateStr, list[1]);
+                _endDate = dateStr;
+            }
+        }
+        // Rule-based parameters
+        else if(!strcasecmp(list[0], "MIN_SOURCE_LEVEL")) {
+            if(nlist > 1) {
+                _minSourceLevel = atof(list[1]);
+            }
+        }
+        else if(!strcasecmp(list[0], "MAX_DEST_LEVEL")) {
+            if(nlist > 1) {
+                _maxDestLevel = atof(list[1]);
+            }
+        }
+        else if(!strcasecmp(list[0], "MIN_POWER_AVAILABLE")) {
+            if(nlist > 1) {
+                _minPowerAvailable = atof(list[1]);
+            }
+        }
+        // Time series
+        else if(!strcasecmp(list[0], "FLOW_TS")) {
+            if(nlist > 1) {
+                // Create and initialize flow time series
+                _flow_ts = new HourTS();
+                _flow_ts->setDate1(Method::getForecastDate1());
+                _flow_ts->setDate2(Method::getForecastDate2());
+                _flow_ts->setDataInterval(Method::getTimeInterval(), Method::getTimeMult());
+
+                // Set identifier if provided
+                if(nlist > 2 && !strcasecmp(list[1], "ID")) {
+                    char tsID[MAXC];
+                    strcpy(tsID, list[2]);
+                    for(int k = 3; k < nlist; k++) {
+                        strcat(tsID, " ");
+                        strcat(tsID, list[k]);
+                    }
+
+                    // Get the time series from the list to get its identifier
+                    HourTS *tempTS = (HourTS*)TSList::getTSFromList(tsID);
+                    if(tempTS) {
+                        TSIdent temp = tempTS->getIdentifier();
+                        _flow_ts->setIdentifier(temp);
+                    } else {
+                        // If not found, create a default identifier
+                        char location[MAXC], source[MAXC], type[MAXC], interval[MAXC], scenario[MAXC];
+                        sprintf(location, "%s", _owner->getID());
+                        sprintf(source, "%s", _id);
+                        sprintf(type, "FLOW");
+                        sprintf(interval, "%dHOUR", Method::getTimeMult());
+                        sprintf(scenario, "SIM");
+                        _flow_ts->setIdentifier(location, source, type, interval, scenario);
+                    }
+                } else {
+                    // Create a default identifier
+                    char location[MAXC], source[MAXC], type[MAXC], interval[MAXC], scenario[MAXC];
+                    sprintf(location, "%s", _owner->getID());
+                    sprintf(source, "%s", _id);
+                    sprintf(type, "FLOW");
+                    sprintf(interval, "%dHOUR", Method::getTimeMult());
+                    sprintf(scenario, "SIM");
+                    _flow_ts->setIdentifier(location, source, type, interval, scenario);
+                }
+
+                // Allocate data space
+                if(_flow_ts->allocateDataSpace()) {
+                    logMessageWithArgsAndExitOnError(DEBUG_LEVEL,
+                        "%s %s - Troubles allocating data space for flow time series on %s.",
+                        warnStr, routine, _id);
+                }
+
+                // Register for export
+                int j = 0;
+                while(j < 15 && _owner->_output_ts[j] != NULL) {
+                    j++;
+                }
+                if(j < 15) {
+                    _owner->_output_ts[j] = _flow_ts;
+                    _owner->_n_output_ts++;
+                } else {
+                    logMessageWithArgsAndExitOnError(DEBUG_LEVEL,
+                        "%s %s - Exceeded the limit of 15 output timeseries from Component %s.",
+                        warnStr, routine, _owner->_id);
+                }
+            }
+        }
+        else if(!strcasecmp(list[0], "POWER_TS")) {
+            if(nlist > 1) {
+                // Create and initialize power time series
+                _power_ts = new HourTS();
+                _power_ts->setDate1(Method::getForecastDate1());
+                _power_ts->setDate2(Method::getForecastDate2());
+                _power_ts->setDataInterval(Method::getTimeInterval(), Method::getTimeMult());
+
+                // Set identifier if provided
+                if(nlist > 2 && !strcasecmp(list[1], "ID")) {
+                    char tsID[MAXC];
+                    strcpy(tsID, list[2]);
+                    for(int k = 3; k < nlist; k++) {
+                        strcat(tsID, " ");
+                        strcat(tsID, list[k]);
+                    }
+
+                    // Get the time series from the list to get its identifier
+                    HourTS *tempTS = (HourTS*)TSList::getTSFromList(tsID);
+                    if(tempTS) {
+                        TSIdent temp = tempTS->getIdentifier();
+                        _power_ts->setIdentifier(temp);
+                    } else {
+                        // If not found, create a default identifier
+                        char location[MAXC], source[MAXC], type[MAXC], interval[MAXC], scenario[MAXC];
+                        sprintf(location, "%s", _owner->getID());
+                        sprintf(source, "%s", _id);
+                        sprintf(type, "POWER");
+                        sprintf(interval, "%dHOUR", Method::getTimeMult());
+                        sprintf(scenario, "SIM");
+                        _power_ts->setIdentifier(location, source, type, interval, scenario);
+                    }
+                } else {
+                    // Create a default identifier
+                    char location[MAXC], source[MAXC], type[MAXC], interval[MAXC], scenario[MAXC];
+                    sprintf(location, "%s", _owner->getID());
+                    sprintf(source, "%s", _id);
+                    sprintf(type, "POWER");
+                    sprintf(interval, "%dHOUR", Method::getTimeMult());
+                    sprintf(scenario, "SIM");
+                    _power_ts->setIdentifier(location, source, type, interval, scenario);
+                }
+
+                // Allocate data space
+                if(_power_ts->allocateDataSpace()) {
+                    logMessageWithArgsAndExitOnError(DEBUG_LEVEL,
+                        "%s %s - Troubles allocating data space for power time series on %s.",
+                        warnStr, routine, _id);
+                }
+
+                // Register for export
+                int j = 0;
+                while(j < 15 && _owner->_output_ts[j] != NULL) {
+                    j++;
+                }
+                if(j < 15) {
+                    _owner->_output_ts[j] = _power_ts;
+                    _owner->_n_output_ts++;
+                } else {
+                    logMessageWithArgsAndExitOnError(DEBUG_LEVEL,
+                        "%s %s - Exceeded the limit of 15 output timeseries from Component %s.",
+                        warnStr, routine, _owner->_id);
+                }
+            }
+        }
+        else if(!strcasecmp(list[0], "STATUS_TS")) {
+            if(nlist > 1) {
+                // Create and initialize status time series
+                _status_ts = new HourTS();
+                _status_ts->setDate1(Method::getForecastDate1());
+                _status_ts->setDate2(Method::getForecastDate2());
+                _status_ts->setDataInterval(Method::getTimeInterval(), Method::getTimeMult());
+
+                // Set identifier if provided
+                if(nlist > 2 && !strcasecmp(list[1], "ID")) {
+                    char tsID[MAXC];
+                    strcpy(tsID, list[2]);
+                    for(int k = 3; k < nlist; k++) {
+                        strcat(tsID, " ");
+                        strcat(tsID, list[k]);
+                    }
+
+                    // Get the time series from the list to get its identifier
+                    HourTS *tempTS = (HourTS*)TSList::getTSFromList(tsID);
+                    if(tempTS) {
+                        TSIdent temp = tempTS->getIdentifier();
+                        _status_ts->setIdentifier(temp);
+                    } else {
+                        // If not found, create a default identifier
+                        char location[MAXC], source[MAXC], type[MAXC], interval[MAXC], scenario[MAXC];
+                        sprintf(location, "%s", _owner->getID());
+                        sprintf(source, "%s", _id);
+                        sprintf(type, "STATUS");
+                        sprintf(interval, "%dHOUR", Method::getTimeMult());
+                        sprintf(scenario, "SIM");
+                        _status_ts->setIdentifier(location, source, type, interval, scenario);
+                    }
+                } else {
+                    // Create a default identifier
+                    char location[MAXC], source[MAXC], type[MAXC], interval[MAXC], scenario[MAXC];
+                    sprintf(location, "%s", _owner->getID());
+                    sprintf(source, "%s", _id);
+                    sprintf(type, "STATUS");
+                    sprintf(interval, "%dHOUR", Method::getTimeMult());
+                    sprintf(scenario, "SIM");
+                    _status_ts->setIdentifier(location, source, type, interval, scenario);
+                }
+
+                // Allocate data space
+                if(_status_ts->allocateDataSpace()) {
+                    logMessageWithArgsAndExitOnError(DEBUG_LEVEL,
+                        "%s %s - Troubles allocating data space for status time series on %s.",
+                        warnStr, routine, _id);
+                }
+
+                // Register for export
+                int j = 0;
+                while(j < 15 && _owner->_output_ts[j] != NULL) {
+                    j++;
+                }
+                if(j < 15) {
+                    _owner->_output_ts[j] = _status_ts;
+                    _owner->_n_output_ts++;
+                } else {
+                    logMessageWithArgsAndExitOnError(DEBUG_LEVEL,
+                        "%s %s - Exceeded the limit of 15 output timeseries from Component %s.",
+                        warnStr, routine, _owner->_id);
+                }
+            }
+        }
+        else {
+            logMessageWithArgsAndExitOnError(DEBUG_LEVEL,
+                "%s %s - Unrecognized parameter %s for WaterPump %s.",
+                warnStr, routine, list[0], _id);
+        }
+
+        list = FreeStringList(list);
+    }
+
+    // Validate parameters
+    if(pumpEfficiency <= 0.0 || pumpEfficiency > 1.0) {
+        logMessageWithArgsAndExitOnError(FATAL_LEVEL,
+            "%s %s - Invalid pump efficiency (%f) for WaterPump %s.",
+            errorStr, routine, pumpEfficiency, _id);
+    }
+
+    if(pipeLength <= 0.0) {
+        logMessageWithArgsAndExitOnError(FATAL_LEVEL,
+            "%s %s - Invalid pipe length (%f) for WaterPump %s.",
+            errorStr, routine, pipeLength, _id);
+    }
+
+    // Validate source and destination
+    if(strlen(_sourceID) == 0) {
+        logMessageWithArgsAndExitOnError(FATAL_LEVEL,
+            "%s %s - Source not specified for WaterPump %s.",
+            errorStr, routine, _id);
+    }
+
+    if(strlen(_destinationID) == 0) {
+        logMessageWithArgsAndExitOnError(FATAL_LEVEL,
+            "%s %s - Destination not specified for WaterPump %s.",
+            errorStr, routine, _id);
+    }
+
+    _is_constructed = 1;
+    return(STATUS_SUCCESS);
+}
+
+double WaterPump :: calculateReynoldsNumber(double flowVelocity, double waterViscosity) const
+{
+    return (waterDensity * flowVelocity * pipeDiameter) / waterViscosity;
+}
+
+double WaterPump :: calculateFrictionFactor(double reynoldsNumber) const
+{
+    // Use Swamee-Jain approximation of Colebrook-White equation
+    double relativeRoughness = pipeRoughness / pipeDiameter;
+    return 0.25 / std::pow(std::log10(relativeRoughness/3.7 + 5.74/std::pow(reynoldsNumber, 0.9)), 2);
+}
+
+double WaterPump :: calculateHeadLoss(double flowVelocity)
+{
+    double reynoldsNumber = calculateReynoldsNumber(flowVelocity, 8.9e-4);  // Default viscosity here
+    double frictionFactor = calculateFrictionFactor(reynoldsNumber);
+    headLoss = frictionFactor * (pipeLength / pipeDiameter) * (std::pow(flowVelocity, 2) / (2.0 * gravity));
+    return headLoss;
+}
+
+double WaterPump :: calculatePumpHead(double reservoirHeightDifference, double flowVelocity)
+{
+    pumpHead = reservoirHeightDifference + calculateHeadLoss(flowVelocity);
+    return pumpHead;
+}
+
+double WaterPump :: calculateFlowRate(double reservoirHeightDifference, double powerInput)
+{
+    double crossSectionalArea = M_PI * std::pow(pipeDiameter / 2.0, 2);
+
+    // Binary search to find velocity that gives desired power
+    double vLow = 0.0001;
+    double vHigh = 10.0;
+    double flowVelocity;
+
+    for(int i = 0; i < 20; i++) {
+        flowVelocity = (vLow + vHigh) / 2.0;
+        double head = calculatePumpHead(reservoirHeightDifference, flowVelocity);
+        double calculatedPower = (waterDensity * gravity * crossSectionalArea * flowVelocity * head) / pumpEfficiency;
+
+        if(std::abs(calculatedPower - powerInput) < 0.001) {
+            break;
+        }
+
+        if(calculatedPower < powerInput) {
+            vLow = flowVelocity;
+        } else {
+            vHigh = flowVelocity;
+        }
+    }
+
+    flowRate = crossSectionalArea * flowVelocity;
+    return flowRate;
+}
+
+double WaterPump :: getFlowRate() const {
+    return flowRate;
+}
+
+double WaterPump :: getHeadLoss() const {
+    return headLoss;
+}
+
+double WaterPump :: getPumpHead() const {
+    return pumpHead;
+}
+
+int WaterPump :: solveMethod(TSDate& cur_date, int isPrimarySolution, double** group_val)
+{
+    char routine[] = "WaterPump :: solveMethod";
+
+    // Set _Active to 1
+    _Active = 1;
+
+    // Check if pump should be operational based on date
+    if (!isOperational(cur_date)) {
+        _pumpStatus = PUMP_STATUS_OFF;
+        flowRate = 0.0;
+
+        // Record status, flow, and power in time series if available
+        if (_status_ts) {
+            _status_ts->setDataValue(cur_date, PUMP_STATUS_OFF);
+        }
+        if (_flow_ts) {
+            _flow_ts->setDataValue(cur_date, 0.0);
+        }
+        if (_power_ts) {
+            _power_ts->setDataValue(cur_date, 0.0);
+        }
+
+        // Only set the _owner members if calling function is not a ComboMethod
+        if(!group_val) {
+            _owner->_loss = 0.0;  // No flow when pump is off
+        }
+        else {
+            *group_val[0] = 0.0;
+        }
+
+        return(STATUS_SUCCESS);
+    }
+
+    // Check if pump should be on based on rules
+    if (_operationMode == PUMP_MODE_RULE_BASED) {
+        if (!shouldPumpBeOn(cur_date)) {
+            _pumpStatus = PUMP_STATUS_OFF;
+            flowRate = 0.0;
+
+            // Record status, flow, and power in time series if available
+            if (_status_ts) {
+                _status_ts->setDataValue(cur_date, PUMP_STATUS_OFF);
+            }
+            if (_flow_ts) {
+                _flow_ts->setDataValue(cur_date, 0.0);
+            }
+            if (_power_ts) {
+                _power_ts->setDataValue(cur_date, 0.0);
+            }
+
+            // Only set the _owner members if calling function is not a ComboMethod
+            if(!group_val) {
+                _owner->_loss = 0.0;  // No flow when pump is off
+            }
+            else {
+                *group_val[0] = 0.0;
+            }
+
+            return(STATUS_SUCCESS);
+        }
+    }
+
+    // If we get here, the pump should be on
+    _pumpStatus = PUMP_STATUS_ON;
+
+    // Get current power input (either from parameter or time series)
+    double currentPower = powerInput;
+    if (_power_ts) {
+        double tsValue = _power_ts->getDataValue(cur_date);
+        if (tsValue > 0.0) {
+            currentPower = tsValue;
+        }
+    }
+
+    // Calculate flow rate based on current parameters
+    flowRate = calculateFlowRate(heightDifference, currentPower);
+
+    // Calculate actual power consumption based on flow rate and head
+    double crossSectionalArea = M_PI * std::pow(pipeDiameter / 2.0, 2);
+    double flowVelocity = flowRate / crossSectionalArea;
+    double head = calculatePumpHead(heightDifference, flowVelocity);
+    double actualPowerConsumption = (waterDensity * gravity * flowRate * head) / pumpEfficiency;
+
+    // Record flow, power consumption, and status in time series if available
+    if (_flow_ts) {
+        _flow_ts->setDataValue(cur_date, flowRate);
+    }
+    if (_power_ts) {
+        _power_ts->setDataValue(cur_date, actualPowerConsumption);
+    }
+    if (_status_ts) {
+        _status_ts->setDataValue(cur_date, PUMP_STATUS_ON);
+    }
+
+    // Only set the _owner members if calling function is not a ComboMethod
+    if(!group_val) {
+        _owner->_loss = flowRate;  // Flow rate affects component loss through owner reservoir
+    }
+    else {
+        *group_val[0] = flowRate;
+    }
+
+    return(STATUS_SUCCESS);
+}
+
+int WaterPump :: print(FILE* fp)
+{
+    char routine[] = "WaterPump :: print";
+
+    if(fp == NULL) {
+        logMessageWithArgsAndExitOnError(FATAL_LEVEL,
+            "%s %s - Cannot print WaterPump info - null FILE*.",
+            errorStr, routine);
+    }
+
+    fprintf(fp, "WaterPump method \"%s\" owned by Component \"%s\".\n",
+        _id, _owner->getID());
+
+    // Print physical properties
+    fprintf(fp, "Physical Properties:\n");
+    fprintf(fp, "  Efficiency: %f\n", pumpEfficiency);
+    fprintf(fp, "  Pipe Length: %f m\n", pipeLength);
+    fprintf(fp, "  Pipe Diameter: %f m\n", pipeDiameter);
+    fprintf(fp, "  Pipe Roughness: %f m\n", pipeRoughness);
+    fprintf(fp, "  Height Difference: %f m\n", heightDifference);
+    fprintf(fp, "  Power Input: %f W\n", powerInput);
+
+    // Print source and destination
+    fprintf(fp, "Connectivity:\n");
+    fprintf(fp, "  Source: %s (%s)\n", _sourceID, _sourceType == 0 ? "NODE" : "RESERVOIR");
+    fprintf(fp, "  Destination: %s (%s)\n", _destinationID, _destinationType == 0 ? "NODE" : "RESERVOIR");
+
+    // Print operation mode
+    fprintf(fp, "Operation:\n");
+    fprintf(fp, "  Mode: %s\n",
+        _operationMode == PUMP_MODE_CONTINUOUS ? "CONTINUOUS" :
+        _operationMode == PUMP_MODE_SCHEDULED ? "SCHEDULED" : "RULE_BASED");
+    fprintf(fp, "  Current Status: %s\n", _pumpStatus == PUMP_STATUS_ON ? "ON" : "OFF");
+
+    // Print schedule if applicable
+    if (_operationMode == PUMP_MODE_SCHEDULED) {
+        fprintf(fp, "  Start Date: %s\n", _startDate.toString());
+        fprintf(fp, "  End Date: %s\n", _endDate.toString());
+    }
+
+    // Print rule parameters if applicable
+    if (_operationMode == PUMP_MODE_RULE_BASED) {
+        fprintf(fp, "Rule Parameters:\n");
+        fprintf(fp, "  Min Source Level: %f\n", _minSourceLevel);
+        fprintf(fp, "  Max Destination Level: %f\n", _maxDestLevel);
+        fprintf(fp, "  Min Power Available: %f\n", _minPowerAvailable);
+    }
+
+    // Print current flow information
+    fprintf(fp, "Current Flow: %f\n", flowRate);
+
+    return(STATUS_SUCCESS);
+}
+
+int WaterPump :: freeDataSpace()
+{
+    // Free time series memory
+    if (_flow_ts) {
+        delete _flow_ts;
+        _flow_ts = NULL;
+    }
+
+    if (_power_ts) {
+        delete _power_ts;
+        _power_ts = NULL;
+    }
+
+    if (_status_ts) {
+        delete _status_ts;
+        _status_ts = NULL;
+    }
+
+    return(STATUS_SUCCESS);
+}
+
+WaterPump* WaterPump :: copy(Component* owner)
+{
+    return new WaterPump(*this, (Reservoir*)owner);
+}
+
+// Accessor methods
+int WaterPump :: getPumpStatus() const {
+    return _pumpStatus;
+}
+
+Component* WaterPump :: getSource() const {
+    return _source;
+}
+
+Component* WaterPump :: getDestination() const {
+    return _destination;
+}
+
+// Operation control methods
+bool WaterPump :: isOperational(TSDate& currentDate) const {
+    // If continuous mode, always operational
+    if (_operationMode == PUMP_MODE_CONTINUOUS) {
+        return true;
+    }
+
+    // If scheduled mode, check if current date is within schedule
+    if (_operationMode == PUMP_MODE_SCHEDULED) {
+        // If start date is not set, assume no start constraint
+        bool afterStart = true;
+        TSDate tempStartDate = _startDate; // Create a non-const copy
+        if (tempStartDate.getYear() > 0) { // Check if start date is set
+            // Manual comparison since operators aren't const-compatible
+            int compareResult = currentDate.compareTo(tempStartDate);
+            afterStart = (compareResult >= 0);
+        }
+
+        // If end date is not set, assume no end constraint
+        bool beforeEnd = true;
+        TSDate tempEndDate = _endDate; // Create a non-const copy
+        if (tempEndDate.getYear() > 0) { // Check if end date is set
+            // Manual comparison since operators aren't const-compatible
+            int compareResult = currentDate.compareTo(tempEndDate);
+            beforeEnd = (compareResult <= 0);
+        }
+
+        return afterStart && beforeEnd;
+    }
+
+    // For rule-based mode, always return true here and check rules in shouldPumpBeOn
+    return true;
+}
+
+bool WaterPump :: shouldPumpBeOn(TSDate& currentDate) const {
+    // If not in rule-based mode, use the schedule
+    if (_operationMode != PUMP_MODE_RULE_BASED) {
+        return isOperational(currentDate);
+    }
+
+    // Check if source and destination are set
+    if (!_source || !_destination) {
+        return false;
+    }
+
+    // Check source level
+    double sourceLevel = 0.0;
+    if (_sourceType == 0) { // Node
+        Node* sourceNode = static_cast<Node*>(_source);
+        // For nodes, we might check inflow or some other parameter
+        // This is a placeholder - actual implementation would depend on what makes sense for nodes
+        sourceLevel = sourceNode->_endInflow;
+    } else { // Reservoir
+        Reservoir* sourceRes = static_cast<Reservoir*>(_source);
+        sourceLevel = sourceRes->_pool; // Use pool level for reservoirs
+    }
+
+    // Check destination level
+    double destLevel = 0.0;
+    if (_destinationType == 0) { // Node
+        Node* destNode = static_cast<Node*>(_destination);
+        // For nodes, we might check some parameter
+        // This is a placeholder
+        destLevel = 0.0; // Nodes don't have a level concept in the same way
+    } else { // Reservoir
+        Reservoir* destRes = static_cast<Reservoir*>(_destination);
+        destLevel = destRes->_pool; // Use pool level for reservoirs
+    }
+
+    // Check power availability if applicable
+    double availablePower = powerInput;
+    if (_power_ts) {
+        // Create a non-const copy for getDataValue
+        TSDate tempDate = currentDate;
+        availablePower = _power_ts->getDataValue(tempDate);
+    }
+
+    // Apply rules
+    bool sourceOK = (sourceLevel >= _minSourceLevel);
+    bool destOK = (_destinationType == 0) || (destLevel <= _maxDestLevel); // Only check for reservoirs
+    bool powerOK = (availablePower >= _minPowerAvailable);
+
+    return sourceOK && destOK && powerOK;
+}
+
+void WaterPump::setPowerInput(double power) {
+    powerInput = power;
+}
+
+void WaterPump :: setPumpStatus(int status) {
+    _pumpStatus = status;
+}
