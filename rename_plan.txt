@@ -1,0 +1,48 @@
+# File Renaming Plan
+
+## Keep as is (Sequential Documentation)
+01_SystemOverview.md -> 01_SystemOverview.md
+02_DataFlowDiagram.md -> 02_DataFlowDiagram.md
+02_RMSE.md -> 02_RMSE.md
+03_ComponentDiagram.md -> 03_ComponentDiagram.md
+03_Reliability.md -> 03_Reliability.md
+04_FactoryRegistry.md -> 04_FactoryRegistry.md
+04_SequenceDiagram.md -> 04_SequenceDiagram.md
+05_DependenciesAndStructure.md -> 05_DependenciesAndStructure.md
+05_PerformanceMetricParameters.md -> 05_PerformanceMetricParameters.md
+06_ReservoirOperations.md -> 06_ReservoirOperations.md
+07_OperationalConstraints.md -> 07_OperationalConstraints.md
+08_TechnicalImplementation.md -> 08_TechnicalImplementation.md
+README.md -> README.md
+
+## Component Documentation
+reservoir_class.md -> Component_Reservoir.md
+waterpump.md -> Component_WaterPump.md
+
+## Method Documentation
+SetElevation.md -> Method_SetElevation.md
+SetRelease.md -> Method_SetRelease.md
+SetWithdraw.md -> Method_SetWithdraw.md
+adjust_class.md -> Method_Adjust.md
+balance.md -> Method_Balance.md
+rbf_release_classes.md -> Method_RbfRelease.md
+
+## Concept Documentation
+method_priorities.md -> Concept_MethodPriorities.md
+operation_priorities.md -> Concept_OperationPriorities.md
+priorityOrder.md -> Concept_PriorityOrder.md
+system_topology.md -> Concept_SystemTopology.md
+technical_implementation.md -> Concept_TechnicalImplementation.md
+technical_diagrams.md -> Concept_TechnicalDiagrams.md
+sub_timestep_calculations.md -> Concept_SubTimestepCalculations.md
+operating_rules_and_timeseries.md -> Concept_OperatingRulesAndTimeseries.md
+model_comparison.md -> Concept_ModelComparison.md
+reservoir_system_models.md -> Concept_ReservoirSystemModels.md
+
+## Guide Documentation
+optimization_setup_guide.md -> Guide_Optimization.md
+
+## WaterPump Documentation
+WaterPump_Component_Design.md -> Component_WaterPump_Design.md
+WaterPump_README.md -> Component_WaterPump_QuickRef.md
+WaterPump_WaterBalance.md -> Component_WaterPump_WaterBalance.md
