@@ -7,7 +7,7 @@
 //
 //------------------------------------------------------------------------------
 // History:
-// 
+//
 // 13 Jan 1998  Daniel Weiler, RTi	Created initial version.
 // 18 Feb 1998	Matthew J. Rutherford, RTi	Updated some of the calls to
 //						fit in with the new design.
@@ -15,7 +15,7 @@
 // 11 Oct 2001  JRV, RTi        Added check for ID length
 // 11 Dec 2002	JRV, RTi	Added setSolutionOrder usage
 //------------------------------------------------------------------------------
-// Variables:	I/O	Description		
+// Variables:	I/O	Description
 //	fname	I	Control file name.
 //
 //------------------------------------------------------------------------------
@@ -23,12 +23,13 @@
 #include "Reservoir.h"
 #include "Reach.h"
 #include "Node.h"
+#include "WaterPump.h"
 #include "resj_main.h"
 
 
 int ResJSys :: parseTopology( char** topo_list, int n_items )
 {
-	char		**list=NULL, 
+	char		**list=NULL,
 			routine[]="ResJTopology :: parseControlFile";
 	int 		found=0, nlist=0, first_line_found=0, n_comp=0, i, j, k;
 	int		totErrs=0;
@@ -36,13 +37,13 @@ int ResJSys :: parseTopology( char** topo_list, int n_items )
 
 	// NOTE on error handling:
 	//	The first line must have 2 parts to describe the first component
-	//	with no reference to other components.  If this condition is 
-	//	met, this function will proceed to test all other components.  
-	//	This may result in multiple errors dependent on a single 
+	//	with no reference to other components.  If this condition is
+	//	met, this function will proceed to test all other components.
+	//	This may result in multiple errors dependent on a single
 	//	problem.
 	// 	Nevertheless, this approach should provide the most valuable
-	// 	information (plus some extraneous info) on input errors for a 
-	//	given run. 
+	// 	information (plus some extraneous info) on input errors for a
+	//	given run.
 
 	// Local list of all the Components constructed
 	comp_list = new Component* [n_items];
@@ -50,10 +51,10 @@ int ResJSys :: parseTopology( char** topo_list, int n_items )
 	if( comp_list == NULL ){
 	   delete [] comp_list;
 	   /* AVCP PrintError( routine, */
-	   logMessageWithArgsAndExitOnError( FATAL_LEVEL, 
+	   logMessageWithArgsAndExitOnError( FATAL_LEVEL,
            "%s (%s) Unable to allocate memory for %d Component(s)",
            errorStr, routine, n_items );
-		
+
 		/*AVCP delete [] comp_list;
 		return( STATUS_FAILURE );*/
 	}
@@ -63,7 +64,7 @@ int ResJSys :: parseTopology( char** topo_list, int n_items )
 			continue;
 		}
 
-		// Break each string from the topo_list  
+		// Break each string from the topo_list
 		list = BreakStringList(topo_list[i], " \n\t", DELIM_SKIP_BLANKS,
 			&nlist);
 
@@ -73,10 +74,10 @@ int ResJSys :: parseTopology( char** topo_list, int n_items )
 				list = FreeStringList(list);
 				delete [] comp_list;
 			    /* AVCP PrintError( routine, */
-			    logMessageWithArgsAndExitOnError( FATAL_LEVEL, 
+			    logMessageWithArgsAndExitOnError( FATAL_LEVEL,
 		            "%s (%s) - First line of Topology section \"%s\" "
 			    "is malformed.", errorStr, routine, topo_list[i] );
-				
+
 				/*AVCP delete [] comp_list;
 				return(STATUS_FAILURE);*/
 			}
@@ -93,12 +94,12 @@ int ResJSys :: parseTopology( char** topo_list, int n_items )
 
 			/*AVCP totErrs++;
 			PrintError( routine, */
-			logMessageWithArgsAndExitOnError( FATAL_LEVEL, 
-		        "%s (%s) - Topology line \"%s\" is malformed. " 
+			logMessageWithArgsAndExitOnError( FATAL_LEVEL,
+		        "%s (%s) - Topology line \"%s\" is malformed. "
 			"Number of components is now erroneous as "
-			"count equals total topology lines.", 
+			"count equals total topology lines.",
 			errorStr, routine, topo_list[i] );
-			
+
 			/*AVCP if( list ){
 				list = FreeStringList( list );
 			}
@@ -114,18 +115,14 @@ int ResJSys :: parseTopology( char** topo_list, int n_items )
 		}
 		else if( !strcmp( "NODE" , list[0] ) ) {
 			comp = new Node;
-		}	
+		}
+		else if (!strcasecmp(list[0], "WATERPUMP")) {
+			comp = new WaterPump();
+		}
 		else {
-			/*AVCP totErrs++;
-			PrintError( routine, */
-			logMessageWithArgsAndExitOnError( FATAL_LEVEL, 
-		        "%s (%s) - Topology line \"%s\" is malformed. " 
-			"Number of components is now erroneous as "
-			"count equals total topology lines.", 
-			errorStr, routine, topo_list[i], list[0]  );
-			
-			/* AVCP list = FreeStringList( list );
-			continue;*/
+			logMessageWithArgsAndExitOnError( FATAL_LEVEL,
+				"%s (%s) - Topology line \"%s\" is malformed. ",
+				errorStr, routine, list[0] );
 		}
 
 		// Now that we have allocated the correct type, we just
@@ -135,10 +132,10 @@ int ResJSys :: parseTopology( char** topo_list, int n_items )
 		        list = FreeStringList( list );
 			/* AVCP totErrs++;
 			PrintError( routine, */
-			logMessageWithArgsAndExitOnError( FATAL_LEVEL, 
-		        "%s (%s) - Unable to allocate memory for %s.", 
+			logMessageWithArgsAndExitOnError( FATAL_LEVEL,
+		        "%s (%s) - Unable to allocate memory for %s.",
 			errorStr, routine, topo_list[i] );
-			
+
 			/*AVCP list = FreeStringList( list );
 			continue;*/
 		}
@@ -146,10 +143,10 @@ int ResJSys :: parseTopology( char** topo_list, int n_items )
 		if(strlen(list[1]) > 12 ) {
 			/*AVCP totErrs++;
 			PrintError( routine, */
-			logMessageWithArgsAndExitOnError( FATAL_LEVEL, 
+			logMessageWithArgsAndExitOnError( FATAL_LEVEL,
 		        "%s (%s) - Component ID \"%s\" is too long ( > 12 "
 			"chars.", errorStr, routine, list[1] );
-			
+
 			/*AVCP list = FreeStringList( list );
 			continue;*/
 		}
@@ -157,10 +154,10 @@ int ResJSys :: parseTopology( char** topo_list, int n_items )
 		if( comp->setID( list[1] ) ) {
 			/* AVCP totErrs++;
 			PrintError( routine, */
-			logMessageWithArgsAndExitOnError( FATAL_LEVEL, 
-		        "%s (%s) - Troubles setting compnent ID to \"%s\".", 
+			logMessageWithArgsAndExitOnError( FATAL_LEVEL,
+		        "%s (%s) - Troubles setting compnent ID to \"%s\".",
 			errorStr, routine, list[1] );
-			
+
 			/*AVCP list = FreeStringList( list );
 			continue;*/
 		}
@@ -174,7 +171,7 @@ int ResJSys :: parseTopology( char** topo_list, int n_items )
 			if(!strcmp( "BELOW", list[j] ) ) {
 				found = 0;
 				for( k=0; k<n_comp; k++ ) {
-					if( !strcmp( comp_list[k]->getID(), 
+					if( !strcmp( comp_list[k]->getID(),
 						list[j+1])){
 						found = 1;
 						break;
@@ -184,35 +181,35 @@ int ResJSys :: parseTopology( char** topo_list, int n_items )
 					if( comp->addSon( comp_list[k] ) ){
 						// This will happen if we have
 						// two (or more) components
-						// downstream of the same 
+						// downstream of the same
 						// component.
 						/*AVCP totErrs++;
 						PrintError( routine, */
 					    logMessageWithArgsAndExitOnError(
 					    FATAL_LEVEL, "%s (%s) - Topology "
 					    "line \"%s\": Topological linkage not "
-					    "set between %s and %s.", 
-				            errorStr, routine, topo_list[i], 
-					    comp->getID(), 
+					    "set between %s and %s.",
+				            errorStr, routine, topo_list[i],
+					    comp->getID(),
 					    comp_list[k]->getID());
-						
+
 						/*AVCP continue;*/
 					}
 
 					// Wire the inflow and outflow together.
-					comp->setInflowTS( 
-					comp_list[k]->getOutflowTS() ); 
+					comp->setInflowTS(
+					comp_list[k]->getOutflowTS() );
 				}
 				else {
 					/*AVCP totErrs++;
 					PrintError( routine, */
-					logMessageWithArgsAndExitOnError( 
-				        FATAL_LEVEL, 
+					logMessageWithArgsAndExitOnError(
+				        FATAL_LEVEL,
 		                        "%s (%s) Topology line \"%s\": "
 				        "Referenced component \"%s\" "
 				        "has not been defined yet.", errorStr,
-				       	routine, topo_list[i],list[j+1] );  
-				
+				       	routine, topo_list[i],list[j+1] );
+
 					/*AVCP continue;*/
 				}
 			}
@@ -224,10 +221,10 @@ int ResJSys :: parseTopology( char** topo_list, int n_items )
 	if( n_comp == 0 ){
 		delete [] comp_list;
 		/* AVCP PrintError( routine, */
-		logMessageWithArgsAndExitOnError( FATAL_LEVEL, 
-	        "%s (%s) - Topology section has no valid items.", 
-	        errorStr, routine );  
-		
+		logMessageWithArgsAndExitOnError( FATAL_LEVEL,
+	        "%s (%s) - Topology section has no valid items.",
+	        errorStr, routine );
+
 		/*AVCP return( STATUS_FAILURE );*/
 	}
 
@@ -242,6 +239,51 @@ int ResJSys :: parseTopology( char** topo_list, int n_items )
 
 	// Define the SolutionNumber values for each component
 	_root->setSolutionOrder(0);
+
+	// Set up water balance connections for WaterPump components
+	for (i = 0; i < n_comp; i++) {
+		// Check if the component is a WaterPump
+		if (strcmp(comp_list[i]->_type, "WATERPUMP") == 0) {
+			WaterPump* pump = static_cast<WaterPump*>(comp_list[i]);
+
+			// Find the source and destination components
+			Component* source = NULL;
+			Component* destination = NULL;
+
+			// Get the source and destination IDs
+			char sourceID[MAXC];
+			char destID[MAXC];
+			strcpy(sourceID, pump->getSource() ? pump->getSource()->getID() : "");
+			strcpy(destID, pump->getDestination() ? pump->getDestination()->getID() : "");
+
+			// If source or destination is not set, find them by ID
+			if (!pump->getSource() || !pump->getDestination()) {
+				for (j = 0; j < n_comp; j++) {
+					if (j != i) { // Skip the pump itself
+						if (!source && !strcmp(comp_list[j]->getID(), sourceID)) {
+							source = comp_list[j];
+						}
+						if (!destination && !strcmp(comp_list[j]->getID(), destID)) {
+							destination = comp_list[j];
+						}
+					}
+				}
+
+				// Set the source and destination
+				if (source) {
+					pump->setSource(source);
+				}
+				if (destination) {
+					pump->setDestination(destination);
+				}
+			}
+
+			// Set up water balance connections
+			if (pump->getSource() && pump->getDestination()) {
+				pump->setupWaterBalanceConnections();
+			}
+		}
+	}
 
 	// Delete the temporary component list.
 	delete [] comp_list;
