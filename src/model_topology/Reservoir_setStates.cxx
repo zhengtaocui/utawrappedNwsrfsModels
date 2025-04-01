@@ -7,12 +7,12 @@
 //
 //------------------------------------------------------------------------------
 // History:
-// 
-// 20 Apr 1998  Daniel Weiler, RTi	Created initial version / broke out 
+//
+// 20 Apr 1998  Daniel Weiler, RTi	Created initial version / broke out
 //					from Reservoir set/get.
 // 08 Oct 1998	DKW, RTi		Polish/data management.
 // 16 Oct 1998	DKW, RTi		Added withdraw carryover.
-// 04 May 2001  James R. VanShaar, RTi	Added further check of initial 
+// 04 May 2001  James R. VanShaar, RTi	Added further check of initial
 //					conditions against maxes / mins.
 // 17 May 2001	JRV, RTi	Added message about future states in carryover
 // 10 Jul 2001	JRV, RTi	Corrected issues from misnamed time series and
@@ -24,16 +24,16 @@
 //				PREVIOUSRELEASE as required parameters due to
 //				their existence in carry over.
 // 27 Nov 2001	JRV, RTi	Revised usage of INFLOW, WITHDRAW, and RELEASE
-//				parameters (INITIAL and PREVIOUS) and 
+//				parameters (INITIAL and PREVIOUS) and
 //				PREVIOUSPOOL to handle using defaults if they
 //				are not explicity defined.
-// 06 Jun 2002	JRV, RTi	Added _startInflow, _prevInflow, _startPool, 
+// 06 Jun 2002	JRV, RTi	Added _startInflow, _prevInflow, _startPool,
 //				_prevPool, _startWithdraw, _prevWithdraw,
 //				_startRelease, _prevRelease.
 // 31 Oct 2003	JRV, RTi	Modified to free memory completely.
 // 12 Mar 2004	JRV, RTi	Added TSOutput of Inflow timeseries.
 //------------------------------------------------------------------------------
-// Variables:	I/O	Description		
+// Variables:	I/O	Description
 //
 //
 //------------------------------------------------------------------------------
@@ -42,9 +42,9 @@
 #include "ResJSys.h"
 #include "TSList.h"
 
-int Reservoir::setStates( char** states, int n_states )
+int Reservoir::setStates(char** states, int n_states)
 {
-	char routine[] = "(Reservoir::setStates) -", **sub_list = NULL, 
+	char routine[] = "(Reservoir::setStates) -", **sub_list = NULL,
 		**list = NULL, ts_id[MAXC]="", message[1000];
 	int i, j, nlist=0, nsublist=0, table_found=0, n_out=0, totErrs=0;
 	double lfactor = 1.0, vfactor = 1.0, ffactor = 1.0;
@@ -66,8 +66,8 @@ int Reservoir::setStates( char** states, int n_states )
 			continue;
 		}
 
-		list = BreakStringList( states[i], " \n\t", 
-			DELIM_SKIP_BLANKS, &nlist );  
+		list = BreakStringList( states[i], " \n\t",
+			DELIM_SKIP_BLANKS, &nlist );
 		if( list == NULL ) {
 			/* AVCP PrintWarning( 1, routine,      */
 		      if( getFewsDebugFlag() > 0 )
@@ -75,7 +75,7 @@ int Reservoir::setStates( char** states, int n_states )
 		        logMessageWithArgsAndExitOnError( DEBUG_LEVEL,
 		                "%s %s Troubles breaking "
 				"stringlist for RESERVOIR- \"%s\". State data "
-				"values \"%s\" malformed.", warnStr, routine, getID(), 
+				"values \"%s\" malformed.", warnStr, routine, getID(),
 				states[i] );
 		      }
 		      list = FreeStringList( list );
@@ -84,9 +84,9 @@ int Reservoir::setStates( char** states, int n_states )
 
 
  		// Handle keyword TABLE
-		if( !strcasecmp( list[0], "TABLE" ) ) { 
+		if( !strcasecmp( list[0], "TABLE" ) ) {
 			// Extract table sublist
-			sub_list = GetSubStringList( &states[i], n_states-i, 
+			sub_list = GetSubStringList( &states[i], n_states-i,
 				"TABLE", &nsublist, RETURN_KEYWORDS );
 			if( sub_list == NULL || nsublist <= 2 ) {
 				list = FreeStringList( list );
@@ -101,7 +101,7 @@ int Reservoir::setStates( char** states, int n_states )
 				continue;
 				*/
 			}
-			
+
 			// Test for enough fields on TABLE identifying line
 			if ( nlist < 2 ) {
 				/*AVCP totErrs++;
@@ -128,11 +128,11 @@ int Reservoir::setStates( char** states, int n_states )
 		                        logMessageWithArgsAndExitOnError( DEBUG_LEVEL,
 					"%s %s Duplicate TABLE ELEV_STOR for "
 					"Reservoir %s.  Last "
-					"definition used.", 
+					"definition used.",
 					warnStr, routine, getID() );
 				     }
 				}
-				if( _elev_stor_tbl.populate( &sub_list[1], 
+				if( _elev_stor_tbl.populate( &sub_list[1],
 					nsublist-2, lfactor, vfactor ) ) {
 					list = FreeStringList( list );
 					sub_list = FreeStringList( sub_list );
@@ -151,15 +151,15 @@ int Reservoir::setStates( char** states, int n_states )
 				i += (nsublist - 1);
 				table_found = 1;
 			}
-			else {	
+			else {
 				/*AVCP totErrs++;
 				PrintError( routine,*/
 	        		logMessageWithArgsAndExitOnError( FATAL_LEVEL,
 				"%s %s Keyword ELEV_STOR required "
-				"immediately after %s for reservoir %s.", 
+				"immediately after %s for reservoir %s.",
 				errorStr, routine, list[0], list[1] );
 				/*AVCP
-				sub_list = FreeStringList( sub_list ); 
+				sub_list = FreeStringList( sub_list );
 				// Increment beyond TABLE sub_list (even though
 				// this table was not properly defined)
 				i += (nsublist - 1);
@@ -180,7 +180,7 @@ int Reservoir::setStates( char** states, int n_states )
 	        		logMessageWithArgsAndExitOnError( FATAL_LEVEL,
 				"%s %s Keyword INFLOW and timeseries "
 				"identifier required immediately "
-				"after reservoir keyword %s.", 
+				"after reservoir keyword %s.",
 				errorStr, routine, list[0] );
 				/* AVCP
 				list = FreeStringList( list );
@@ -188,7 +188,7 @@ int Reservoir::setStates( char** states, int n_states )
 				*/
 			}
 
-			// Read either full identifiers or alias 
+			// Read either full identifiers or alias
 			strcpy( ts_id, list[2] );
 			for( j = 3; j < nlist; j++ ) {
 				strcat( ts_id, " " );
@@ -199,13 +199,13 @@ int Reservoir::setStates( char** states, int n_states )
 			// appropriate TS* data member (actually, the only valid
 			// input TS for a Reservoir is "inflow"
 			if( !strcasecmp( list[1], "INFLOW" ) ) {
-				// Check for TSINPUT INFLOW in addition to 
+				// Check for TSINPUT INFLOW in addition to
 				// inflow from an upstream component
 				if( _n_son != 0 ) {
 				   /* AVCP PrintWarning( 1, routine,      */
 		 		   if ( getFewsDebugFlag() >= 9 )
 	                           {
-		                       logMessageWithArgsAndExitOnError(DEBUG_LEVEL,				       
+		                       logMessageWithArgsAndExitOnError(DEBUG_LEVEL,
 					"%s Applying 'Lateral-type' flow "
 					"\"%s\" at head of reservoir \"%s\". "
 					"This is in addition to the inflow(s) "
@@ -220,23 +220,23 @@ int Reservoir::setStates( char** states, int n_states )
                                         /* AVCP PrintWarning( 1, routine,      */
 				     if( getFewsDebugFlag() > 0 )
 				     {
-		                       logMessageWithArgsAndExitOnError( 
+		                       logMessageWithArgsAndExitOnError(
 				       DEBUG_LEVEL,
                                        "%s %s Applying non-primary flow "
 					"\"%s\" at head of reach "
 					"\"%s\".  At least one other "
 					"flow has been defined as "
-					"inflow to the reach.", warnStr, 
+					"inflow to the reach.", warnStr,
 					routine, list[2], getID() );
 				     }
                                 }
 
 				if( setInflowTS( (HourTS*)TSList::
-					getTSFromList( ts_id ) ) ) { 
+					getTSFromList( ts_id ) ) ) {
 					list = FreeStringList( list );
 					/*AVCP totErrs++;
 					PrintError( routine,*/
-	        			logMessageWithArgsAndExitOnError( 
+	        			logMessageWithArgsAndExitOnError(
 				        FATAL_LEVEL, "%s %s Troubles setting "
 					"inflow timeseries \"%s\" on "
 					"%s.", errorStr, routine, states[i],
@@ -253,7 +253,7 @@ int Reservoir::setStates( char** states, int n_states )
 	        		logMessageWithArgsAndExitOnError( FATAL_LEVEL,
 				"%s %s Keyword INFLOW required immediately "
 				"after reservoir keyword %s.  %s is "
-				"not valid.", errorStr, routine, list[0], 
+				"not valid.", errorStr, routine, list[0],
 				list[1] );
 				/* AVCP
 				list = FreeStringList( list );
@@ -265,107 +265,101 @@ int Reservoir::setStates( char** states, int n_states )
 		}
 
  		// Handle keyword TSOUTPUT
-		else if( !strcasecmp( list[0], "TSOUTPUT" ) ) {
-			if ( nlist < 3 ) {
-				/*AVCP totErrs++;
-				PrintError( routine,*/
-	        		logMessageWithArgsAndExitOnError( FATAL_LEVEL,
-				"%s %s Keyword OUTFLOW and timeseries "
-				"identifier required immediately "
-				"after reservoir keyword %s.", 
-				errorStr, routine, list[0] );
-				/* AVCP
-				list = FreeStringList( list );
-				continue;
-				*/
-			}
+		else if(!strcasecmp(list[0], "TSOUTPUT")) {
+    if(nlist < 3) {
+        logMessageWithArgsAndExitOnError(FATAL_LEVEL,
+            "%s %s Keyword and timeseries identifier required immediately "
+            "after reservoir keyword %s.", errorStr, routine, list[0]);
+    }
 
-			// Read either full identifiers or alias 
-			strcpy( ts_id, list[2] );
-			for( j = 3; j < nlist; j++ ) {
-				strcat( ts_id, " " );
-				strcat( ts_id, list[j] );
-			}
+    // Read either full identifiers or alias
+    strcpy(ts_id, list[2]);
+    for(j = 3; j < nlist; j++) {
+        strcat(ts_id, " ");
+        strcat(ts_id, list[j]);
+    }
 
-			// Build the list of output Timeseries
-			if( strcasecmp( list[1], "POOL" ) &&
-			    strcasecmp( list[1], "RELEASE" ) &&
-			    strcasecmp( list[1], "WITHDRAW" ) &&
-			    strcasecmp( list[1], "STORAGE" ) &&
-			    strcasecmp( list[1], "INFLOW" ) ) {
-				/*AVCP totErrs++;
-				PrintError( routine,*/
-	        		logMessageWithArgsAndExitOnError( FATAL_LEVEL,
-				"%s %s Keyword POOL, RELEASE, STORAGE, "
-				"WITHDRAW, INFLOW required "
-				"immediately after reservoir keyword "
-				"%s. %s is not valid.", errorStr, routine, 
-				list[0], list[1] );
-				/* AVCP
-				list = FreeStringList( list );
-				continue;
-				*/
-			}
-			else {
-				if( !strcasecmp( list[1], "POOL" ) ) {
-					_output_ts[n_out] = _pool_ts;
-				}
-				else if( !strcasecmp( list[1], "RELEASE" ) ) {
-					_output_ts[n_out] = _release_ts; 
-				}
-				else if( !strcasecmp( list[1], "SPILLWAY" ) ) {
-					_output_ts[n_out] = _spill_ts; 
-				}
-				else if( !strcasecmp( list[1], "STORAGE" ) ) {
-					_output_ts[n_out] = &_storage_ts; 
-				}
-				else if( !strcasecmp( list[1], "INFLOW" ) ) {
-					_output_ts[n_out] = &_totalInflow; 
-				}
-				else if( !strcasecmp( list[1], "WITHDRAW" ) ) {
-					_output_ts[n_out] = _withdraw_ts; 
-				}
-				if( _output_ts[n_out] == NULL ) {
-					list = FreeStringList( list );
-					/*AVCP totErrs++;
-					PrintError( routine,*/
-	        			logMessageWithArgsAndExitOnError( 
-				        FATAL_LEVEL, "%s %s Could not find "
-				        "%s as a valid reservoir output time "
-					"series.", errorStr, routine, ts_id );
-					/* AVCP
-					list = FreeStringList( list );
-					continue;
-					*/
-				}
-				HourTS *tempTS = (HourTS*)TSList::
-					getTSFromList( ts_id );
-				if ( !tempTS ) {
-					list = FreeStringList( list );
-					/*AVCP totErrs++;
-					PrintError( routine,*/
-	        			logMessageWithArgsAndExitOnError( 
-				        FATAL_LEVEL, "%s %s Unable to find "	
-					"TSOUTPUT '%s' in time series "
-					"listing.", errorStr, routine, ts_id );
-					/* AVCP
-					list = FreeStringList( list );
-					continue;
-					*/
-				}
-				TSIdent temp = tempTS->getIdentifier();
-				_output_ts[n_out]->setIdentifier( temp );
-				n_out++;
-			}
-			list = FreeStringList( list );
-			continue;
+    // Build the list of output Timeseries
+    if(strcasecmp(list[1], "POOL") &&
+       strcasecmp(list[1], "RELEASE") &&
+       strcasecmp(list[1], "WITHDRAW") &&
+       strcasecmp(list[1], "STORAGE") &&
+       strcasecmp(list[1], "AREA") &&
+       strcasecmp(list[1], "INFLOW")) {
+        logMessageWithArgsAndExitOnError(FATAL_LEVEL,
+            "%s %s Keyword POOL, RELEASE, STORAGE, WITHDRAW, AREA, INFLOW required "
+            "immediately after reservoir keyword %s. %s is not valid.",
+            errorStr, routine, list[0], list[1]);
+    }
+    else {
+        if(!strcasecmp(list[1], "POOL")) {
+            _output_ts[n_out] = _pool_ts;
+        }
+        else if(!strcasecmp(list[1], "RELEASE")) {
+            _output_ts[n_out] = _release_ts;
+        }
+        else if(!strcasecmp(list[1], "SPILLWAY")) {
+            _output_ts[n_out] = _spill_ts;
+        }
+        else if(!strcasecmp(list[1], "STORAGE")) {
+            _output_ts[n_out] = &_storage_ts;
+        }
+        else if(!strcasecmp(list[1], "AREA")) {
+            _output_ts[n_out] = &_area_ts;
+        }
+        else if(!strcasecmp(list[1], "INFLOW")) {
+            _output_ts[n_out] = &_totalInflow;
+        }
+        else if(!strcasecmp(list[1], "WITHDRAW")) {
+            _output_ts[n_out] = _withdraw_ts;
+        }
+        else if (!strcasecmp(list[1], "EVAPORATION") || !strcasecmp(list[1], "EVAP")) {
+            _output_ts[n_out] = &_evap_ts;
+            _evap_ts.setDataType("EVAP");
+            _evap_ts.setDataUnits("M3");  // Cubic meters of evaporated water
+            TSList::addTSToList(&_evap_ts);
+        }
+        if( _output_ts[n_out] == NULL ) {
+            list = FreeStringList( list );
+            /*AVCP totErrs++;
+            PrintError( routine,*/
+            logMessageWithArgsAndExitOnError(
+                FATAL_LEVEL, "%s %s Could not find "
+                "%s as a valid reservoir output time "
+                "series.", errorStr, routine, ts_id );
+            /* AVCP
+            list = FreeStringList( list );
+            continue;
+            */
+        }
+        HourTS *tempTS = (HourTS*)TSList::
+            getTSFromList( ts_id );
+        if ( !tempTS ) {
+            list = FreeStringList( list );
+            /*AVCP totErrs++;
+            PrintError( routine,*/
+            logMessageWithArgsAndExitOnError(
+                FATAL_LEVEL, "%s %s Unable to find "
+                "TSOUTPUT '%s' in time series "
+                "listing.", errorStr, routine, ts_id );
+            /* AVCP
+            list = FreeStringList( list );
+            continue;
+            */
+        }
+        TSIdent temp = tempTS->getIdentifier();
+        _output_ts[n_out]->setIdentifier( temp );
+        n_out++;
+    }
+    list = FreeStringList( list );
+    continue;
 		}
 
  		// Handle keyword INITIALPOOL
 		else if( !strcasecmp( list[0], "INITIALPOOL" ) ) {
 			if( nlist < 2 ) {
 				// Not error because we might find INITIALPOOL
-				// later.  We check near bottom of this 
+				// later.  We check near bottom of this
 				// function.
 				/* AVCP PrintWarning( 1, routine,      */
 			        if( getFewsDebugFlag() > 0 )
@@ -373,7 +367,7 @@ int Reservoir::setStates( char** states, int n_states )
 		                   logMessageWithArgsAndExitOnError( DEBUG_LEVEL,
 				   "%s %s Value required with "
 				   "keyword %s for RESERVOIR \"%s\". "
-				   "(Line: '%s')", warnStr, routine, 
+				   "(Line: '%s')", warnStr, routine,
 				   list[0], _id, states[i] );
 				}
 				_pool = MISSING;
@@ -383,7 +377,7 @@ int Reservoir::setStates( char** states, int n_states )
 			_pool = atof( list[1] ) * lfactor;
 			_poolCO = _pool;
 			_startPool = _pool;
-			// If not already reassigned, set default 
+			// If not already reassigned, set default
 			//	_prevPoolCO.
 			if ( _prevPoolCO == MISSING ) {
 				_prevPoolCO = _poolCO;
@@ -396,8 +390,8 @@ int Reservoir::setStates( char** states, int n_states )
  		// Handle keyword INITIALRELEASE
 		else if( !strcasecmp( list[0], "INITIALRELEASE" ) ) {
 			if( nlist < 2 ) {
-				// Not error because we might find 
-				// INITIALRELEASE later.  We check near bottom 
+				// Not error because we might find
+				// INITIALRELEASE later.  We check near bottom
 				// of this function.
 				/* AVCP PrintWarning( 1, routine,      */
 			        if( getFewsDebugFlag() > 0 )
@@ -405,7 +399,7 @@ int Reservoir::setStates( char** states, int n_states )
 		                  logMessageWithArgsAndExitOnError( DEBUG_LEVEL,
 				  "%s %s Value required with "
 				  "keyword %s for RESERVOIR \"%s\". "
-				  "(Line: '%s')", warnStr, routine, 
+				  "(Line: '%s')", warnStr, routine,
 				  list[0],_id, states[i] );
 				}
 				_release = MISSING;
@@ -422,8 +416,8 @@ int Reservoir::setStates( char** states, int n_states )
  		// Handle keyword INITIALWITHDRAW
 		else if( !strcasecmp( list[0], "INITIALWITHDRAW" ) ) {
 			if( nlist < 2 ) {
-				// Not error because we might find 
-				// INITIALWITHDRAW later.  We check near bottom 
+				// Not error because we might find
+				// INITIALWITHDRAW later.  We check near bottom
 				// of this function.
 				/* AVCP PrintWarning( 1, routine,      */
 			      if( getFewsDebugFlag() > 0 )
@@ -431,7 +425,7 @@ int Reservoir::setStates( char** states, int n_states )
 	                        logMessageWithArgsAndExitOnError( DEBUG_LEVEL,
 			        "%s %s Value required with "
 				"keyword %s for RESERVOIR \"%s\". "
-				"(Line: '%s')", warnStr, routine, 
+				"(Line: '%s')", warnStr, routine,
 				list[0], _id, states[i] );
 			      }
 			      _withdraw = MISSING;
@@ -439,19 +433,19 @@ int Reservoir::setStates( char** states, int n_states )
 			      _startWithdraw = _withdraw;
 			      list = FreeStringList( list );
 			      continue;
-			} 
-			_withdraw = atof( list[1] ) * ffactor; 
+			}
+			_withdraw = atof( list[1] ) * ffactor;
 			_withdrawCO = _withdraw;
 			_startWithdraw = _withdraw;
 			list = FreeStringList( list );
 			continue;
-		} 
+		}
 
  		// Handle keyword INITIALINFLOW
 		else if( !strcasecmp( list[0], "INITIALINFLOW" ) ) {
 			if( nlist < 2 ) {
-				// Not error because we might find 
-				// INITIALINFLOW later.  We check near bottom 
+				// Not error because we might find
+				// INITIALINFLOW later.  We check near bottom
 				// of this function.
 				/* AVCP PrintWarning( 1, routine,      */
 			       if( getFewsDebugFlag() > 0 )
@@ -459,24 +453,24 @@ int Reservoir::setStates( char** states, int n_states )
 		                logMessageWithArgsAndExitOnError( DEBUG_LEVEL,
 				"%s %s Value required with "
 				"keyword %s for RESERVOIR \"%s\". "
-				"(Line: '%s')", warnStr, routine, list[0], _id, 
+				"(Line: '%s')", warnStr, routine, list[0], _id,
 				states[i] );
 			       }
 			       _inflowCO = MISSING;
 			       list = FreeStringList( list );
 			       continue;
-			} 
-			_inflowCO = atof( list[1] ) * ffactor; 
+			}
+			_inflowCO = atof( list[1] ) * ffactor;
 			_startInflow = _inflowCO;
 			list = FreeStringList( list );
 			continue;
-		} 
+		}
 
  		// Handle keyword PREVIOUSPOOL
 		else if( !strcasecmp( list[0], "PREVIOUSPOOL" ) ) {
 			if( nlist < 2 ) {
 				// Not error because we might find PREVIOUSPOOL
-				// later.  We check near bottom of this 
+				// later.  We check near bottom of this
 				// function.
 				/* AVCP PrintWarning( 1, routine,      */
 			       if( getFewsDebugFlag() > 0 )
@@ -484,7 +478,7 @@ int Reservoir::setStates( char** states, int n_states )
 		                 logMessageWithArgsAndExitOnError( DEBUG_LEVEL,
 				 "%s %s Value required with "
 				 "keyword %s for RESERVOIR \"%s\". "
-				 "(Line: '%s')", warnStr, routine, list[0],_id, 
+				 "(Line: '%s')", warnStr, routine, list[0],_id,
 				 states[i] );
 			       }
 				_prevPoolCO = MISSING;
@@ -501,8 +495,8 @@ int Reservoir::setStates( char** states, int n_states )
  		// Handle keyword PREVIOUSRELEASE
 		else if( !strcasecmp( list[0], "PREVIOUSRELEASE" ) ) {
 			if( nlist < 2 ) {
-				// Not error because we might find 
-				// PREVIOUSRELEASE later.  We check near bottom 
+				// Not error because we might find
+				// PREVIOUSRELEASE later.  We check near bottom
 				// of this function.
 				/* AVCP PrintWarning( 1, routine,      */
 			        if( getFewsDebugFlag() > 0 )
@@ -510,7 +504,7 @@ int Reservoir::setStates( char** states, int n_states )
 		                 logMessageWithArgsAndExitOnError( DEBUG_LEVEL,
 				 "%s %s Value required with "
 				 "keyword %s for RESERVOIR \"%s\". "
-			      	"(Line: '%s')", warnStr, routine, list[0],_id, 
+			      	"(Line: '%s')", warnStr, routine, list[0],_id,
 			      	states[i] );
 				}
 				_prevReleaseCO = MISSING;
@@ -526,8 +520,8 @@ int Reservoir::setStates( char** states, int n_states )
  		// Handle keyword PREVIOUSWITHDRAW
 		else if( !strcasecmp( list[0], "PREVIOUSWITHDRAW" ) ) {
 			if( nlist < 2 ) {
-				// Not error because we might find 
-				// PREVIOUSWITHDRAW later.  We check near bottom 
+				// Not error because we might find
+				// PREVIOUSWITHDRAW later.  We check near bottom
 				// of this function.
 				/* AVCP PrintWarning( 1, routine,      */
 			        if( getFewsDebugFlag() > 0 )
@@ -535,25 +529,25 @@ int Reservoir::setStates( char** states, int n_states )
 		                 logMessageWithArgsAndExitOnError( DEBUG_LEVEL,
 				 "%s %s Value required with "
 				 "keyword %s for RESERVOIR \"%s\". "
- 				 "(Line: '%s')", warnStr, routine, list[0],_id, 
+ 				 "(Line: '%s')", warnStr, routine, list[0],_id,
 				 states[i] );
 				}
 				_prevWithdrawCO = _withdraw;
 				_prevWithdraw = _prevWithdrawCO;
 				list = FreeStringList( list );
 				continue;
-			} 
-			_prevWithdrawCO = atof( list[1] ) * ffactor; 
+			}
+			_prevWithdrawCO = atof( list[1] ) * ffactor;
 			_prevWithdraw = _prevWithdrawCO;
 			list = FreeStringList( list );
 			continue;
-		} 
+		}
 
  		// Handle keyword PREVIOUSINFLOW
 		else if( !strcasecmp( list[0], "PREVIOUSINFLOW" ) ) {
 			if( nlist < 2 ) {
-				// Not error because we might find 
-				// PREVIOUSINFLOW later.  We check near bottom 
+				// Not error because we might find
+				// PREVIOUSINFLOW later.  We check near bottom
 				// of this function.
 				/* AVCP PrintWarning( 1, routine,      */
 			        if( getFewsDebugFlag() > 0 )
@@ -561,24 +555,24 @@ int Reservoir::setStates( char** states, int n_states )
 		                 logMessageWithArgsAndExitOnError( DEBUG_LEVEL,
 				 "%s %s Value required with "
 			       	 "keyword %s for RESERVOIR \"%s\". "
-			      	 "(Line: '%s')", warnStr, routine, list[0],_id, 
+			      	 "(Line: '%s')", warnStr, routine, list[0],_id,
 			      	 states[i] );
 				}
 				_prevInflowCO = MISSING;
 				list = FreeStringList( list );
 				continue;
-			} 
-			_prevInflowCO = atof( list[1] ) * ffactor; 
+			}
+			_prevInflowCO = atof( list[1] ) * ffactor;
 			_prevInflow = _prevInflowCO;
 			list = FreeStringList( list );
 			continue;
-		} 
+		}
 
  		// Handle keyword MINRELEASE
-		else if( !strcasecmp( list[0], "MINRELEASE" ) || 
+		else if( !strcasecmp( list[0], "MINRELEASE" ) ||
 			!strcasecmp( list[0], "MINIMUMRELEASE" ) ) {
 			if( nlist < 2 ) {
-				// Not error because we might find MINRELEASE 
+				// Not error because we might find MINRELEASE
 				// later, or we can use default value.
 				/* AVCP PrintWarning( 1, routine,      */
 			        if( getFewsDebugFlag() > 0 )
@@ -586,7 +580,7 @@ int Reservoir::setStates( char** states, int n_states )
 		                 logMessageWithArgsAndExitOnError( DEBUG_LEVEL,
 				 "%s %s Value required with "
 				 "keyword %s for RESERVOIR \"%s\". "
-				 "(Line: '%s')", warnStr, routine, list[0], 
+				 "(Line: '%s')", warnStr, routine, list[0],
 				 _id, states[i] );
 				}
                 		_min_release = MISSING;
@@ -594,7 +588,7 @@ int Reservoir::setStates( char** states, int n_states )
 				continue;
 			}
 			else {
-				_min_release = atof( list[1] ) * ffactor; 
+				_min_release = atof( list[1] ) * ffactor;
 			}
 			list = FreeStringList( list );
 			continue;
@@ -604,7 +598,7 @@ int Reservoir::setStates( char** states, int n_states )
 		else if( !strcasecmp( list[0], "MINPOOL" ) ||
 			!strcasecmp( list[0], "MINIMUMPOOL" ) ) {
 			if( nlist < 2 ) {
-				// Not error because we might find MINPOOL 
+				// Not error because we might find MINPOOL
 				// later, or we can use default value.
 				/* AVCP PrintWarning( 1, routine,      */
 			        if( getFewsDebugFlag() > 0 )
@@ -620,7 +614,7 @@ int Reservoir::setStates( char** states, int n_states )
 				continue;
 			}
 			else {
-				_min_pool = atof( list[1] ) * lfactor; 
+				_min_pool = atof( list[1] ) * lfactor;
 			}
 			list = FreeStringList( list );
 			continue;
@@ -640,8 +634,8 @@ int Reservoir::setStates( char** states, int n_states )
 		      {
 		        logMessageWithArgsAndExitOnError( DEBUG_LEVEL,
 			"%s %s Unrecognized keyword \"%s\" "
-			"for Reservoir %s line \"%s\".", 
-			warnStr, routine, list[0], _id, 
+			"for Reservoir %s line \"%s\".",
+			warnStr, routine, list[0], _id,
 			states[i] );
 		      }
 		}
@@ -663,7 +657,7 @@ int Reservoir::setStates( char** states, int n_states )
 	}
 
 	// Check for missing input values that are required.
-	// If they are MISSING, write error 
+	// If they are MISSING, write error
 	if( _pool == MISSING ) {
 		/*AVCP totErrs++;
 		PrintError( routine,*/
@@ -673,12 +667,12 @@ int Reservoir::setStates( char** states, int n_states )
 	}
 	else {
 		// _prevPoolCO begins as MISSING, is assigned to _pool, but will
-		//	be reassigned to MISSING if there are errors in 
-		//	PREVIOUSPOOL input syntax.  
+		//	be reassigned to MISSING if there are errors in
+		//	PREVIOUSPOOL input syntax.
 		if( _prevPoolCO == MISSING ) {
-			// We only print an error if _pool was defined 
-			//	(successfully defining _prevPoolCO default) but 
-			//	_prevPoolCO was reassigned to MISSING by an 
+			// We only print an error if _pool was defined
+			//	(successfully defining _prevPoolCO default) but
+			//	_prevPoolCO was reassigned to MISSING by an
 			//	errors in the PREVIOUSPOOL syntax.
 			/*AVCP totErrs++;
 			PrintError( routine,*/
@@ -734,10 +728,10 @@ int Reservoir::setStates( char** states, int n_states )
 	}
 
 	// Check for missing input values that are not required.
-	// If they are MISSING, write a message and assign to appropriate 
-	// default values.  NOTE: These values are initialized as MISSING in 
+	// If they are MISSING, write a message and assign to appropriate
+	// default values.  NOTE: These values are initialized as MISSING in
 	// Reservoir::initialize() but may have been reassigned (appropriately)
-	// above.  They are handled separately from the INITIAL* and PREVIOUS* 
+	// above.  They are handled separately from the INITIAL* and PREVIOUS*
 	// values because they have no relationship to states (carry over).
 	if( _min_pool == MISSING ) {
 		if( table_found ) {
@@ -792,10 +786,10 @@ int Reservoir::setStates( char** states, int n_states )
 	}
 
 	// Check up front to make sure the release, minimum pool, initial pool,
-	// and release don't violate the minimum (and maximum) constraints.  
-	// Actual failure only occurs if MINPOOL is not within the 
-	// storage / elevation curve (or if the storage / elevation curve was 
-	// not defined).  
+	// and release don't violate the minimum (and maximum) constraints.
+	// Actual failure only occurs if MINPOOL is not within the
+	// storage / elevation curve (or if the storage / elevation curve was
+	// not defined).
 	// NOTE: If MINPOOL was not explicitly defined by the user, it is set
 	// above as the minimum value on the storage / elevation curve.
 	// Release:
@@ -806,8 +800,8 @@ int Reservoir::setStates( char** states, int n_states )
 		logMessageWithArgsAndExitOnError(DEBUG_LEVEL,
 		"%s %s Initial release is less than the "
 		"minimum release specified for %s (%f < %f). Setting "
-		"initial to minimum.", warnStr, routine, 
-		_id, _release / ffactor, 
+		"initial to minimum.", warnStr, routine,
+		_id, _release / ffactor,
 		_min_release / ffactor );
 	      }
 	      _release = _min_release;
@@ -831,7 +825,7 @@ int Reservoir::setStates( char** states, int n_states )
 	        logMessageWithArgsAndExitOnError( FATAL_LEVEL,
 		"%s %s MINPOOL is less than the minimum elev. "
 		"specified in the elev. / storage table for %s (%f < "
-		"%f).", errorStr, routine, _id, _min_pool / lfactor, 
+		"%f).", errorStr, routine, _id, _min_pool / lfactor,
 			_elev_stor_tbl.getMin( GETCOLUMN_1) / lfactor );
 		/* AVCP	return( STATUS_FAILURE );*/
 	}
@@ -840,7 +834,7 @@ int Reservoir::setStates( char** states, int n_states )
 	        logMessageWithArgsAndExitOnError( FATAL_LEVEL,
 		"%s %s MINPOOL is more than the maximum elev. "
 		"specified in the elev. / storage table for %s (%f < "
-		"%f).", errorStr, routine, _id, _min_pool / lfactor, 
+		"%f).", errorStr, routine, _id, _min_pool / lfactor,
 		_elev_stor_tbl.getMax( GETCOLUMN_1) / lfactor );
 		/* AVCP	return( STATUS_FAILURE );*/
 	}
@@ -854,7 +848,7 @@ int Reservoir::setStates( char** states, int n_states )
 		 logMessageWithArgsAndExitOnError( DEBUG_LEVEL,
 		 "%s %s Initial pool is less than the "
 		 "Minimum pool allowable for %s (%f < %f). Set initial "
-		 "to minimum.", warnStr, routine, _id, _pool / lfactor, 
+		 "to minimum.", warnStr, routine, _id, _pool / lfactor,
 		 _min_pool / lfactor );
 		}
 		_pool = _min_pool;
@@ -865,26 +859,26 @@ int Reservoir::setStates( char** states, int n_states )
 		/* AVCP PrintWarning( 1, routine,      */
 	       if( getFewsDebugFlag() > 0 )
 	       {
-		logMessageWithArgsAndExitOnError( DEBUG_LEVEL, 
+		logMessageWithArgsAndExitOnError( DEBUG_LEVEL,
 		"%s %s Initial pool is more than the "
 		"maximum elev. specified in the elev. / storage table "
-		"for %s (%f < %f). Set initial to maximum.", warnStr, routine, 
-		_id, _pool / lfactor, 
+		"for %s (%f < %f). Set initial to maximum.", warnStr, routine,
+		_id, _pool / lfactor,
 		_elev_stor_tbl.getMax( GETCOLUMN_1) / lfactor );
 	       }
-		
+
 		_pool = _elev_stor_tbl.getMax( GETCOLUMN_1);
 		_poolCO = _pool;
 		_startPool = _pool;
 	}
 	if ( _prevPoolCO < _min_pool ) {
-		/* AVCP PrintWarning( 1, routine,      */		                       
+		/* AVCP PrintWarning( 1, routine,      */
 	       if( getFewsDebugFlag() > 0 )
 	       {
 	       logMessageWithArgsAndExitOnError( DEBUG_LEVEL,
 	       "Previous pool is less than the "
 	       "%s %s minimum pool allowable for %s (%f < %f). Set previous "
-	       "to minimum.", warnStr, routine, _id, _prevPoolCO / lfactor, 
+	       "to minimum.", warnStr, routine, _id, _prevPoolCO / lfactor,
 		_min_pool / lfactor );
 	       }
 		_prevPoolCO = _min_pool;
@@ -897,8 +891,8 @@ int Reservoir::setStates( char** states, int n_states )
 		logMessageWithArgsAndExitOnError( DEBUG_LEVEL,
 		"%s %s Previous pool is more than the "
 		"maximum elev. specified in the elev. / storage table "
-		"for %s (%f < %f). Set Previous to maximum.", warnStr, routine, 
-		_id, _prevPoolCO / lfactor, 
+		"for %s (%f < %f). Set Previous to maximum.", warnStr, routine,
+		_id, _prevPoolCO / lfactor,
 		_elev_stor_tbl.getMax( GETCOLUMN_1) / lfactor );
 		}
 		_prevPoolCO = _elev_stor_tbl.getMax( GETCOLUMN_1);
@@ -907,7 +901,7 @@ int Reservoir::setStates( char** states, int n_states )
 
 	// Set the storage variables from pool parameters
 	_storage = _elev_stor_tbl.lookup( _pool, GETCOLUMN_2, ALLOW_BOUNDS );
-	_prevStorage = _elev_stor_tbl.lookup( _prevPool, GETCOLUMN_2, 
+	_prevStorage = _elev_stor_tbl.lookup( _prevPool, GETCOLUMN_2,
 		ALLOW_BOUNDS );
 	_startStorage = _storage;
 
@@ -923,9 +917,9 @@ int Reservoir::setStates( char** states, int n_states )
 	char rel_str[9];
 	char pool_str[9];
 	char with_str[9];
-	sprintf( rel_str, "%f", _release ); 
-	sprintf( pool_str, "%f", _pool ); 
-	sprintf( with_str, "%f", _withdraw ); 
+	sprintf( rel_str, "%f", _release );
+	sprintf( pool_str, "%f", _pool );
+	sprintf( with_str, "%f", _withdraw );
 	sprintf( temp_str, "%-12.12s%-12.12s%4.4s%8.8s%8.8s%8.8s",
 		_type, _id, "-999", rel_str, pool_str, with_str );
 	if( ResJSys::addCOString( temp_str ) ) {
@@ -934,8 +928,8 @@ int Reservoir::setStates( char** states, int n_states )
 		return( STATUS_FAILURE );
 	}
 ***************/
-	
-	return( STATUS_SUCCESS ); 
+
+	return( STATUS_SUCCESS );
 
 /*  ==============  Statements containing RCS keywords:  */
 /*  ===================================================  */

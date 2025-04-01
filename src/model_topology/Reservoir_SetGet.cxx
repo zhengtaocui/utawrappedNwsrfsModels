@@ -379,6 +379,13 @@ int Reservoir :: setEndOfTimestepStates( TSDate& date )
 	_startWithdraw = _endWithdraw;
 	_startStorage = _endStorage;
 
+	// Update area timeseries based on current storage
+    if (_endStorage != MISSING && hasStorageAreaTable()) {
+        double area = getAreaFromStorage(_endStorage);
+        TSDate storageDate(date);
+        _area_ts.setDataValue(storageDate, area);
+    }
+
 	// Reinitialize ENDING states
 	_endInflow = MISSING;
 	_endPool = MISSING;

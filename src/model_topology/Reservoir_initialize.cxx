@@ -27,7 +27,7 @@
 #include "Reservoir.h"
 #include "resj_main.h"
 
-int Reservoir :: initialize()
+int Reservoir::initialize()
 {
 	char routine[] = "Reservoir :: initialize";
 	strcpy( _type, "RESERVOIR" );
@@ -123,7 +123,19 @@ int Reservoir :: initialize()
 		return( STATUS_FAILURE );
 	}
 
-	_pool		= MISSING;
+    // Initialize area timeseries
+    _area_ts.setDate1(Method::getForecastDate1());
+    _area_ts.setDate2(Method::getForecastDate2());
+    _area_ts.setDataInterval(Method::getTimeInterval(),
+        Method::getTimeMult());
+    if(_area_ts.allocateDataSpace()) {
+        logMessageWithArgsAndExitOnError(DEBUG_LEVEL,
+        "%s (%s) - Troubles allocating data space"
+        " for area time series on %s.", warnStr, routine, _id);
+        return(STATUS_FAILURE);
+    }
+
+	_pool       = MISSING;
 	_min_pool	= MISSING;
 	_release	= 0.0;
 	_spill  	= 0.0;
@@ -180,7 +192,28 @@ int Reservoir :: initialize()
 	_prevStorage 	= 0.0;	// Will be assigned to value determined from
 				// _prevPoolCO
 
- 	return(STATUS_SUCCESS);
+    // Initialize area states
+    _endArea = MISSING;      // Will be calculated at end of timestep
+    _startArea = 0.0;        // Will be calculated from initial storage
+    _prevArea = 0.0;         // Will be calculated from previous storage
+
+    // Initialize evaporation vars
+    for (int i = 0; i < 12; i++) {
+        _monthlyEvapRates[i] = 0.0;
+    }
+
+    // Initialize evaporation timeseries
+    _evap_ts.setDate1(Method::getForecastDate1());
+    _evap_ts.setDate2(Method::getForecastDate2());
+    _evap_ts.setDataInterval(Method::getTimeInterval(), Method::getTimeMult());
+    if (_evap_ts.allocateDataSpace()) {
+        logMessageWithArgsAndExitOnError(DEBUG_LEVEL,
+            "%s (%s) - Troubles allocating data space for evaporation time series on %s.",
+            warnStr, routine, _id);
+        return(STATUS_FAILURE);
+    }
+    
+    return(STATUS_SUCCESS);
 
 /*  ==============  Statements containing RCS keywords:  */
 /*  ===================================================  */

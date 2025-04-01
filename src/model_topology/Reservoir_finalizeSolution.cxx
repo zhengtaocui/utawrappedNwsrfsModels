@@ -40,7 +40,7 @@
 #include "ResJSys.h"
 #include "resj_main.h"
 
-int Reservoir::finalizeSolution( TSDate& cur_date )
+int Reservoir::finalizeSolution(TSDate& cur_date)
 {
 	char routine[] = "Reservoir::finalizeSolution";
 	int i;

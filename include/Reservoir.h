@@ -82,14 +82,17 @@ public:
 				// data in the control file.
 
 	Table		_elev_stor_tbl;
-				// Elevation vs. Storage table and
+                                // Elevation vs. Storage table
+    Table           _stor_area_tbl;
+                                // Storage vs. Surface Area table
 
-	HourTS		*_pool_ts,
+	HourTS      *_pool_ts,
 			*_release_ts,
 			*_spill_ts,
 			*_withdraw_ts,
 			_loss_ts,
-			_storage_ts;
+			_storage_ts,
+			_area_ts;    // Surface area timeseries
 
 	int		_passflow;	// =1, pass inflow
 					// =0, not pass inflow. 
@@ -111,6 +114,25 @@ public:
 	
 	void valueToMethod ( TSDate date );
 	void valueToMethod ( TSDate date, double maxWith );
+
+	// Methods for storage-area relationship 
+	double getAreaFromStorage(double storage) const {
+        if (hasStorageAreaTable()) {
+            return _stor_area_tbl.lookup(storage, GETCOLUMN_2, ALLOW_BOUNDS);
+        }
+        return 0.0;
+    }
+
+    double getStorageFromArea(double area) const {
+        if (hasStorageAreaTable()) {
+            return _stor_area_tbl.lookup(area, GETCOLUMN_1, ALLOW_BOUNDS);
+        }
+        return 0.0;
+    }
+
+    bool hasStorageAreaTable() const {
+        return _stor_area_tbl.getNRows() > 0;
+    }
 
 private:
 	int initialize();	// Initializes private data members.
@@ -247,10 +269,18 @@ public:
 					// storage at _prev_date when 
 					// cur_date is the timestep being 
 					// solved.
-	double		_endStorage;	// Storage at the end of this
-					// timestep--corresponds to the 
-					// storage at cur_date or the 
-					// timestep being solved.
-	
+	double		_endStorage;    // Storage at the end of this timestep
+
+    // Area state variables
+    double _prevArea;      // Area at the timestep before current
+    double _startArea;     // Area at the beginning of current timestep  
+    double _endArea;       // Area at the end of current timestep
+    
+    // Monthly evaporation rates (mm/month)
+    double _monthlyEvapRates[12];  // Monthly evaporation rates
+    
+    // Evaporation timeseries
+    HourTS _evap_ts;      // Evaporation loss timeseries
+    
 };
 #endif

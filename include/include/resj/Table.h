@@ -35,26 +35,12 @@ public:
 					// re-initialize the data.
 	char*	getID();		// Returns the identifier.
 
-	int	getNRows();		// Returns the number of rows.
+	double lookup(int pos, int col) const;  // Used to lookup the table value explicitly
+    double lookup(double val, int col, int bounds) const;  // Interpolating lookup
+    int getNRows() const;  // Returns the number of rows
+    double getMin(int num) const;  // Gets min value of column
+    double getMax(int num) const;  // Gets max value of column
 
-	double	getMin( int num );
-	double	getMax( int num );
-					// Gets the min or max value of 
-					// column 0, 1, ... num 
-
-	double	lookup( int, int );	// Used to lookup the table value
-					// explicitly.
-	double	lookup( double, int, int );
-					// This routine is used to lookup a
-					// value, interpolating as necessary.
-					// The arguments are:
-					// double - Value to lookup against.
-					// int    - either GETCOLUMN_1 or 
-					//          GETCOLUMN_2.
-					// int    - either ALLOW_BOUNDS or
-					//	    DISALLOW_BOUNDS.
-	void 	operator= ( const Table& );
-					// Equals operator.
 	int	populate( char**, int, double, double );
 	int 	populate( double*, double*, int );
 	int 	populate( int, int, double );

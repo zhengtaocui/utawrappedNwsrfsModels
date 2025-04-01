@@ -19,57 +19,41 @@
 #include "resj/Table.h"
 #include "resj_main.h"
 
-char* Table :: getID()
+char* Table::getID()
 {
-	return( _id );
+    return(_id);
 }
 
-int Table :: getNRows()
+int Table::getNRows() const
 {
-	return( _rows );
+    return(_rows);
 }
 
-double Table :: getMax( int pos )
+double Table::getMax(int pos) const
 {
-	if( pos == GETCOLUMN_1 ) {
-		return( _col_1[_rows-1] );
-	}
-	else {
-		return( _col_2[_rows-1] );
-	}
+    if (pos == GETCOLUMN_1) {
+        return(_col_1[_rows-1]);
+    }
+    else {
+        return(_col_2[_rows-1]);
+    }
 }
 
-double Table :: getMin( int pos )
+double Table::getMin(int pos) const
 {
-	if( pos == GETCOLUMN_1 ) {
-		return( _col_1[0] );
-	}
-	else {
-		return( _col_2[0] );
-	}
+    if (pos == GETCOLUMN_1) {
+        return(_col_1[0]);
+    }
+    else {
+        return(_col_2[0]);
+    }
 }
 
-int Table :: setID( char* id )
+int Table::setID(char* id)
 {
-	if( !id ){
-	   char	routine[]="Table::setID";
-	   logMessageWithArgsAndExitOnError( DEBUG_LEVEL, 
-	       "%s Incoming argument is NULL.",routine);	
-
-	   return( STATUS_FAILURE );
-	}
-	// We use strncpy here since the _id value is statically allocated.
-	strncpy( _id, id, MAXC );
-
-	return( STATUS_SUCCESS );
-
-/*  ==============  Statements containing RCS keywords:  */
-/*  ===================================================  */
-
-
-/*  ==============  Statements containing RCS keywords:  */
-{static char rcs_id1[] = "$Source: /fs/hseb/ob81/ohd/ofs/src/resj_utils2/RCS/Table_SetGet.cxx,v $";
- static char rcs_id2[] = "$Id: Table_SetGet.cxx,v 1.3 2006/10/26 15:36:45 hsu Exp $";}
-/*  ===================================================  */
-
+    if (strlen(id) >= MAXC) {
+        return(STATUS_FAILURE);
+    }
+    strcpy(_id, id);
+    return(STATUS_SUCCESS);
 }
