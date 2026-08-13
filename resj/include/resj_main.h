@@ -25,10 +25,10 @@ extern "C" {
 #define TSOUTPUT         1
 #define NWSRFS_ID_LEN    9 
 #define NWSRFS_TYPE_LEN  5 
-#define MAX_TS_IO        30     /* (18 in + 10 out)    */
+#define MAX_TS_IO        80     /* (18 in + 10 out)    */
 #define NUMARGUMENTSTOPROGRAM  2
-#define MAXCARRAY         3000
-#define MAXPARRAY         50000
+#define MAXCARRAY         5000
+#define MAXPARRAY         5000
 
 static char errorStr[] = "0          **ERROR**";
 static char warnStr[] = "0**WARNING**";
@@ -59,6 +59,9 @@ char** allocateTwoDemensionalArrayOfCharType(char** array, int rows, int cols,
 
 /* routine from resj_system directory */
 extern void input_parameters58( char* fname, float* PO, float* CO );
+extern void input_parameters58_with_capacity( char* fname,
+                         float* PO, size_t poCapacity,
+                         float* CO, size_t coCapacity );
 extern void carryovertransfer58( float* POprev, float* COprev, float* COcurr, 
                                  float* POcurr, char *prevParamsF, char* currParamsF);
 

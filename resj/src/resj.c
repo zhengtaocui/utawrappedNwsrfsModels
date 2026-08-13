@@ -109,7 +109,10 @@ int main ( int argc, char **argv )
     }
 
     /* Read parameter file - handles all pin58 capabilities  */    
-    input_parameters58( getParamFileName(), POcurrent, COcurrent );
+    input_parameters58_with_capacity(
+       getParamFileName(),
+       POcurrent, sizeof(POcurrent) / sizeof(POcurrent[0]),
+       COcurrent, sizeof(COcurrent) / sizeof(COcurrent[0]) );
     
     if ( FewsDebugFlag >= 3 ) 
     {
@@ -122,7 +125,10 @@ int main ( int argc, char **argv )
     if ( strcmp(getPrevParamsInfo(), "PARAMS_UNCHANGED") != 0 )  
     {
        /* Read previous parameters file  */    
-       input_parameters58( getPrevParamsInfo(), POprevious, COprevious );
+       input_parameters58_with_capacity(
+          getPrevParamsInfo(),
+          POprevious, sizeof(POprevious) / sizeof(POprevious[0]),
+          COprevious, sizeof(COprevious) / sizeof(COprevious[0]) );
    
        if ( FewsDebugFlag >= 4 ) 
        {
