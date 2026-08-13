@@ -34,6 +34,7 @@
 #ifndef ResJSys_INCLUDED
 #define ResJSys_INCLUDED
 
+#include <stddef.h>
 #include "ResJ.h"
 #include "Component.h"
 
@@ -69,6 +70,8 @@
 extern "C" {
 //AVCP
 void input_parameters58( char* fname, float* PO, float* CO );
+void input_parameters58_with_capacity( char* fname,
+	float* PO, size_t poCapacity, float* CO, size_t coCapacity );
 
 void prettyprint58( char* fname, int* iodebug, int* ipr, int* ierr );
 void punch58( char* fname, float* CO, int* iusec, 

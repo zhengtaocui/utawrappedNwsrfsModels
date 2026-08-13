@@ -29,11 +29,13 @@
 /*AVCP void input_parameters58( char* fname, float* PO, float* CO, 
                                 int *iodebug ) */
 
-void input_parameters58( char* fname, float* PO, float* CO )
+void input_parameters58_with_capacity( char* fname,
+	float* PO, size_t po_capacity, float* CO, size_t co_capacity )
 {
 	char *po_list = NULL, *co_list = NULL, error[256], ctl_file[MAXC], 
 		routine[]="(input_parameters58) -";
 	int i, po_size = 0, co_size = 0, length = 0, size = 0, t_step = 0;
+	size_t po_length = 0, co_length = 0, required_floats = 0;
 
         int ierr, iusec;
 
@@ -150,41 +152,41 @@ void input_parameters58( char* fname, float* PO, float* CO )
 		/*AVCP return;*/
 	}
 
-	// Now memcpy the po_list string into the PO float*
-	length = strlen( po_list );
-	if( memcpy( &PO[4], po_list, length ) == NULL ) {
-		/*AVCP ierr = 1;*/
-		sprintf( error, "Troubles allocating memory for PO array." );
-		/*AVCP length = strlen( error );*/
-
-		logMessageWithArgsAndExitOnError( FATAL_LEVEL, 
-		"%s %s %s", errorStr, routine, error );
-		
-		//ResJ_fwrite( &length, error, ipr ); 
-		/*AVCP return;*/
+	// Copy the PO string after its four-element header. Check the caller's
+	// capacity first because memcpy cannot detect a destination overflow.
+	po_length = strlen( po_list );
+	required_floats = po_length / sizeof(*PO) +
+		(po_length % sizeof(*PO) != 0);
+	if( po_capacity < 4 ||
+		required_floats > po_capacity - 4 ) {
+		logMessageWithArgsAndExitOnError( FATAL_LEVEL,
+		"%s %s PO array too small: need at least %zu floats "
+		"(%zu data bytes plus 4 header floats), have %zu floats",
+		errorStr, routine, required_floats + 4, po_length, po_capacity );
+		return;
 	}
+	memcpy( &PO[4], po_list, po_length );
 	
 	// Set the number of time series in the PO array. This info 
 	// can be determined by using the length of the po_list.
-	PO[1] = (float)length/(4*5*sizeof(char));
+	PO[1] = (float)po_length/(4*5*sizeof(char));
 	PO[2] = (float)t_step;
 
-	// Now memcpy the co_list string into the CO float*
-	length = strlen( co_list );
-	if( memcpy( CO, co_list, length ) == NULL ) {
-		/*AVCP ierr = 1;*/
-		sprintf( error, "Troubles allocating memory for CO array." );
-		/*AVCP length = strlen( error );*/
-		
-		logMessageWithArgsAndExitOnError( FATAL_LEVEL, 
-		"%s %s %s", errorStr, routine, error );
-
-		//ResJ_fwrite( &length, error, ipr ); 
-		/*AVCP return;*/
+	// Reserve a byte for a terminator because callers also log CO using %s.
+	co_length = strlen( co_list );
+	required_floats = co_length / sizeof(*CO) + 1;
+	if( required_floats > co_capacity ) {
+		logMessageWithArgsAndExitOnError( FATAL_LEVEL,
+		"%s %s CO array too small: need at least %zu floats "
+		"(%zu data bytes plus terminator), have %zu floats",
+		errorStr, routine, required_floats, co_length, co_capacity );
+		return;
 	}
+	memcpy( CO, co_list, co_length );
+	((char*)CO)[co_length] = '\0';
 
 	// set iusec to co_size
-	iusec = strlen( co_list )/4; 
+	iusec = co_length/4;
 	PO[3] = (float)iusec;
 
 	// Destination for messages generated during the the Res-J run...
@@ -225,4 +227,13 @@ void input_parameters58( char* fname, float* PO, float* CO )
  static char rcs_id2[] = "$Id: input_parameters58.cxx,v 1.6 2006/10/26 15:37:39 hsu Exp $";}
 /*  ===================================================  */
 
+}
+
+/*
+ * Preserve the original entry point for legacy callers such as
+ * genStatesResj. Its arrays are currently 50000 PO floats and 3000 CO floats.
+ */
+void input_parameters58( char* fname, float* PO, float* CO )
+{
+	input_parameters58_with_capacity( fname, PO, 50000, CO, 3000 );
 }
