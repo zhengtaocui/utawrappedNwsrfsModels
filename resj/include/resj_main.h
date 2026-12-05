@@ -67,6 +67,10 @@ extern void execute58( char* fname, float* CO, float* PO, float* D,
             int* st_hr, int* end_da, int* end_hr, int* ifillc, int* iusec);
                 /*AVCP int* ibug, int* ipr, int* iodebug, int* ierr ); */
 
+extern void executeEvaluation( int numTimeSeries, char** dataID, char** dataType,
+		        int* timeStep, int* desiredTimeStep,
+			float* Darray, int* Dindex, int* tsInOut );
+
 #if defined(__cplusplus) || defined(c_plusplus)
 }
 #endif /* C++ */

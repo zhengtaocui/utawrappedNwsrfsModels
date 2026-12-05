@@ -1,3 +1,21 @@
+
+# Robel: Alternative testing of the code need changes to the model such as 
+# questions? 
+# 1, how do the setelevation and setrelease interact
+# 
+# Changes needed
+# 1, remove the observed elevation and release timeseries for testing the behaviou of the code
+# 2, remove the RBF_ELEV and make sure the elevation value read into the rbfrelease function is the water surface elevation of the reservoir at a previous time step
+# 3, combine 1 and 2 where the output elevation and release time series are compared with the observed elevation and release timeseries
+#
+# 4, advanced studies to apply the FIRO will require and additional timeseries types (similar to the INFLOW) but with cummulative values of inflows 
+#       a, (e.g., forecatted average/expected inflow, highest and lowest forecasts for inflow, etc.)
+#       b, (historical average/expected inflow, highest and lowest forecasts for inflow, etc.)
+# 5, among many alternative to applying FIRO base release rules is 
+#       a,  where thresholds for forecasts are optimized along with adjustiment ratios to the release amounts
+#       e.g., the first threshold would be between 0 to 100 % of historical average expected in the future at at point in time. the second threshold value will be a factor between##         0.1 and 0.5 above the first etc. this alternative will require the least amount of parameters to be optimized and is the most explainable
+#       b,  where different rbf rules are optimized for a fixed threshold values (e.g., 0.8, 1, and 2 of expected cummulative future inflows from historical observation
+#       c, combine  a and b above to ensure the best outcome but this will require more exploration to ensure optimal release rule
 RES-J       MMDN6GRL
  ################################################################{
  TIMESERIES
@@ -13,6 +31,8 @@ RES-J       MMDN6GRL
   INPUT  RBFTS    PELV  6 RBF_ELEV   #RBF elevation
   OUTPUT MMDN6GRL SQIN  6 MMD_SIMRL
   OUTPUT MMDN6GRL SSTG  6 MMD_SIMEL
+  OUTPUT MMDN6ST SRSO  6 MMDN_6ST
+  OUTPUT MMDN6WD SQIN  6 SIM_WITHDRAW # Simulated withdrawal
  ENDTIMESERIES
  #################################################################
  TOPOLOGY
@@ -29,6 +49,8 @@ RES-J       MMDN6GRL
    TSINPUT  INFLOW   MMD_INFL
    TSOUTPUT RELEASE  MMD_SIMRL
    TSOUTPUT POOL     MMD_SIMEL
+   TSOUTPUT STORAGE    MMDN_6ST
+   TSOUTPUT WITHDRAW SIM_WITHDRAW
    TABLE   ELEV_STOR
     #584.       173.
     #585.       346.
@@ -114,98 +136,6 @@ INITIALINFLOW  7733.817142
 PREVIOUSWITHDRAW  0.000000
 PREVIOUSINFLOW  7406.723876
   ENDRESERVOIR
-  ############ ############
-  ############ ############ ############
-#  SETWITHDRAW  MMD          NEG_INFLOWS
-#   TSINPUT OBSERVEDWITHDRAW MMD_INFL_NEG
-#   VALUES
-#    ELEV  585 740 ENDELEV
-#    01/01   0   0
-#   ENDVALUES
-#  ENDSETWITHDRAW
-  ############ ############ ############
-  ############ ############ ############
-  SETRELEASE   MMD          CHECK_MB
-   #TSINPUT OBSERVEDRELEASE  MMD_OUTF
-   VALUES
-    ELEV  585 740 ENDELEV
-    01/01   0   0
-   ENDVALUES
-  ENDSETRELEASE
-  ############ ############ ############
-  ############ ############ ############
-  SETELEVATION MMD          CHECK_MB
-   TSINPUT OBSERVEDPOOL     MMD_ELEV    #Observed elevation
-   VALUES
-    01/O1    585.
-    12/31    585.
-   ENDVALUES
-  ENDSETELEVATION
-  ############ ############ ############
-  ############ ############ ############
-  SETRELEASE   MMD          DEFAULT
-   VALUES
-    ELEV   588  600  610  625  650  700  740 ENDELEV
-    01/01 1000 1500 2000 4000 5500 7000 7500
-   ENDVALUES
-   INTERPOLATE ELEV
-  ENDSETRELEASE
-  ############ ############ ############
-  SETRELEASE   MMD          MAXDOWN5
-   TSINPUT   OBSERVEDRELEASE  LIMIT5
-   VALUES
-    ELEV     590. 740.0 ENDELEV
-    01/01      0.   0.
-   ENDVALUES
-  ENDSETRELEASE
-  ############ ############ ############
-  SETMIN       MMD          RELS5
-   SETRELEASE   MMD          MAXDOWN5
-   SETRELEASE   MMD          DEFAULT
-  ENDSETMIN
-  ############ ############ ############
-  ############ ############ ############
-  SETRELEASE   MMD          MAXDOWN6
-   TSINPUT    OBSERVEDRELEASE LIMIT6
-   VALUES
-    ELEV  585. 650.  700.0  740.0 ENDELEV
-    01/01   0.   0. 7000.0 7500.0
-   ENDVALUES
-   INTERPOLATE ELEV
-  ENDSETRELEASE
-  ############ ############ ############
-  SETMIN       MMD          RELS6
-   SETRELEASE   MMD          MAXDOWN6
-   SETRELEASE   MMD          DEFAULT
-  ENDSETMIN
-  ############ ############ ############
-  ############ ############ ############
-  SETRELEASE   MMD          MAXDOWN7
-   TSINPUT    OBSERVEDRELEASE LIMIT7
-   VALUES
-    ELEV  585. 650.   700.0  740.0 ENDELEV
-    01/01   0.   0.  7000.0 7500.0
-   ENDVALUES
-   INTERPOLATE ELEV
-  ENDSETRELEASE
-  ############ ############ ############
-  SETMIN       MMD          RELS7
-   SETRELEASE   MMD          MAXDOWN7
-   SETRELEASE   MMD          DEFAULT
-  ENDSETMIN
-  ############ ############ ############
-  SETELEVATION MMD          UPPER
-   VALUES
-    01/O1    790.
-   ENDVALUES
-  ENDSETELEVATION
-  ############ ############ ############
-  SETMAX       MMD          MAXIMUM
-   SETMIN       MMD          RELS7
-   SETELEVATION MMD          UPPER
-  ENDSETMAX
-  ############ ############ ############
-  ############ ############ ############
   SPILLWAY     MMD          UNCTRLD
    TABLE   ELEV_SPILL
     760.0       0.
@@ -236,32 +166,7 @@ INITIALSPILL  0.000000
 
   ENDSPILLWAY
   ############ ############ ############
-  SETRELEASE   MMD          TOO-LOW
-   TSINPUT OBSERVEDRELEASE  MMD_INFL
-   VALUES
-    ELEV  585 740 ENDELEV
-    01/01   0   0
-   ENDVALUES
-  ENDSETRELEASE
-  ############ ############ ############
-  ############ ############ ############
-  ADJUST       MMD          FIXIT
-#   TSINPUT  OBSERVEDRELEASE  MMD_OUTF
-   TSINPUT  OBSERVEDPOOL     MMD_ELEV
-   ADJSIM ON
-  ENDADJUST
-  ############ ############ ############
-  HELLOWORLD MMD     sayhello
-    TSINPUT  POOL     MMD_ELEV
-#    RMIN     100
-    StartVolume     200
-    StartPool       209.7
-    StartRelease    374.0
-    StartWithdrawal 440
-    StartInflow     100
-  ENDHELLOWORLD
-  ############ ############ ############
-  SETRBFREL MMD     rbf
+  SETFIRORBFREL MMD     Firo_rbf
     TSINPUT RBFELEVATION     RBF_ELEV    #RBF elevation
     RMIN     100
     StartVolume     200
@@ -270,45 +175,46 @@ INITIALSPILL  0.000000
     StartWithdrawal 440
     StartInflow     100
     RBF_Release_Params
-     100.0 6.0 2.0 110.0 5.0
-     150.0 3.0 1.5 115.0 4.0
-     200.0 9.0 3.0 105.0 6.0
-     75.0  12.0 2.5 120.0 3.5
+     100 0.6 0.2 0.11 0.5 0.7 0.2 0.11 0.5 0.6 0.2\
+      0.11 0.9
+     150 0.3 0.15 0.115 0.4 0.7 0.15 0.115 0.4 0.3 0.15\
+      0.115 0.9
+     200 0.9 0.3 0.105 0.6 0.9 0.3 0.105 0.6 0.9 0.3\
+      0.105 0.6
+     75 0.12 0.25 0.12 0.35 0.12 0.25 0.12 0.35 0.12 0.25\
+      0.12 0.35
     ENDRBF_Release_Params
-  ENDSETRBFREL
+  ENDSETFIRORBFREL
+
+
+PERFORMANCE_METRIC MMD AGG_RMSE
+TSINPUT SQIN MMDN6GRL # Simulated release
+TSINPUT RQOT MMRN6SIX # Observed release
+ENDPERFORMANCE_METRIC
+
+PERFORMANCE_METRIC MMD RMSE
+TSINPUT SQIN MMDN6GRL # Simulated release
+TSINPUT RQOT MMRN6SIX # Observed release
+ENDPERFORMANCE_METRIC
+
+PERFORMANCE_METRIC MMD AGG_MAX
+TSINPUT SQIN MMDN6GRL
+ENDPERFORMANCE_METRIC
+# 
+PERFORMANCE_METRIC MMD MIN
+TSINPUT SQIN MMDN6GRL
+ENDPERFORMANCE_METRIC
+
+PERFORMANCE_METRIC MMD MIN
+TSINPUT SQIN MMDN6GRL
+ENDPERFORMANCE_METRIC
+
   ############ ############ ############
  ENDPARAMETERS
  #################################################################
  RULES
-      ############ ############ ############
-#  [TRUE]
-#   ::SETWITHDRAW  MMD          NEG_INFLOWS
   [TRUE]
-    ::SETMIN       MMD          RELS5
-      #SETRELEASE   MMD          MAXDOWN5
-      #SETRELEASE   MMD          DEFAULT
-  [(MMD.STARTINGPOOL < 600.0 && MMD.ENDINGINFLOW < 1000) || \
-   ((MMD.STARTINGPOOL < 600.0 && MMD.ENDINGINFLOW < 2000) && \
-    MMD.ENDINGINFLOW - MMD.STARTINGINFLOW < 500)]
-    ::SETRELEASE   MMD          TOO-LOW
-  [MMD.STARTINGPOOL > 630 && MMD.STARTINGPOOL <= 680]
-    ::SETMIN       MMD          RELS6
-      #SETRELEASE   MMD          MAXDOWN6
-      #SETRELEASE   MMD          DEFAULT
-  [MMD.STARTINGPOOL > 680]
-    ::SETMAX       MMD          MAXIMUM
-      #SETMIN       MMD          RELS7
-       #SETRELEASE   MMD          MAXDOWN7
-       #SETRELEASE   MMD          DEFAULT
-      #SETELEVATION MMD          UPPER
-  [TRUE]
-   ::SPILLWAY     MMD          UNCTRLD
-  [TRUE]
-   ::ADJUST       MMD          FIXIT
-  [TRUE]
-   ::HELLOWORLD       MMD      sayhello
-  [TRUE]
-   ::SETRBFREL    MMD      rbf
+   ::SETFIRORBFREL    MMD      Firo_rbf
  ENDRULES
 ################################################################}
 ENDRES-J

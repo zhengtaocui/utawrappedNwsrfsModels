@@ -217,6 +217,10 @@ void readModelArgs()
          {
              strcpy(modelArgs.outputStatesFile, properties[i].value);
          }
+         else if (!strcmp(properties[i].name, PERFORMANCE_METRIC_FILE_NAME))
+         {
+             strcpy(modelArgs.performanceMetricFile, properties[i].value);
+         }
 		 else if (!strcmp(properties[i].name, OUTPUT_HTML_FILE_NAME))
          {
              strcpy(modelArgs.outputHTMLFile, properties[i].value);
@@ -351,7 +355,9 @@ void logModelArgs()
       "standard arguments are:\n" 
       "TSFILENAME = %s\nPARAMFILENAME = %s\nSTATEFILENAME = %s\n"
       "OUTPUTTSFILENAME = %s\nOUTPUTSTATEFILENAME = %s\n"
-      "DIAGFILENAME = %s\nDEBUGFLAG = %d\n"
+      "DIAGFILENAME = %s\n"
+      "PERFORMANCEMETRICFILENAME = %s\n"
+      "DEBUGFLAG = %d\n"
       "JULIANDAYFORSTARTOFRUN = %d\nJULIANHOURFORSTARTOFRUN = %d\n"
       "JULIANDAYFORSTARTOFDRIVERTSDATA = %d\n"
       "JULIANHOURFORSTARTOFDRIVERTSDATA = %d\n"
@@ -366,6 +372,7 @@ void logModelArgs()
        modelArgs.tsFile, modelArgs.paramsFile, 
        modelArgs.inputStatesFile, modelArgs.outputTsFile, 
        modelArgs.outputStatesFile, modelArgs.diagFile, 
+       modelArgs.performanceMetricFile,
        modelArgs.printDebugFlag, 
        modelArgs.julianDayForStartOfRun, 
        modelArgs.julianHourForStartOfRun, 
@@ -1665,6 +1672,43 @@ char *getOutputStateFileName()
    return modelArgs.outputStatesFile;
 
 } /* getOutputStateFileName() ---------------------------------------------- */
+
+/*****************************************************************************
+ * Module Name: getPerformanceMetricFileName()
+ *
+ * Original Author: Zhengtao Cui
+ *
+ * Module Creation Date: 02/04/2025
+ *
+ * Description:
+ *    Returns a copy performance metrics file name.
+ *
+ * Calling Arguments:
+ *
+ *    Name       Input/Output     Type       Description
+ *
+ * Return Value: the output state file name 
+ *           
+ * Local Variables:
+ *    Type       Name                        Description
+ *     
+ * Global Variables Used:
+ *    Type       Name             Origin     Description
+ *
+ *
+ * Constant and Macro Substitutions:
+ *    Name       Header File                 Description
+ *
+ * Modification History:
+ *           Date           Developer        Action
+ *
+ *****************************************************************************/
+
+char *getPerformanceMetricFileName()
+{
+   return modelArgs.performanceMetricFile;
+
+} /* getPerformanceMetricFileName() ---------------------------------------------- */
 
 /*****************************************************************************
  *   Module Name: getOutputHTMLFileName()

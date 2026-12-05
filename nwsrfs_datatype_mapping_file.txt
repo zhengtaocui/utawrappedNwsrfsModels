@@ -149,6 +149,23 @@ SQIE		L3/T		CMS		NO		INST		CMS
 SQIN		L3/T		CMS		NO		INST		CMS
 SQME		L3		CMSD		NO		ACCM		CMSD
 SRSO		L3		CMSD		NO		INST		CMSD
+#Robel added the following for FIRO_RBF_based release rules
+#Cummulated Volume of Expected Inflow for incoming 3 months (i.e., from historical observations)
+CIFH3M		L3		CMSD		NO		INST		CMSD
+#Cummulated Volume of Expected Inflow for incoming 2 weeks (i.e., from historical observations)
+CIFH2W		L3		CMSD		NO		INST		CMSD
+#Cummulated Volume of Expected Inflow for incoming 3 months(i.e., from forecast)
+CIF3M		L3		CMSD		NO		INST		CMSD
+#Cummulated Volume of Expected Inflow for incoming 2 weeks(i.e., from forecast)
+CIF2W		L3		CMSD		NO		INST		CMSD
+#max difference between Cummulated Volume of Expected Inflow for incoming 3 months(i.e., between forecasts in hindsight and historical observation)
+CIF3MMax		L3		CMSD		NO		INST		CMSD
+#max difference between Cummulated Volume of Expected Inflow for incoming 2 weeks(i.e.,  between forecasts in hindsight and historical observation)
+CIF2WMax		L3		CMSD		NO		INST		CMSD
+#min difference between Cummulated Volume of Expected Inflow for incoming 3 months(i.e., between forecasts in hindsight and historical observation)
+CIF3MMin		L3		CMSD		NO		INST		CMSD
+#min difference between Cummulated Volume of Expected Inflow for incoming 2 weeks(i.e.,  between forecasts in hindsight and historical observation)
+CIF2WMin		L3		CMSD		NO		INST		CMSD
 SSTG		L		M		NO		INST		M
 STG		L		M		YES		INST		M
 STGE		L		M		NO		INST		M

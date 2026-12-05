@@ -367,6 +367,10 @@ int main ( int argc, char **argv )
        }
     }
 
+    executeEvaluation( numTimeSeries, dataID, dataType,
+		      timeStep, desiredTimeStep,
+	              Darray, Dindex, tsInOut );
+
     /* Free memories for timeseries */
     if ( Darray != NULL )
        free(Darray); 

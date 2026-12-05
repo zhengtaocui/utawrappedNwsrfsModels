@@ -31,6 +31,7 @@
 #include "ResJSys.h"
 #include "Method.h"
 #include "resj_main.h"
+#include "PerformanceMetricParameters.h"
 
 
 
@@ -199,6 +200,56 @@ int ResJSys :: parseParameters( char** param_list, int n_items )
 		        errorStr, routine, param_list[i] );
 			
 			//continue;
+		}
+
+                //Now we are dealing with performance metric parameters
+		if( !strcasecmp( list[0], "PERFORMANCE_METRIC" ) )
+		{
+		   if ( list[1] == NULL ) {
+		      logMessageWithArgsAndExitOnError( FATAL_LEVEL, 
+		                "%s %s No identifier supplied "
+				"with keyword \"%s\" in PARAMETERS.",
+				errorStr, routine, list[0] );
+				
+				/*AVCP list = FreeStringList( list );						                           continue; */
+		   }
+		   if ( nlist < 3 ) {
+		      logMessageWithArgsAndExitOnError( FATAL_LEVEL, 
+		                "%s %s No enough identifier supplied "
+				"with keyword \"%s\" in PARAMETERS.",
+				errorStr, routine, list[0] );
+				
+				/*AVCP list = FreeStringList( list );						                           continue; */
+		   }
+		   // Break out appropriate parameter information for the
+		   // component type.
+		   sub_list = GetSubStringList( &param_list[i], n_items-i,
+				list[0], &count, RETURN_NO_KEYWORDS );
+		   if ( sub_list == NULL ) {
+		       logMessageWithArgsAndExitOnError( FATAL_LEVEL, 
+		                "%s %s Could not create "
+				"sub-list beginning with line \"%s\". "
+				" Perhaps no 'END%s'?",
+				errorStr, routine, param_list[i], list[0] );
+		    }
+
+                   if ( parsePerformanceMetricParameters( 
+					   list, nlist,
+					   sub_list, count ) )
+		   {
+		     logMessageWithArgsAndExitOnError( FATAL_LEVEL, 
+		                "%s %s failed parsing PERFORMANCE_METRIC"
+				"with keyword \"%s\".",
+				errorStr, routine, list[0] );
+		     sub_list = FreeStringList( sub_list );
+		     sub_list = NULL;
+		     count = 0;
+		     list = FreeStringList( list );
+		     list = NULL;
+		     nlist = 0;
+		     return( STATUS_FAILURE );
+		   }
+		   sub_list = FreeStringList( sub_list );
 		}
 
 		// If we are dealing with a constant line then we just need
